@@ -606,13 +606,14 @@ export default function ComposerRoute(): JSX.Element {
           <div ref={stage} class="loupe-composer-stage" data-fit={fit() || undefined} style={`--loupe-composer-scale:${scale()};--loupe-composer-width:${width() ?? 1440}px;--loupe-composer-height:${height() ?? 900}px`}>
             <div class="loupe-composer-viewport">
               <iframe ref={frame} title="Editable AdminApp preview" src="/composer-preview" data-composer-ready={previewReady() || undefined} onLoad={sendPreview} />
-              <div ref={dropTargets} class="loupe-composer-drop-targets" data-active={dragActive() || undefined} aria-hidden="true">
-                <For each={contentRegions}>{region => <div data-composer-drop-region={region}><span>{regionLabels[region]}</span></div>}</For>
-              </div>
             </div>
           </div>
         </div>
       </section>
+
+      <div ref={dropTargets} class="loupe-composer-drop-targets" data-active={dragActive() || undefined} aria-hidden="true">
+        <For each={contentRegions}>{region => <div data-composer-drop-region={region}>{regionLabels[region]}</div>}</For>
+      </div>
 
       <aside class="loupe-composer-inspector" aria-labelledby="composer-inspector-heading">
         <Stack gap="md">

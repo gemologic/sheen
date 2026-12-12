@@ -1,6 +1,6 @@
 import type { ComposerFixtureCatalog } from "./fixtures.ts";
 import type { ComposerComponentNode, ComposerDocument, ComposerRegionId, ComposerScalar } from "./model.ts";
-import { pairedGridColumns, composerPlacements, composerRegion, readComposerDocument } from "./model.ts";
+import { composerPlacements, composerRegion, pairedGridClass, readComposerDocument } from "./model.ts";
 
 export type ComposerGenerationMode = "self-contained" | "structure-only";
 
@@ -38,9 +38,10 @@ function textChild(node: ComposerComponentNode, fallback: string): string {
 
 function containerCode(node: ComposerComponentNode, depth: number, mode: ComposerGenerationMode): string {
   const children = nodeChildren(node, depth + 1, mode);
-  const layout = node.component === "Grid" && node.props.columns === 2 ? ` style={{ "grid-template-columns": ${quote(pairedGridColumns)} }}` : "";
-  if (!children) return indent(`<${node.component}${propsCode(node)} />`, depth);
-  return `${indent(`<${node.component}${propsCode(node)}${layout}>`, depth)}\n${children}\n${indent(`</${node.component}>`, depth)}`;
+  const layout = node.component === "Grid" && node.props.columns === 2 ? ` class=${quote(pairedGridClass)}` : "";
+  const tag = `<${node.component}${propsCode(node)}${layout}`;
+  if (!children) return indent(`${tag} />`, depth);
+  return `${indent(`${tag}>`, depth)}\n${children}\n${indent(`</${node.component}>`, depth)}`;
 }
 
 function nodeCode(node: ComposerComponentNode, depth: number, mode: ComposerGenerationMode): string {

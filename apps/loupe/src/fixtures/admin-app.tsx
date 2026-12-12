@@ -480,7 +480,7 @@ export function AdminAppFixture(props: AdminAppFixtureProps) {
     if (!authorized()) return [];
     const createPolicy: AdminActionGroup["items"][number] = {
       kind: "link", id: "create-policy", label: "Create policy",
-      icon: showCreate() ? <AddIcon decorative /> : () => <AddIcon decorative />,
+      icon: () => <AddIcon decorative />,
       get href() { return routeHref("/admin/policies") + "#create-policy"; },
     };
     const refreshAction: AdminActionGroup["items"][number] = { kind: "action", id: "refresh", label: "Refresh", icon: () => <RefreshIcon decorative />, get disabled() { return refreshing(); }, onSelect: () => { void refresh(); } };

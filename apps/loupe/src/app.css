@@ -673,7 +673,8 @@ main.loupe-docs-index, main.loupe-component-doc { inline-size: min(90%, 80rem); 
 @media (width >= 48rem) {
   .loupe-composer-tools { position: sticky; inset-block-start: var(--loupe-workbench-header-block-size); z-index: 12; }
   .loupe-composer-workspace[data-palette=false] { grid-template-columns: minmax(0, 1fr); }
-  .loupe-composer-workspace > :is(.loupe-composer-palette-column, .loupe-composer-inspector) { inset-block-start: calc(var(--loupe-workbench-header-block-size) + var(--sheen-control-h-lg) + var(--sheen-space-block-md)); }
+  .loupe-composer-workspace[data-palette=true] > :is(.loupe-composer-canvas-column, .loupe-composer-drop-targets) { grid-area: 1 / 2; }
+  .loupe-composer-workspace > :is(.loupe-composer-palette-column, .loupe-composer-inspector, .loupe-composer-drop-targets) { inset-block-start: calc(var(--loupe-workbench-header-block-size) + var(--sheen-control-h-lg) + var(--sheen-space-block-md)); }
 }
 @media (width >= 1100px) {
   .loupe-composer-workspace[data-palette=false][data-inspector=true] { grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); }
@@ -720,8 +721,8 @@ main.loupe-docs-index, main.loupe-component-doc { inline-size: min(90%, 80rem); 
 }
 .loupe-composer-stage[data-fit]:dir(rtl) .loupe-composer-viewport { transform-origin: top right; }
 .loupe-composer-viewport iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; background: var(--sheen-color-bg); }
-.loupe-composer-drop-targets { position: absolute; z-index: 10; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: var(--sheen-space-block-xs); padding: var(--sheen-space-block-md); opacity: 0; pointer-events: none; background: color-mix(in srgb, var(--sheen-color-bg) 72%, transparent); }
-.loupe-composer-drop-targets[data-active] { opacity: 1; pointer-events: auto; }
+.loupe-composer-drop-targets { display: none; }
+.loupe-composer-drop-targets[data-active] { position: sticky; z-index: 10; display: grid; grid-auto-rows: var(--sheen-control-h-lg); gap: var(--sheen-space-block-xs); padding: var(--sheen-space-block-md); background: color-mix(in srgb, var(--sheen-color-bg) 72%, transparent); }
 .loupe-composer-drop-targets > div { display: grid; place-items: center; border: 2px dashed var(--sheen-color-border-control); border-radius: var(--sheen-surface-radius); color: var(--sheen-color-fg-muted); background: var(--sheen-color-bg-raised); }
 .loupe-composer-drop-targets > div[data-drag-over] { color: var(--sheen-color-accent-fg); border-color: var(--sheen-color-accent); background: var(--sheen-color-accent-subtle); }
 .loupe-composer-inspector .sheen-stack > :is(h2, h3, p) { margin: 0; }

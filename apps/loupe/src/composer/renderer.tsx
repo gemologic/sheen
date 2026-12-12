@@ -11,9 +11,8 @@ import { For, Match, Switch, createEffect, createMemo, createSignal } from "soli
 import type { JSX } from "solid-js";
 import type { ComposerRecordFixture, ComposerFixtureCatalog } from "./fixtures.ts";
 import { findComposerNode } from "./editor.ts";
-import { pairedGridColumns } from "./model.ts";
 import type { ComposerComponentNode, ComposerDocument, ComposerRegionId, ComposerScalar } from "./model.ts";
-import { composerPlacements, composerRegion } from "./model.ts";
+import { composerPlacements, composerRegion, pairedGridClass } from "./model.ts";
 import "@gemologic/sheen-table/styles.css";
 import "@gemologic/sheen-charts/styles.css";
 import "@gemologic/sheen-patterns/admin/styles.css";
@@ -134,7 +133,7 @@ export function ComposerNodeView(props: ComposerNodeViewProps): JSX.Element {
   const select = (): void => props.onSelect?.(props.node.id);
   const component = (): JSX.Element => <Switch fallback={<Text>Unsupported Composer component</Text>}>
     <Match when={props.node.component === "Stack"}><Stack gap={spacingProp(props.node, "gap", "md")} align={alignmentProp(props.node, "stretch")} justify={justificationProp(props.node, "start")}><NodeChildren {...props} /></Stack></Match>
-    <Match when={props.node.component === "Grid"}><Grid columns={columnsProp(props.node)} style={{ "grid-template-columns": columnsProp(props.node) === 2 ? pairedGridColumns : undefined }} gap={spacingProp(props.node, "gap", "md")} align={alignmentProp(props.node, "stretch")}><NodeChildren {...props} /></Grid></Match>
+    <Match when={props.node.component === "Grid"}><Grid columns={columnsProp(props.node)} class={columnsProp(props.node) === 2 ? pairedGridClass : ""} gap={spacingProp(props.node, "gap", "md")} align={alignmentProp(props.node, "stretch")}><NodeChildren {...props} /></Grid></Match>
     <Match when={props.node.component === "Card"}><Card variant={stringProp(props.node, "variant", "raised") === "base" ? "base" : stringProp(props.node, "variant", "raised") === "subtle" ? "subtle" : stringProp(props.node, "variant", "raised") === "inset" ? "inset" : "raised"}
       padding={spacingProp(props.node, "padding", "lg")} bordered={booleanProp(props.node, "bordered", true)} elevated={booleanProp(props.node, "elevated", false)}><NodeChildren {...props} /></Card></Match>
     <Match when={props.node.component === "Heading"}><Heading level={headingLevel(props.node)} size={headingSize(props.node) ?? "h3"}>{stringProp(props.node, "children", props.fixtures.lorem.title)}</Heading></Match>

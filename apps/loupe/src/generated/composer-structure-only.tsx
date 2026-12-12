@@ -105,7 +105,7 @@ export default function GeneratedAdminApp(props: GeneratedAdminProps) {
         <Button size={"sm"} tone={"accent"} variant={"solid"} onClick={() => setDetailsOpen(true)}>{"Create account"}</Button>
       </Stack>
       {props.toolbarExtras}
-      <Grid columns={2} gap={"lg"} style={{ "grid-template-columns": "repeat(auto-fit, minmax(min(100%, max(20rem, 40%)), 1fr))" }}>
+      <Grid columns={2} gap={"lg"} class="sheen-grid-responsive-pair">
         <Card bordered={true} padding={"lg"} variant={"raised"}>
           <Heading level={2} size={"h3"}>{"Service health"}</Heading>
           <TimeSeries height={220} label={"API latency"} summary={"Median latency is steady; one p99 sample is missing."} tooltip={true} xLabel={"Time"} series={series} data={chartData} x={{ type: "time", tz: "UTC" }} y={{ format: "duration" }} legend={"inline"} />
