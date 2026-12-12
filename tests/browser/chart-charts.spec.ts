@@ -16,11 +16,17 @@ async function pathData(chart: Locator, selector: string): Promise<string> {
   return await chart.locator(selector).getAttribute("d") ?? "";
 }
 
+async function expectPlotWidth(plot: Locator): Promise<void> {
+  await expect.poll(() => plot.evaluate(svg =>
+    svg instanceof SVGSVGElement && svg.viewBox.baseVal.width === Math.round(svg.getBoundingClientRect().width)
+  )).toBe(true);
+}
+
 test("phone histogram labels do not overlap and filtering the catalog keeps valid SVG bounds", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/components/Histogram");
   const plot = page.locator("[data-playground-preview] .sheen-svg-chart-plot svg");
-  await expect.poll(() => plot.evaluate(svg => Number(svg.getAttribute("viewBox")?.split(" ")[2]) === Math.round(svg.getBoundingClientRect().width))).toBe(true);
+  await expectPlotWidth(plot);
   const ticks = page.locator("[data-playground-preview] text.sheen-chart-axis-x:visible");
   await expect.poll(() => ticks.evaluateAll(nodes => {
     const boxes = nodes.map(node => node.getBoundingClientRect());
@@ -30,12 +36,16 @@ test("phone histogram labels do not overlap and filtering the catalog keeps vali
   page.on("console", event => { if (event.type() === "error") errors.push(event.text()); });
   await page.goto("/components");
   await page.getByRole("button", { name: "Gallery", exact: true }).click();
-  await expect(page.locator('[data-component="LineChart"]')).toBeVisible({ timeout: 15000 });
-  await page.getByRole("searchbox", { name: "Find a component" }).fill("Button");
-  await expect(page.locator('[data-component="LineChart"]')).toBeHidden();
-  await page.getByRole("searchbox", { name: "Find a component" }).clear();
-  await page.locator('[data-component="LineChart"]').scrollIntoViewIfNeeded();
-  await expect(page.locator('[data-component="LineChart"] svg.sheen-chart-plot, [data-component="LineChart"] .sheen-line-chart svg').first()).toBeVisible();
+  const card = page.locator('[data-component="LineChart"]');
+  const linePlot = card.locator(".sheen-svg-chart-plot svg");
+  const search = page.getByRole("searchbox", { name: "Find a component" });
+  await expect(linePlot).toBeVisible({ timeout: 15_000 });
+  await search.fill("Button");
+  await expect(card).toBeHidden();
+  await search.clear();
+  await card.scrollIntoViewIfNeeded();
+  await expect(linePlot).toBeVisible();
+  await expectPlotWidth(linePlot);
   expect(errors).toEqual([]);
 });
 

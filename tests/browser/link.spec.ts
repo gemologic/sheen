@@ -46,7 +46,7 @@ test("links preserve native keyboard navigation and reactive anchor identity", a
   await expect(page).toHaveURL(/#alternate$/);
 });
 
-test("links preserve native new tabs, modified clicks, and downloads", async ({ page, context }) => {
+test("links open native new tabs without an opener", async ({ page }) => {
   await page.goto("/link");
   const popupPromise = page.waitForEvent("popup");
   await page.getByRole("link", { name: "New tab destination", exact: true }).click();
@@ -54,13 +54,23 @@ test("links preserve native new tabs, modified clicks, and downloads", async ({ 
   await expect(popup).toHaveURL(/#new-tab$/);
   expect(await popup.evaluate(() => window.opener === null)).toBe(true);
   await popup.close();
-  const modifiedPromise = context.waitForEvent("page");
+});
+
+test("modified link clicks open the destination in a new tab", async ({ page, context }) => {
+  await page.goto("/link");
+  await expect(page.locator('[data-sheen-portal="root"]')).toHaveAttribute("data-sheen-ready", "true");
   const destination = page.getByRole("link", { name: "Destination", exact: true });
   await expect(destination).toHaveAttribute("href", "/link#destination");
+  const modifiedPromise = context.waitForEvent("page");
   await destination.click({ modifiers: ["ControlOrMeta"] });
   const modified = await modifiedPromise;
+  await expect(modified).toHaveURL(/\/link#destination$/);
   await modified.close();
   await expect(page).toHaveURL(/\/link$/);
+});
+
+test("links preserve native downloads", async ({ page }) => {
+  await page.goto("/link");
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download report", exact: true }).click();
   const download = await downloadPromise;
