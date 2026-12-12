@@ -54,7 +54,8 @@ test("stored light prepaint survives delayed fonts, hydration, and refresh data 
         root.dataset.hydrationRefreshFailures = String(failures);
         if (!root.hasAttribute("data-stop-hydration-refresh")) requestAnimationFrame(sample);
       };
-      requestAnimationFrame(sample);
+      // WebKit can defer animation frames while the initial scripts are blocked.
+      sample();
     });
 
     await page.getByRole("button", { name: "Refresh request", exact: true }).click({ force: true });
@@ -72,14 +73,18 @@ test("stored light prepaint survives delayed fonts, hydration, and refresh data 
     await expect(draft).toHaveAttribute("data-server-identity", "retained");
     await expect(region).toContainText("Initial orders");
 
+    // Hold the response until the pending refresh has painted enough frames.
+    const samples = async () => Number(await html.getAttribute("data-hydration-refresh-samples"));
+    const pending = await samples();
+    await expect.poll(samples).toBeGreaterThan(pending + 10);
     releaseData();
     await expect(region).toHaveAttribute("aria-busy", "false");
     await expect(region).toContainText("Updated orders");
     await expect(draft).toHaveValue("Typed before hydration");
     await expect(draft).toHaveAttribute("data-server-identity", "retained");
+    const updated = await samples();
+    await expect.poll(samples).toBeGreaterThan(updated);
     await html.evaluate(element => element.setAttribute("data-stop-hydration-refresh", "true"));
-    await expect(html).toHaveAttribute("data-hydration-refresh-samples", /\d+/u);
-    expect(Number(await html.getAttribute("data-hydration-refresh-samples"))).toBeGreaterThan(10);
     await expect(html).toHaveAttribute("data-hydration-refresh-failures", "0");
     expect(errors).toEqual([]);
   } finally {
