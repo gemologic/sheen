@@ -1,5 +1,5 @@
 import { For, Show, Suspense, createMemo, createSignal } from "solid-js";
-import { Button, Heading, Link, SearchInput, Text } from "@gemologic/sheen";
+import { Button, Heading, Link, SearchInput, Skeleton, Text } from "@gemologic/sheen";
 import { Title } from "@solidjs/meta";
 import { componentTerms, inventory } from "../../catalog.ts";
 import { componentExamples } from "../../generated/component-examples/index.ts";
@@ -89,7 +89,6 @@ export default function ComponentIndex() {
       <section class="loupe-component-empty"><Heading level={2} size="h3">No matching components</Heading><Text tone="muted">Try a component name, package, or broader purpose.</Text></section>
     </Show>
     <Show when={activeView() === "Gallery"}>
-    <Suspense fallback={<Text role="status">Loading examples…</Text>}>
     <div class="loupe-component-sections" hidden={visibleComponents().length === 0}>
       <For each={allCategories}>{category => {
         const components = inventory.filter(component => categoryKey(component.category) === category);
@@ -102,7 +101,7 @@ export default function ComponentIndex() {
               return <article class="loupe-component-card" data-component={component.name} data-category={component.category} hidden={!visibleNames().has(component.name)}>
                 <header><Link href={`/components/${component.name}`}>{component.name} <span aria-hidden="true">→</span></Link><code>{component.package.replace("@gemologic/", "")}</code></header>
                 <div class="loupe-component-card-preview" data-component-preview={component.name} aria-hidden="true" inert>
-                  {Preview ? <Preview kind="example" index={0} /> : null}
+                  {Preview ? <Suspense fallback={<Skeleton shape="rectangle" />}><Preview kind="example" index={0} /></Suspense> : null}
                 </div>
                 <Text tone="muted">{component.summary}</Text>
               </article>;
@@ -111,7 +110,6 @@ export default function ComponentIndex() {
         </section>;
       }}</For>
     </div>
-    </Suspense>
     </Show>
   </main>;
 }

@@ -102,11 +102,22 @@ test("brand-split authentication adopts a pre-hydration native draft without rep
 test("component inventory renders live bounded authentication previews", async ({ page }) => {
   await page.goto("/components");
   await ready(page);
-  await page.getByRole("button", { name: "Gallery", exact: true }).click();
-  await page.getByRole("searchbox", { name: "Find a component", exact: true }).fill("AuthLayout");
-  for (const name of ["AuthLayout", "BrandSplitAuthLayout", "FocusedAuthLayout"] as const) {
-    const preview = page.locator(`[data-component-preview="${name}"]`);
-    await expect(preview.locator(".sheen-auth-layout")).toBeVisible();
-    expect(await preview.locator(".sheen-auth-layout").evaluate(element => element.scrollHeight)).toBeLessThanOrEqual(320);
+  // A slow, unrelated example must not block the filtered gallery.
+  let release: () => void = () => {};
+  const barrier = new Promise<void>(resolve => { release = resolve; });
+  const unrelated = "**/component-examples/DatePicker.tsx*";
+  await page.route(unrelated, async route => { await barrier; await route.continue(); });
+  try {
+    const requested = page.waitForRequest(unrelated);
+    await page.getByRole("button", { name: "Gallery", exact: true }).click();
+    await requested;
+    await page.getByRole("searchbox", { name: "Find a component", exact: true }).fill("AuthLayout");
+    for (const name of ["AuthLayout", "BrandSplitAuthLayout", "FocusedAuthLayout"] as const) {
+      const layout = page.locator(`[data-component-preview="${name}"] .sheen-auth-layout`);
+      await expect(layout).toBeVisible({ timeout: 15_000 });
+      expect(await layout.evaluate(element => element.scrollHeight)).toBeLessThanOrEqual(320);
+    }
+  } finally {
+    release();
   }
 });

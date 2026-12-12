@@ -32,6 +32,12 @@
 .sheen-sortable-handle:disabled { cursor: not-allowed; opacity: 0.5; }
 .sheen-sortable-grip { inline-size: var(--sheen-icon-size-sm); block-size: var(--sheen-icon-size-sm); }
 
+/* Keep the space between rows droppable as they scroll under a stationary pointer. */
+.sheen-sortable[data-orientation="vertical"][data-active] > .sheen-sortable-list > .sheen-sortable-item + .sheen-sortable-item::before {
+  content: ""; position: absolute; inset-inline: 0; inset-block-end: 100%;
+  block-size: calc(var(--sheen-sortable-gap) + var(--sheen-control-border-width));
+}
+
 /* Drop indicators sit in the gap before or after the target, on its logical axis. */
 .sheen-sortable-item[data-drop-edge]::after, .sheen-board-card[data-drop-edge]::after, .sheen-board-column[data-drop-edge]::after {
   content: ""; position: absolute; pointer-events: none; border-radius: var(--sheen-radius-pill); background: var(--sheen-color-accent);

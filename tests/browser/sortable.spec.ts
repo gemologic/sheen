@@ -132,6 +132,18 @@ test("pointer drags reorder with an accent drop indicator, and the dragged sourc
   await expect(page.getByLabel("Task order")).toHaveText("t5,t1,t2,t3,t4");
 });
 
+test("dropping in the gap between rows inserts the item at that position", async ({ page }) => {
+  await page.goto("/sortable");
+  await ready(page);
+  await drag(page, taskItem(page, "t5"), async () => {
+    const first = await taskItem(page, "t1").boundingBox();
+    const second = await taskItem(page, "t2").boundingBox();
+    if (!first || !second) throw new Error("Missing drop gap geometry");
+    return { x: first.x + first.width / 2, y: (first.y + first.height + second.y) / 2 };
+  });
+  await expect(page.getByLabel("Task order")).toHaveText("t1,t5,t2,t3,t4");
+});
+
 test("pointer drags auto-scroll the containing scroller and drop beyond the initial viewport", async ({ page }) => {
   await page.goto("/sortable");
   await ready(page);
