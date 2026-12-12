@@ -169,6 +169,30 @@ test("pointer dragging is lazy, valid-region constrained, and backed by the same
   await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeEnabled();
 });
 
+test("closing the viewport selector preserves query input focus in the preview", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/composer");
+  await ready(page);
+  const frame = page.frameLocator('iframe[title="Editable AdminApp preview"]');
+  await choose(page, "Viewport", "Phone, 390 × 844");
+  await expect(page.locator(".sheen-select-content")).toHaveCount(0);
+
+  // Finish the real exit animation between focusing the field and entering text.
+  const pause = await page.addStyleTag({ content: ".sheen-select-content[data-closed] { animation-play-state: paused; }" });
+  await choose(page, "Viewport", "Desktop, 1440 × 900");
+  const builder = frame.getByRole("region", { name: "Account query", exact: true });
+  await builder.getByRole("button", { name: "Add rule", exact: true }).first().click();
+  const value = builder.getByRole("group", { name: "Query rule: Account", exact: true }).getByRole("textbox", { name: "Value" });
+  await value.focus();
+  const closing = page.locator(".sheen-select-content[data-closed]");
+  await expect(closing).toHaveCount(1);
+  await pause.evaluate(node => { node.parentNode?.removeChild(node); });
+  await expect(closing).toHaveCount(0);
+  await page.keyboard.insertText("Aperture 001");
+  await expect(value).toBeFocused();
+  await expect(frame.getByRole("table", { name: "Northstar accounts" }).locator("tbody tr[data-row-id]")).toHaveCount(1);
+});
+
 test("opening Composer does not create a recovery prompt for an untouched starter", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/composer");

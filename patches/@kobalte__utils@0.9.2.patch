@@ -1,7 +1,13 @@
 diff --git a/dist/index.js b/dist/index.js
 --- a/dist/index.js
 +++ b/dist/index.js
-@@ -768,3 +768,3 @@
+@@ -311,4 +311,5 @@
+ function isStyleVisible(element) {
++  const { HTMLElement, SVGElement } = getWindow(element);
+   if (!(element instanceof HTMLElement) && !(element instanceof SVGElement)) {
+     return false;
+   }
+@@ -768,3 +769,3 @@
          targetElement = scrollParent;
 -        scrollParent = getScrollParent(targetElement);
 +        scrollParent = targetElement.parentElement ? getScrollParent(targetElement.parentElement) : root;
@@ -9,7 +15,13 @@ diff --git a/dist/index.js b/dist/index.js
 diff --git a/dist/index.cjs b/dist/index.cjs
 --- a/dist/index.cjs
 +++ b/dist/index.cjs
-@@ -771,3 +771,3 @@
+@@ -313,4 +313,5 @@
+ function isStyleVisible(element) {
++  const { HTMLElement, SVGElement } = getWindow(element);
+   if (!(element instanceof HTMLElement) && !(element instanceof SVGElement)) {
+     return false;
+   }
+@@ -771,3 +772,3 @@
          targetElement = scrollParent;
 -        scrollParent = getScrollParent(targetElement);
 +        scrollParent = targetElement.parentElement ? getScrollParent(targetElement.parentElement) : root;

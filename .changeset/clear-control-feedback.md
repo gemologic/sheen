@@ -7,3 +7,5 @@ Center dialogs and keep actions within reach when the body scrolls. `CommandPale
 Keep keyboard focus distinct from validation errors, keep pending button labels legible, and give links styled as buttons the same pointer feedback. Make slider, editing and resize controls easier to spot.
 
 `SortableList` accepts drops between rows, including during auto-scroll.
+
+Closing a select keeps focus in a same-origin iframe when the user has already moved to a field there.

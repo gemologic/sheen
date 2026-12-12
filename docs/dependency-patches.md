@@ -10,6 +10,8 @@ Run `pnpm test:npm-consumer:browser` after building packages. It installs real t
 
 ## Kobalte utils 0.9.2
 
+When focus moves into a same-origin iframe, `getActiveElement` follows it into that document. The visibility check uses the element's own window for `HTMLElement` and `SVGElement` checks. This keeps an exiting overlay from reclaiming focus after a user starts editing a field in the Composer preview.
+
 `scrollIntoViewport` loops through scroll ancestors when document scrolling is locked. Its original next iteration calls `getScrollParent` on the current scrollable element, which returns that same element. Opening a dropdown with ArrowDown inside Loupe's fixed viewport reproduced an unresponsive browser. The ESM and CommonJS patches start the next lookup from the parent element, guaranteeing forward progress toward the document root.
 
 ## Kobalte core 0.13.13

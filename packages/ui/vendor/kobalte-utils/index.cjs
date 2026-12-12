@@ -312,6 +312,7 @@ function isElementVisible(element, childElement) {
   return element.nodeName !== "#comment" && isStyleVisible(element) && isAttributeVisible(element, childElement) && (!element.parentElement || isElementVisible(element.parentElement, element));
 }
 function isStyleVisible(element) {
+  const { HTMLElement, SVGElement } = getWindow(element);
   if (!(element instanceof HTMLElement) && !(element instanceof SVGElement)) {
     return false;
   }
