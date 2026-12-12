@@ -220,7 +220,7 @@ function AdminRuntime(props: AdminAppProps & { readonly services: AdminServices 
       case "primary-navigation": return target === "topbar-center" ? <TopNavSections sections={primaryNavigation()} pathname={props.pathname} /> : null;
       case "secondary-navigation": return target === "topbar-center" ? <TopNavSections sections={secondaryNavigation()} pathname={props.pathname} /> : null;
       case "current-view": return currentView();
-      case "command-trigger": return commandPalette() ? <Button variant="ghost" class="sheen-admin-command-trigger" onPointerEnter={palette.load} onFocus={palette.load} onClick={() => setCommandOpen(true)}><span>{commandPalette()?.label ?? "Search or jump to…"}</span><Kbd>{commandShortcut()}</Kbd></Button> : null;
+      case "command-trigger": return <Button variant="ghost" class="sheen-admin-command-trigger" onPointerEnter={palette.load} onFocus={palette.load} onClick={() => setCommandOpen(true)}><span>{commandPalette()?.label ?? "Search or jump to…"}</span><Kbd>{commandShortcut()}</Kbd></Button>;
       case "global-search": return search();
       case "primary-actions": return <AdminActions groups={groups().filter(group => group.role === "primary")} appearance={appearance().actions} target={target} />;
       case "utility-actions": return <AdminActions groups={groups().filter(group => group.role === "utility")} appearance={appearance().actions} target={target} />;

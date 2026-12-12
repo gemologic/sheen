@@ -29,6 +29,8 @@ test("FileDropzone provides native picker parity, validates files, and renders a
 
 test("FileDropzone fills centered component documentation previews", async ({ page }) => {
   await page.goto("/components");
+  await expect(page.locator('[data-sheen-portal="root"]')).toHaveAttribute("data-sheen-ready", "true");
+  await page.getByRole("button", { name: "Gallery", exact: true }).click();
   const catalogPreview = page.locator('[data-component="FileDropzone"] [data-component-preview]');
   await catalogPreview.scrollIntoViewIfNeeded();
   const catalogPreviewBox = await catalogPreview.boundingBox();

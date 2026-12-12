@@ -185,7 +185,7 @@ main.loupe-docs-index, main.loupe-component-doc { inline-size: min(90%, 80rem); 
 .loupe-component-card-preview > * { max-inline-size: 100%; min-inline-size: 0; }
 .loupe-component-card:is([data-category="marketing"], [data-component="Board"]) { grid-column: 1 / -1; }
 .loupe-component-card:is([data-category="marketing"], [data-category="layout"], [data-category="content"], [data-component="DataTablePage"], [data-component="PageHeader"], [data-component="FormSection"], [data-component="Board"], [data-component="Toolbar"], [data-component="SortableList"]) .loupe-component-card-preview { justify-items: stretch; }
-:is(.loupe-playground-preview, .loupe-component-card-preview, .loupe-variant-preview) > :is(.sheen-field, .sheen-form, .sheen-slider:not([data-orientation=vertical]), .sheen-editable-text, .sheen-textarea, .sheen-tag-input, .sheen-multi-combobox) { inline-size: min(100%, 24rem); }
+:is(.loupe-playground-preview, .loupe-component-card-preview, .loupe-variant-preview) > :is(.sheen-field:not(.sheen-file-dropzone), .sheen-form, .sheen-slider:not([data-orientation=vertical]), .sheen-editable-text, .sheen-textarea, .sheen-tag-input, .sheen-multi-combobox) { inline-size: min(100%, 24rem); }
 .loupe-component-card-preview > :is(.sheen-svg-chart, .sheen-stat-group, .sheen-data-table-page, .sheen-form-actions) { inline-size: 100%; }
 :is(.loupe-component-card-preview, .loupe-playground-preview) > .sheen-resizable { inline-size: 100%; min-block-size: 8rem; background: var(--sheen-color-bg-raised); }
 :is(.loupe-component-card-preview, .loupe-playground-preview) > .sheen-resizable > .sheen-resizable-panel { padding: var(--sheen-space-block-md); }

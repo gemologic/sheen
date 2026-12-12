@@ -20,6 +20,7 @@ test("the first Ctrl+K opens the deferred command palette and returns focus to i
   await ready(page);
   const trigger = page.locator(".sheen-admin-command-trigger");
   await trigger.focus();
+  const opener = await trigger.elementHandle();
   await palette.requested;
   await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Command palette", exact: true });
@@ -30,6 +31,7 @@ test("the first Ctrl+K opens the deferred command palette and returns focus to i
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
+  expect(await trigger.evaluate((element, original) => element === original, opener)).toBe(true);
   await page.keyboard.press("Control+k");
   await expect(dialog).toBeVisible();
 });
