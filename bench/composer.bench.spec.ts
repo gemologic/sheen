@@ -95,7 +95,7 @@ function driftFailures(current: ComposerNormalizedBaseline): readonly string[] {
 }
 
 async function choose(page: Page, label: string, option: string): Promise<void> {
-  await page.locator(".loupe-composer-axis-bar").getByRole("button", { name: new RegExp(`^${label} `, "u") }).click();
+  await page.getByRole("button", { name: new RegExp(`^${label} `, "u") }).click();
   await page.getByRole("listbox").getByRole("option", { name: option, exact: true }).click();
 }
 
@@ -175,6 +175,8 @@ async function runOnce(browser: Browser): Promise<ComposerBenchmarkRun> {
     }));
 
     const scope = frame.locator(".loupe-composer-preview-scope");
+    await page.getByText("Preview theme and locale", { exact: true }).click();
+    await settleBenchmarkRendering(page);
     operations.push(await measure(page, clock, "theme-switch", async () => {
       await choose(page, "Theme", "Paper");
       await expect(scope).toHaveAttribute("data-sheen-theme", "paper");
