@@ -1097,12 +1097,8 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
       return record && state.visible && !summarizedIds().has(state.id) ? [record] : [];
     });
   });
-  const availableExportFormats = createMemo<readonly DataTableExportFormat[]>(() => {
-    const hasVisibleValue = visibleDefinitions().some(column => column.definition.accessor !== null);
-    if (!hasVisibleValue || configuredExportFormats.length === 0) return Object.freeze([]);
-    if (props.mode === "server" && !serverExports) return Object.freeze([]);
-    return configuredExportFormats;
-  });
+  const canExport = createMemo(() => configuredExportFormats.length > 0 && (props.mode !== "server" || Boolean(serverExports))
+    && visibleDefinitions().some(column => column.definition.accessor !== null));
   const serverExportSnapshot = () => exportStore?.snapshot();
   const exportPending = (): boolean => serverExportSnapshot()?.pending ?? false;
   const exportError = (): unknown => serverExportSnapshot()?.error ?? clientExportError();
@@ -1113,10 +1109,7 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
     const filename = `${configuredExportBaseName}.${format}`;
     setLastDownload({ href, filename });
     if (previousDownload) URL.revokeObjectURL(previousDownload.href);
-    const anchor = document.createElement("a");
-    anchor.href = href;
-    anchor.download = filename;
-    anchor.click();
+    downloadLastExport();
   }
 
   async function exportClient(format: DataTableExportFormat): Promise<void> {
@@ -1129,14 +1122,10 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
       const view = clientView()?.view ?? [];
       const payload = selectionActive() ? selectionPayload() : undefined;
       const rows = payload ? selectClientRows(view, payload, { locale: locale(), filterColumns: schema.filterColumns, getRowId: props.getRowId, getValue }) : view;
-      const columns = visibleDefinitions().flatMap(column => column.definition.accessor
-        ? [{ id: column.definition.id, header: column.definition.header, value: column.definition.accessor }]
-        : []);
-      const { createClientExport } = await import("./export.ts");
+      const columns = visibleDefinitions().map(column => column.definition);
+      const { createClientExportBlob } = await import("./export.ts");
       if (generation !== clientExportGeneration) return;
-      const exported = createClientExport(rows, columns);
-      const content = format === "csv" ? exported.toCSV() : exported.toJSON();
-      publishDownload(new Blob([content], { type: format === "csv" ? "text/csv;charset=utf-8" : "application/json;charset=utf-8" }), format);
+      publishDownload(createClientExportBlob(format, rows, columns), format);
     } catch (value) {
       if (generation === clientExportGeneration) setClientExportError(value);
     } finally {
@@ -1151,16 +1140,12 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
     if (accepted) publishDownload(accepted.artifact, accepted.request.format);
   }
 
-  function exportServer(format: DataTableExportFormat): void {
-    if (!serverExports || pending() || exportPending()) return;
-    const payload = selectionActive() ? selectionPayload() ?? null : null;
-    void finishServerExport(serverExports.request({ format, state: acceptedState(), selection: payload }));
-  }
-
   function requestExport(format: DataTableExportFormat): void {
     if (pending() || exportPending()) return;
-    if (props.mode === "server") exportServer(format);
-    else void exportClient(format);
+    if (props.mode !== "server") return void exportClient(format);
+    if (!serverExports) return;
+    const selection = selectionActive() ? selectionPayload() ?? null : null;
+    void finishServerExport(serverExports.request({ format, state: acceptedState(), selection }));
   }
 
   function retryExport(): void {
@@ -1168,7 +1153,7 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
     void finishServerExport(serverExports.retry());
   }
 
-  const exportMenuItems = createMemo<readonly MenuItem[]>(() => availableExportFormats().map(format => ({
+  const exportMenuItems = createMemo<readonly MenuItem[]>(() => configuredExportFormats.map(format => ({
     kind: "action",
     id: format,
     label: format === "csv" ? messages().exportCSV : messages().exportJSON,
@@ -1292,7 +1277,7 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
     const next: DataTableToolbarAction[] = [];
     // An all-matching payload is displayed with a full-query count, so cursor pages without an exact total cannot offer it.
     if (selection && (presentation?.allowSelectAll ?? true) && acceptedState().search.length === 0 && exactTotal() !== undefined) next.push({ kind: "action", id: "select-all", label: messages().selectAll, disabled: pending(), onSelect: selectAllMatchingRows });
-    if (availableExportFormats().length > 0) next.push({ kind: "menu", id: "export", label: messages().export, disabled: pending() || exportPending(), items: exportMenuItems() });
+    if (canExport()) next.push({ kind: "menu", id: "export", label: messages().export, disabled: pending() || exportPending(), items: exportMenuItems() });
     if (lastDownload()) next.push({ kind: "action", id: "download", label: messages().downloadLastExport, onSelect: downloadLastExport });
     if (props.columnControls !== false) next.push({ kind: "menu", id: "columns", label: messages().columns, items: columnMenuItems() });
     return Object.freeze(next);
@@ -1586,38 +1571,42 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
     if (focusFrame !== undefined) cancelAnimationFrame(focusFrame);
     focusFrame = requestAnimationFrame(realize);
   }
-  function handleRowKeyDown(event: KeyboardEvent, row: DisplayRow<Row>, index: number): void {
+  function handleRowKeyDown(event: KeyboardEvent, row: DisplayRow<Row>, index: number, layout: "table" | "cards" = "table"): void {
     if (event.target !== event.currentTarget || event.altKey) return;
-    if (selection && !pending() && row.kind === "data" && (event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === "a") {
+    const cards = layout === "cards";
+    const command = event.ctrlKey || event.metaKey;
+    if (selection && command && !event.shiftKey && event.key.toLowerCase() === "a" && row.kind === "data" && !pending()) {
       event.preventDefault();
-      selectLoadedRows(true);
+      if (cards) selectMobileRows(true);
+      else selectLoadedRows(true);
       return;
     }
-    if (presentation?.keyDown(event, row, index, "table")) return;
-    if (selection && !pending() && row.kind === "data" && !event.ctrlKey && !event.metaKey && event.key === " ") {
+    if (presentation?.keyDown(event, row, index, layout) || command) return;
+    if (selection && event.key === " " && row.kind === "data" && !pending()) {
       event.preventDefault();
       changeRowSelection(row.row.id, !rowSelected(row.row.id), event.shiftKey);
       return;
     }
-    if (props.onRowActivate && !pending() && row.kind === "data" && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.key === "Enter") {
+    if (props.onRowActivate && event.key === "Enter" && !event.shiftKey && row.kind === "data" && !pending()) {
       event.preventDefault();
       props.onRowActivate(row.row.value());
       return;
     }
-    if (event.ctrlKey || event.metaKey || (event.shiftKey && !selection)) return;
-    const current = rowIndex(row.key, index);
+    if (event.shiftKey && (cards || !selection)) return;
+    const current = cards ? index : rowIndex(row.key, index);
     if (current < 0) return;
-    const page = Math.max(1, Math.floor((viewport?.clientHeight ?? estimatedRowHeight()) / estimatedRowHeight()));
-    const last = Math.max(0, rowCount() - 1);
+    const page = () => Math.max(1, Math.floor((viewport?.clientHeight ?? estimatedRowHeight()) / estimatedRowHeight()));
+    const last = Math.max(0, (cards ? mobileRows().length : rowCount()) - 1);
     const next = event.key === "ArrowDown" ? Math.min(last, current + 1)
       : event.key === "ArrowUp" ? Math.max(0, current - 1)
-      : event.key === "PageDown" ? Math.min(last, current + page)
-      : event.key === "PageUp" ? Math.max(0, current - page)
+      : !cards && event.key === "PageDown" ? Math.min(last, current + page())
+      : !cards && event.key === "PageUp" ? Math.max(0, current - page())
       : event.key === "Home" ? 0
       : event.key === "End" ? last
       : null;
     if (next === null) return;
     event.preventDefault();
+    if (cards) return focusMobileRow(next);
     const nextRow = rowAt(next);
     if (selection && row.kind === "data" && event.shiftKey && nextRow?.kind === "data") {
       if (!selectionAnchorId || !selectionAnchorLoaded(selectionAnchorId)) selectionAnchorId = row.row.id;
@@ -1794,43 +1783,12 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
     const element = [...mobileViewport.querySelectorAll<HTMLElement>("[data-mobile-row-key]")].find(candidate => candidate.dataset.mobileRowKey === row.key);
     element?.focus({ preventScroll: true });
   }
-  function handleMobileRowKeyDown(event: KeyboardEvent, row: DisplayRow<Row>): void {
-    if (event.target !== event.currentTarget || event.altKey) return;
-    if (selection && !pending() && row.kind === "data" && (event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === "a") {
-      event.preventDefault();
-      selectMobileRows(true);
-      return;
-    }
-    const current = mobileRows().findIndex(candidate => candidate.key === row.key);
-    if (presentation?.keyDown(event, row, current, "cards")) return;
-    if (selection && !pending() && row.kind === "data" && !event.ctrlKey && !event.metaKey && event.key === " ") {
-      event.preventDefault();
-      changeRowSelection(row.row.id, !rowSelected(row.row.id), event.shiftKey);
-      return;
-    }
-    if (props.onRowActivate && !pending() && row.kind === "data" && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.key === "Enter") {
-      event.preventDefault();
-      props.onRowActivate(row.row.value());
-      return;
-    }
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-    const last = Math.max(0, mobileRows().length - 1);
-    const next = event.key === "ArrowDown" ? Math.min(last, current + 1)
-      : event.key === "ArrowUp" ? Math.max(0, current - 1)
-      : event.key === "Home" ? 0
-      : event.key === "End" ? last
-      : null;
-    if (next === null || current < 0) return;
-    event.preventDefault();
-    focusMobileRow(next);
-  }
-  function RowSelectionCell(cellProps: { readonly row: StableRow<Row> }): JSX.Element {
-    let selectRange = false;
-    return <td role={treePresentation ? "gridcell" : undefined} class="sheen-data-table-selection-cell" aria-colindex="1">
-      <Checkbox data-sheen-selection-control="" class="sheen-data-table-selection-control" label={selectionLabel(cellProps.row)} checked={rowSelected(cellProps.row.id)} disabled={pending()}
-        onPointerDown={event => { selectRange = event.shiftKey; }} onKeyDown={event => { if (event.key === " ") selectRange = event.shiftKey; }}
-        onCheckedChange={checked => { changeRowSelection(cellProps.row.id, checked, selectRange); selectRange = false; }} />
-    </td>;
+  function TableBodyMessage(): JSX.Element {
+    return <>
+      <Show when={bodyState() === "error"}><div class="sheen-data-table-state" role="alert"><strong>{messages().serverError}</strong><span>{errorMessage(error())}</span><Button onClick={retry}>{messages().retry}</Button></div></Show>
+      <Show when={bodyState() === "no-results"}><EmptyState kind="no-results"><Button onClick={clearQuery}>{clearQueryLabel()}</Button></EmptyState></Show>
+      <Show when={bodyState() === "empty"}><EmptyState kind="empty" /></Show>
+    </>;
   }
   function logicalColumnIndex(id: string): number {
     const index = orderedColumnStates().findIndex(column => column.id === id);
@@ -1875,7 +1833,7 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
     const GroupCell = presentation?.GroupCell;
     return GroupCell ? <GroupCell row={cellProps.row} column={cellProps.column.definition} label={cellProps.labelColumn} /> : null;
   }
-  function MobileSelectionControl(controlProps: { readonly row: StableRow<Row> }): JSX.Element {
+  function RowSelectionControl(controlProps: { readonly row: StableRow<Row> }): JSX.Element {
     let selectRange = false;
     return <Checkbox data-sheen-selection-control="" class="sheen-data-table-selection-control" label={selectionLabel(controlProps.row)} checked={rowSelected(controlProps.row.id)} disabled={pending()}
       onPointerDown={event => { selectRange = event.shiftKey; }} onKeyDown={event => { if (event.key === " ") selectRange = event.shiftKey; }}
@@ -1901,7 +1859,7 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
     const details = () => visibleDefinitions().filter(column => column !== title());
     return <>
       <div class="sheen-data-table-mobile-card-header">
-        <Show when={data()}>{value => <Show when={selection}><MobileSelectionControl row={value().row} /></Show>}</Show>
+        <Show when={data()}>{value => <Show when={selection}><RowSelectionControl row={value().row} /></Show>}</Show>
         <div class="sheen-data-table-mobile-title">
           <Show when={title()} fallback={data()?.row.id ?? displayGroupRow(cardProps.row)?.label ?? ""}>{column => <MobileCellContent row={cardProps.row} column={column()} title />}</Show>
         </div>
@@ -1990,9 +1948,7 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
               </div>}</For>
             </div>
           </Show>
-          <Show when={bodyState() === "error"}><div class="sheen-data-table-state" role="alert"><strong>{messages().serverError}</strong><span>{errorMessage(error())}</span><Button onClick={retry}>{messages().retry}</Button></div></Show>
-          <Show when={bodyState() === "no-results"}><EmptyState kind="no-results"><Button onClick={clearQuery}>{clearQueryLabel()}</Button></EmptyState></Show>
-          <Show when={bodyState() === "empty"}><EmptyState kind="empty" /></Show>
+          <TableBodyMessage />
         </td></tr></tbody>}>
           <tbody style={{ height: `${virtualizer.getTotalSize()}px` }}>
             <For each={renderedKeys()}>{key => {
@@ -2011,7 +1967,7 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
                 return <>
                   <Show when={selection}>
                     <Show when={dataRow()} fallback={<td role={treePresentation ? "gridcell" : undefined} class="sheen-data-table-selection-cell" aria-colindex="1" aria-hidden="true" />}>
-                      {value => <RowSelectionCell row={value().row} />}
+                      {value => <td role={treePresentation ? "gridcell" : undefined} class="sheen-data-table-selection-cell" aria-colindex="1"><RowSelectionControl row={value().row} /></td>}
                     </Show>
                   </Show>
                   <For each={visibleDefinitions()}>{column => {
@@ -2081,9 +2037,7 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
             <span class="sheen-data-table-state-label">{messages().loading}</span>
             <For each={coldRows.slice(0, 3)}>{() => <div class="sheen-data-table-mobile-skeleton"><Skeleton /><Skeleton /><Skeleton /></div>}</For>
           </div></Show>
-          <Show when={bodyState() === "error"}><div class="sheen-data-table-state" role="alert"><strong>{messages().serverError}</strong><span>{errorMessage(error())}</span><Button onClick={retry}>{messages().retry}</Button></div></Show>
-          <Show when={bodyState() === "no-results"}><EmptyState kind="no-results"><Button onClick={clearQuery}>{clearQueryLabel()}</Button></EmptyState></Show>
-          <Show when={bodyState() === "empty"}><EmptyState kind="empty" /></Show>
+          <TableBodyMessage />
         </div>}>
           <Show when={Boolean(selection || (!mobileQuery && mobileSortItems().length))}><div class="sheen-data-table-mobile-controls">
             <Show when={selection}><Checkbox data-sheen-selection-control="" class="sheen-data-table-selection-control" label={messages().selectPage}
@@ -2093,15 +2047,14 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
             <Show when={!mobileQuery && mobileSortItems().length > 0}><DropdownMenu trigger={messages().sort} items={mobileSortItems()} disabled={pending()} /></Show>
           </div></Show>
           <div class="sheen-data-table-mobile-list" role="list" aria-label={messages().cardView.replaceAll("{caption}", props.caption)}>
-            <Index each={mobileRows()}>{row => {
-              const current = row;
+            <Index each={mobileRows()}>{(current, index) => {
               const data = () => displayDataRow(current());
               const interactive = Boolean(props.onRowActivate || selection || treePresentation || actions().length > 0);
               const tabIndex = () => interactive ? mobileFocusableKey() === current().key ? 0 : -1 : undefined;
               return <div class="sheen-data-table-mobile-card" role="listitem" data-mobile-row-key={current().key} data-mobile-row-id={data()?.row.id} data-mobile-group-id={displayGroupRow(current())?.group.id}
                 data-selected={data() && rowSelected(data()?.row.id ?? "") ? "" : undefined} data-loading={data()?.pending ? "" : undefined} data-load-error={data() && data()?.error !== null ? "" : undefined}
                 tabIndex={tabIndex()} aria-busy={data()?.pending ? true : undefined}
-                onFocus={() => setActiveRowKey(current().key)} onKeyDown={event => handleMobileRowKeyDown(event, current())} onClick={event => handleRowClick(event, current())}>
+                onFocus={() => setActiveRowKey(current().key)} onKeyDown={event => handleRowKeyDown(event, current(), index, "cards")} onClick={event => handleRowClick(event, current())}>
                 <MobileCardBody row={current()} />
               </div>;
             }}</Index>

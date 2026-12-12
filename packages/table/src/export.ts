@@ -1,3 +1,5 @@
+import type { ResolvedColumn } from "./columns.ts";
+
 export type ExportValue = string | number | boolean | null;
 export interface ExportColumn<Row> {
   readonly id: string;
@@ -36,4 +38,17 @@ export function createClientExport<Row>(rows: readonly Row[], columns: readonly 
     toCSV: () => [headings.map(csvCell).join(","), ...values.map(row => row.map(csvCell).join(","))].join("\r\n") + "\r\n",
     toJSON: () => JSON.stringify(values.map(row => Object.fromEntries(keys.map((key, index) => [key, row[index]])))),
   });
+}
+
+export function createClientExportBlob<Row extends object>(
+  format: "csv" | "json",
+  rows: readonly Row[],
+  columns: readonly ResolvedColumn<Row>[],
+): Blob {
+  const data = createClientExport(rows, columns.flatMap(column => column.accessor
+    ? [{ id: column.id, header: column.header, value: column.accessor }]
+    : []));
+  return format === "csv"
+    ? new Blob([data.toCSV()], { type: "text/csv;charset=utf-8" })
+    : new Blob([data.toJSON()], { type: "application/json;charset=utf-8" });
 }
