@@ -6,6 +6,9 @@ test("accordion presentation has no initial motion and respects scoped RTL and r
   const dark = page.getByRole("group", { name: "Dark settings", exact: true });
   const light = page.getByRole("group", { name: "Light RTL settings", exact: true });
   expect(await dark.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
+  // Optional fonts keep the first paint's fallback for that navigation. Warm them before the visual check.
+  await page.evaluate(() => document.fonts.ready);
+  await page.reload();
   await expect(light).toHaveCSS("direction", "rtl");
   await expect(light.locator(".sheen-collapsible-content").first()).toHaveCSS("transition-duration", "0s, 0s");
   const trigger = dark.getByRole("button", { name: "General settings", exact: true });
