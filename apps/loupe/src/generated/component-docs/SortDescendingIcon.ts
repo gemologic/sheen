@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/sort-descending.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "sortDescending"
     },
     "controlsSupported": true,
     "template": "<SortDescendingIcon decorative={false} label=\"sortDescending\" />",
-    "codeInsertionOffset": 62
+    "codeInsertionOffset": 62,
+    "authored": {
+      "decorative": {
+        "start": 20,
+        "end": 38
+      },
+      "label": {
+        "start": 39,
+        "end": 61
+      }
+    }
   },
   "examples": [
     {
       "title": "sortDescending action",
-      "code": "<SortDescendingIcon decorative={false} label=\"sortDescending\" />"
+      "code": "import { SortDescendingIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<SortDescendingIcon decorative={false} label=\"sortDescending\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sortDescending"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sortDescending"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sortDescending"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sortDescending"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "sortDescending"
       }
     }
   ]

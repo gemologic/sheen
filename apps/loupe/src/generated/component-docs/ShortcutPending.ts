@@ -37,13 +37,13 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {},
     "controlsSupported": false,
-    "template": "<ShortcutProvider platform=\"other\" development={true}><ShortcutPending /></ShortcutProvider>",
-    "codeInsertionOffset": 71
+    "template": "<ShortcutProvider platform=\"other\" development><ShortcutScope scope=\"example\"><Stack gap=\"sm\"><Button shortcut={{ keys: \"g i\", scope: \"example\", label: \"Inbox\", group: \"Navigation\" }} onClick={() => setCount(value => value + 1)}>Inbox <Kbd>G I</Kbd></Button><Text>Focus the button and press G to see the next key.</Text><output>Activations: {count()}</output><ShortcutPending /></Stack></ShortcutScope></ShortcutProvider>",
+    "codeInsertionOffset": 376
   },
   "examples": [
     {
       "title": "Sequence feedback",
-      "code": "<ShortcutProvider platform=\"other\" development={true}><ShortcutPending /></ShortcutProvider>"
+      "code": "import { Button, ShortcutProvider, ShortcutPending, ShortcutScope, Stack, Text, Kbd } from \"@gemologic/sheen\";\nimport { createSignal } from \"solid-js\";\n\nexport function Example() {\n  const [count, setCount] = createSignal(0);\n  return (<ShortcutProvider platform=\"other\" development><ShortcutScope scope=\"example\"><Stack gap=\"sm\"><Button shortcut={{ keys: \"g i\", scope: \"example\", label: \"Inbox\", group: \"Navigation\" }} onClick={() => setCount(value => value + 1)}>Inbox <Kbd>G I</Kbd></Button><Text>Focus the button and press G to see the next key.</Text><output>Activations: {count()}</output><ShortcutPending /></Stack></ShortcutScope></ShortcutProvider>);\n}"
     }
   ],
   "variants": []

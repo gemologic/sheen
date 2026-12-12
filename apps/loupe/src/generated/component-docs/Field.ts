@@ -96,16 +96,28 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "required": false,
-      "disabled": false
+      "disabled": false,
+      "label": "Notes",
+      "description": "Visible to the team."
     },
     "controlsSupported": true,
-    "template": "<Field label=\"Notes\" description=\"Visible to the team.\">{control => <textarea {...control} />}</Field>",
-    "codeInsertionOffset": 55
+    "template": "<Field label=\"Notes\" description=\"Visible to the team.\">{control => <textarea class=\"sheen-input sheen-textarea\" {...control} />}</Field>",
+    "codeInsertionOffset": 55,
+    "authored": {
+      "label": {
+        "start": 7,
+        "end": 20
+      },
+      "description": {
+        "start": 21,
+        "end": 55
+      }
+    }
   },
   "examples": [
     {
       "title": "Custom native control",
-      "code": "<Field label=\"Notes\" description=\"Visible to the team.\">{control => <textarea {...control} />}</Field>"
+      "code": "import { Field } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Field label=\"Notes\" description=\"Visible to the team.\">{control => <textarea class=\"sheen-input sheen-textarea\" {...control} />}</Field>);\n}"
     }
   ],
   "variants": []

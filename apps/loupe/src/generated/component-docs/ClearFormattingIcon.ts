@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/clear-formatting.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "clearFormatting"
     },
     "controlsSupported": true,
     "template": "<ClearFormattingIcon decorative={false} label=\"clearFormatting\" />",
-    "codeInsertionOffset": 64
+    "codeInsertionOffset": 64,
+    "authored": {
+      "decorative": {
+        "start": 21,
+        "end": 39
+      },
+      "label": {
+        "start": 40,
+        "end": 63
+      }
+    }
   },
   "examples": [
     {
       "title": "clearFormatting action",
-      "code": "<ClearFormattingIcon decorative={false} label=\"clearFormatting\" />"
+      "code": "import { ClearFormattingIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<ClearFormattingIcon decorative={false} label=\"clearFormatting\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "clearFormatting"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "clearFormatting"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "clearFormatting"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "clearFormatting"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "clearFormatting"
       }
     }
   ]

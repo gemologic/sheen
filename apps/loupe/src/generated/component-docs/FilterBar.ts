@@ -88,7 +88,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Accepted enum filter",
-      "code": "<FilterBar columns={columns} value={filter()} onChange={setFilter} facets={{ status: { open: 12, closed: 4 } }} />"
+      "code": "import { FilterBar, defineColumns } from \"@gemologic/sheen-table\";\nimport { createSignal } from \"solid-js\";\nimport type { FilterNode } from \"@gemologic/sheen-table\";\n\nexport function Example() {\n  const columns = defineColumns<{ readonly id: string; readonly name: string; readonly status: string }>([\n    { id: \"name\", header: \"Name\", accessor: row => row.name, filter: { type: \"text\" } },\n    { id: \"status\", header: \"Status\", accessor: row => row.status, filter: { type: \"enum\", options: [\"open\", \"closed\"], faceted: true } },\n  ]);\n  const [filter, setFilter] = createSignal<FilterNode>({ kind: \"enum\", column: \"status\", operator: \"in\", values: [\"open\"] });\n  return (<FilterBar columns={columns} value={filter()} onChange={setFilter} facets={{ status: { open: 12, closed: 4 } }} />);\n}"
     }
   ],
   "variants": []

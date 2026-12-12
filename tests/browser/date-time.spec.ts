@@ -125,6 +125,26 @@ test("segmented fields and the time picker publish keyboard changes through ISO 
   await expect(page.locator('input[name="cutoff"]')).toHaveValue("01:31:00.000");
 });
 
+test("DateTimePicker browses zones and finds a city outside the demo shortlist", async ({ page }) => {
+  await page.goto("/components/DateTimePicker");
+  await ready(page);
+  const preview = page.locator("[data-playground-preview]").first();
+  const zone = preview.getByRole("combobox", { name: "Time zone" });
+  await preview.locator(".sheen-combobox-toggle").click();
+  await expect(page.getByRole("option", { name: "Asia/Tokyo" })).toBeAttached();
+  await zone.fill("Los Angeles");
+  await page.getByRole("option", { name: "America/Los Angeles" }).click();
+  await expect(zone).toHaveValue("America/Los Angeles");
+});
+
+test("DateTimePicker fits a narrow panel on a desktop", async ({ page }) => {
+  await page.goto("/date-time");
+  await ready(page);
+  const picker = instantCard(page).locator(".sheen-date-time-picker");
+  await picker.evaluate(element => { element.style.inlineSize = "340px"; });
+  expect(await picker.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+});
+
 test("DateTimePicker rejects ambiguous wall time until an explicit instant is chosen", async ({ page }) => {
   await page.goto("/date-time");
   await ready(page);

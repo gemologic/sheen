@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/chat.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "chat"
     },
     "controlsSupported": true,
     "template": "<ChatIcon decorative={false} label=\"chat\" />",
-    "codeInsertionOffset": 42
+    "codeInsertionOffset": 42,
+    "authored": {
+      "decorative": {
+        "start": 10,
+        "end": 28
+      },
+      "label": {
+        "start": 29,
+        "end": 41
+      }
+    }
   },
   "examples": [
     {
       "title": "chat action",
-      "code": "<ChatIcon decorative={false} label=\"chat\" />"
+      "code": "import { ChatIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<ChatIcon decorative={false} label=\"chat\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chat"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chat"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chat"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chat"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "chat"
       }
     }
   ]

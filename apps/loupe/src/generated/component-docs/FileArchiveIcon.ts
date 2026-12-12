@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/file-archive.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "fileArchive"
     },
     "controlsSupported": true,
     "template": "<FileArchiveIcon decorative={false} label=\"fileArchive\" />",
-    "codeInsertionOffset": 56
+    "codeInsertionOffset": 56,
+    "authored": {
+      "decorative": {
+        "start": 17,
+        "end": 35
+      },
+      "label": {
+        "start": 36,
+        "end": 55
+      }
+    }
   },
   "examples": [
     {
       "title": "fileArchive action",
-      "code": "<FileArchiveIcon decorative={false} label=\"fileArchive\" />"
+      "code": "import { FileArchiveIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<FileArchiveIcon decorative={false} label=\"fileArchive\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileArchive"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileArchive"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileArchive"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileArchive"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "fileArchive"
       }
     }
   ]

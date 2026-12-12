@@ -13,6 +13,16 @@ test("server markup contains the complete accounts page without JavaScript", asy
   await context.close();
 });
 
+test("overview prioritizes active investigations and opens the matching timeline", async ({ page }) => {
+  await page.goto("/");
+  const first = page.getByRole("region", { name: "Priority incidents" }).getByRole("link").first();
+  await expect(first).toContainText("SEV1");
+  await first.click();
+  const detail = page.getByTestId("incident-detail");
+  await expect(detail).toContainText("SEV1 · Investigating");
+  await expect(detail.getByRole("textbox", { name: "Responder note" })).toBeVisible();
+});
+
 test("live revalidation retains row identity and focus", async ({ page }) => {
   await page.goto("/accounts");
   const row = page.locator('tbody tr[data-row-id="AC-0000001"]');

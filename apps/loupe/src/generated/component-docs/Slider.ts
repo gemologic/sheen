@@ -164,29 +164,38 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Slider.tsx",
   "playground": {
     "defaults": {
-      "orientation": "horizontal"
+      "orientation": "horizontal",
+      "label": "Alert threshold"
     },
     "controlsSupported": true,
     "template": "<Slider label=\"Alert threshold\" defaultValue={0.75} formatOptions={{ style: \"percent\", maximumFractionDigits: 0 }} min={0} max={1} step={0.05} />",
-    "codeInsertionOffset": 143
+    "codeInsertionOffset": 143,
+    "authored": {
+      "label": {
+        "start": 8,
+        "end": 31
+      }
+    }
   },
   "examples": [
     {
       "title": "Percent threshold",
-      "code": "<Slider label=\"Alert threshold\" defaultValue={0.75} formatOptions={{ style: \"percent\", maximumFractionDigits: 0 }} min={0} max={1} step={0.05} />"
+      "code": "import { Slider } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Slider label=\"Alert threshold\" defaultValue={0.75} formatOptions={{ style: \"percent\", maximumFractionDigits: 0 }} min={0} max={1} step={0.05} />);\n}"
     }
   ],
   "variants": [
     {
       "label": "orientation: horizontal",
       "values": {
-        "orientation": "horizontal"
+        "orientation": "horizontal",
+        "label": "Alert threshold"
       }
     },
     {
       "label": "orientation: vertical",
       "values": {
-        "orientation": "vertical"
+        "orientation": "vertical",
+        "label": "Alert threshold"
       }
     }
   ]

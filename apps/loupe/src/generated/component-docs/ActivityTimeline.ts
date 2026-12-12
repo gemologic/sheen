@@ -77,7 +77,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Deployment activity",
-      "code": "<ActivityTimeline label=\"Deployment activity\" items={[{ id: \"approved\", title: \"Approved\", state: \"completed\", timestamp: \"2026-09-08T18:00:00Z\", timeLabel: \"2:00 PM\" }, { id: \"deploying\", title: \"Deploying\", state: \"current\" }]} />"
+      "code": "import { ActivityTimeline } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ActivityTimeline label=\"Deployment activity\" items={[{ id: \"approved\", title: \"Approved\", state: \"completed\", timestamp: \"2026-09-08T18:00:00Z\", timeLabel: \"2:00 PM\" }, { id: \"deploying\", title: \"Deploying\", state: \"current\" }]} />);\n}"
     }
   ],
   "variants": [

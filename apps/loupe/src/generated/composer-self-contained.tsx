@@ -264,7 +264,7 @@ const placements = [
 
 export default function GeneratedAdminApp() {
   const [workspace, setWorkspace] = createSignal("production");
-  const [detailsOpen, setDetailsOpen] = createSignal(true);
+  const [detailsOpen, setDetailsOpen] = createSignal(false);
   const [queryFilter, setQueryFilter] = createSignal<FilterNode>(initialQuery);
   return (
   <ThemeProvider>
@@ -277,8 +277,8 @@ export default function GeneratedAdminApp() {
           product={{ name: "Northstar operations", href: "/" }}
           workspace={{ label: "Workspace", currentId: workspace(), items: [{ id: "production", label: "Production" }, { id: "staging", label: "Staging" }], onChange: setWorkspace }}
           primaryNavigation={{ id: "primary", label: "Primary navigation", items: [{ kind: "link", id: "overview", label: "Overview", href: "/" }, { kind: "link", id: "accounts", label: "Accounts", href: "/accounts", match: "prefix" }] }}
-          currentView={<strong>Accounts</strong>}
-          globalSearch={<SearchInput label="Search application" />}
+          currentView={<strong>Northstar</strong>}
+          globalSearch={<SearchInput label="Search application" placeholder="Search workspace" />}
           actionGroups={[{ id: "create", label: "Create", role: "primary", items: [{ kind: "action", id: "new", label: "New account", onSelect: () => setDetailsOpen(true) }] }]}
           notifications={{ items: [{ kind: "link", id: "deployed", title: "Deploy completed", href: "/", timeLabel: "4 minutes ago" }] }}
           account={{ id: "ada", name: "Ada Lovelace", email: "ada@northstar.example.test", items: [{ kind: "action", id: "profile", label: "Profile settings", onSelect: () => undefined }] }}
@@ -299,9 +299,9 @@ export default function GeneratedAdminApp() {
             <Input label={"Search accounts"} placeholder={"Name, owner, or status"} />
             <Button size={"sm"} tone={"accent"} variant={"solid"} onClick={() => setDetailsOpen(true)}>{"Create account"}</Button>
           </Stack>
-          <Grid columns={2} gap={"lg"}>
+          <Grid columns={2} gap={"lg"} style={{ "grid-template-columns": "repeat(auto-fit, minmax(min(100%, max(20rem, 40%)), 1fr))" }}>
             <Card bordered={true} padding={"lg"} variant={"raised"}>
-              <Heading level={2} size={"h3"}>{"API latency"}</Heading>
+              <Heading level={2} size={"h3"}>{"Service health"}</Heading>
               <TimeSeries height={220} label={"API latency"} summary={"Median latency is steady; one p99 sample is missing."} tooltip={true} xLabel={"Time"} series={series} data={chartData} x={{ type: "time", tz: "UTC" }} y={{ format: "duration" }} legend={"inline"} />
             </Card>
             <Card bordered={true} padding={"lg"} variant={"raised"}>

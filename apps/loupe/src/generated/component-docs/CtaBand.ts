@@ -82,47 +82,59 @@ export const componentDoc = Object.freeze({
   "source": "packages/patterns/src/CtaBand.tsx",
   "playground": {
     "defaults": {
-      "headingLevel": 2
+      "headingLevel": 2,
+      "title": "Start building today"
     },
     "controlsSupported": true,
     "template": "<CtaBand title=\"Start building today\" description={<p>Free for open-source projects.</p>} actions={<Link href=\"/start\" variant=\"button\">Get started</Link>} />",
-    "codeInsertionOffset": 156
+    "codeInsertionOffset": 156,
+    "authored": {
+      "title": {
+        "start": 9,
+        "end": 37
+      }
+    }
   },
   "examples": [
     {
       "title": "Closing call to action",
-      "code": "<CtaBand title=\"Start building today\" description={<p>Free for open-source projects.</p>} actions={<Link href=\"/start\" variant=\"button\">Get started</Link>} />"
+      "code": "import { CtaBand } from \"@gemologic/sheen-patterns/marketing\";\nimport { Link } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<CtaBand title=\"Start building today\" description={<p>Free for open-source projects.</p>} actions={<Link href=\"/start\" variant=\"button\">Get started</Link>} />);\n}"
     }
   ],
   "variants": [
     {
       "label": "headingLevel: 2",
       "values": {
-        "headingLevel": 2
+        "headingLevel": 2,
+        "title": "Start building today"
       }
     },
     {
       "label": "headingLevel: 3",
       "values": {
-        "headingLevel": 3
+        "headingLevel": 3,
+        "title": "Start building today"
       }
     },
     {
       "label": "headingLevel: 4",
       "values": {
-        "headingLevel": 4
+        "headingLevel": 4,
+        "title": "Start building today"
       }
     },
     {
       "label": "headingLevel: 5",
       "values": {
-        "headingLevel": 5
+        "headingLevel": 5,
+        "title": "Start building today"
       }
     },
     {
       "label": "headingLevel: 6",
       "values": {
-        "headingLevel": 6
+        "headingLevel": 6,
+        "title": "Start building today"
       }
     }
   ]

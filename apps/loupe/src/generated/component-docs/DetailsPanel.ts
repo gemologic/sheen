@@ -142,7 +142,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Docked inspector",
-      "code": "<ThemeProvider><DetailsPanel panelId=\"order-42\" title=\"Order 42\" open onOpenChange={() => {}} resizable><p>Accepted detail</p></DetailsPanel></ThemeProvider>"
+      "code": "import { DetailsPanel } from \"@gemologic/sheen-patterns/admin\";\nimport { ThemeProvider } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ThemeProvider><DetailsPanel panelId=\"order-42\" title=\"Order 42\" open onOpenChange={() => {}} resizable><p>Accepted detail</p></DetailsPanel></ThemeProvider>);\n}"
     }
   ],
   "variants": [

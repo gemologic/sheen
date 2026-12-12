@@ -59,7 +59,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Refreshing existing content",
-      "code": "<LoadingState label=\"Orders\" phase=\"refresh\" fallback={<Skeleton shape=\"rectangle\" style={{ height: \"12rem\" }} />}><p>Existing orders</p></LoadingState>"
+      "code": "import { LoadingState } from \"@gemologic/sheen-patterns\";\nimport { Skeleton } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<LoadingState label=\"Orders\" phase=\"refresh\" fallback={<Skeleton shape=\"rectangle\" style={{ height: \"12rem\" }} />}><p>Existing orders</p></LoadingState>);\n}"
     }
   ],
   "variants": []

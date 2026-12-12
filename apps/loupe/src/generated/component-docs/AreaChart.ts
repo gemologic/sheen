@@ -158,7 +158,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Traffic volume",
-      "code": "<AreaChart label=\"Traffic\" summary=\"Reads remain above writes; one write sample is missing.\" xLabel=\"Interval\" series={trafficSeries} data={trafficData} x={{ type: \"number\" }} height={240} stacked />"
+      "code": "import { AreaChart, defineSeries } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  const trafficSeries = defineSeries([{ key: 'read', label: 'Reads', color: 'chart-1' }, { key: 'write', label: 'Writes', color: 'chart-2' }]);\n  const trafficData = { t: new Float64Array([1, 2, 3]), read: new Float64Array([20, 24, 22]), write: new Float64Array([8, Number.NaN, 12]) };\n  return (<AreaChart label=\"Traffic\" summary=\"Reads remain above writes; one write sample is missing.\" xLabel=\"Interval\" series={trafficSeries} data={trafficData} x={{ type: \"number\" }} height={240} stacked />);\n}"
     }
   ],
   "variants": [

@@ -63,7 +63,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "App notifications",
-      "code": "<ThemeProvider><NotificationCenter notifications={{ items: [{ kind: \"link\", id: \"deploy\", title: \"Deploy finished\", href: \"/deploys/1\" }] }} /></ThemeProvider>"
+      "code": "import { NotificationCenter } from \"@gemologic/sheen-patterns/admin\";\nimport { ThemeProvider } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ThemeProvider><NotificationCenter notifications={{ items: [{ kind: \"link\", id: \"deploy\", title: \"Deploy finished\", href: \"/deploys/1\" }] }} /></ThemeProvider>);\n}"
     }
   ],
   "variants": [

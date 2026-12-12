@@ -1,4 +1,4 @@
-import { Badge, Button, DescriptionDetails, DescriptionList, DescriptionTerm, Drawer, NumberText, Skeleton, Stack, Text, optimistic } from "@gemologic/sheen";
+import { Badge, Button, DescriptionDetails, DescriptionList, DescriptionTerm, Drawer, NumberText, Skeleton, Text, optimistic } from "@gemologic/sheen";
 import { DataTablePage } from "@gemologic/sheen-patterns";
 import type { DataTablePageViews, ToolbarGroup } from "@gemologic/sheen-patterns";
 import { useAdminServices } from "@gemologic/sheen-patterns/admin";
@@ -275,8 +275,8 @@ export default function Accounts() {
         mobileLayout={{ titleColumn: "name" }}
         onRowActivate={row => shell.showDetails({ id: row.id, title: row.name, render: () => <AccountDetails row={row} status={liveStatus(row)} /> })} />}</For>
     </DataTablePage>
-    <Drawer title="Advanced query" description="Nested conditions apply to the complete server query, not the visible page." open={queryOpen()} onOpenChange={setQueryOpen}
-      footer={<Stack gap="sm"><Button variant="solid" tone="accent" onClick={() => batch(() => { setFilter(untrack(queryDraft)); setQueryOpen(false); })}>Apply query</Button></Stack>}>
+    <Drawer class="ops-query-drawer" title="Advanced query" description="Rules apply to all accounts across every page." open={queryOpen()} onOpenChange={setQueryOpen}
+      footer={<><Button variant="ghost" onClick={() => setQueryDraft(emptyFilter)}>Clear rules</Button><Button variant="solid" tone="accent" onClick={() => batch(() => { setFilter(untrack(queryDraft)); setQueryOpen(false); })}>Apply query</Button></>}>
       <QueryBuilder columns={queryColumns} value={queryDraft()} onChange={setQueryDraft} label="Account query" />
     </Drawer>
   </div>;

@@ -71,7 +71,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Daily deploys with a missing day",
-      "code": "<BarSparkline values={deploys} label=\"Deploys per day over the last week\" color=\"chart-2\" />"
+      "code": "import { BarSparkline } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  const deploys = new Float64Array([3, 5, 2, Number.NaN, 6, 4, 7]);\n  return (<BarSparkline values={deploys} label=\"Deploys per day over the last week\" color=\"chart-2\" />);\n}"
     }
   ],
   "variants": []

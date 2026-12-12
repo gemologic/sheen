@@ -170,41 +170,52 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Combobox.tsx",
   "playground": {
     "defaults": {
-      "filter": "contains"
+      "filter": "contains",
+      "label": "Owner"
     },
     "controlsSupported": true,
     "template": "<Combobox label=\"Owner\" options={[{ value: \"ada\", label: \"Ada\" }]} defaultValue=\"ada\" />",
-    "codeInsertionOffset": 86
+    "codeInsertionOffset": 86,
+    "authored": {
+      "label": {
+        "start": 10,
+        "end": 23
+      }
+    }
   },
   "examples": [
     {
       "title": "App-owned results",
-      "code": "<Combobox label=\"Owner\" options={[{ value: \"ada\", label: \"Ada\" }]} defaultValue=\"ada\" />"
+      "code": "import { Combobox } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Combobox label=\"Owner\" options={[{ value: \"ada\", label: \"Ada\" }]} defaultValue=\"ada\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "filter: contains",
       "values": {
-        "filter": "contains"
+        "filter": "contains",
+        "label": "Owner"
       }
     },
     {
       "label": "filter: startsWith",
       "values": {
-        "filter": "startsWith"
+        "filter": "startsWith",
+        "label": "Owner"
       }
     },
     {
       "label": "filter: endsWith",
       "values": {
-        "filter": "endsWith"
+        "filter": "endsWith",
+        "label": "Owner"
       }
     },
     {
       "label": "filter: false",
       "values": {
-        "filter": false
+        "filter": false,
+        "label": "Owner"
       }
     }
   ]

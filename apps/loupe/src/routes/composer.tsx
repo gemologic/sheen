@@ -1,10 +1,11 @@
+import { Title } from "@solidjs/meta";
 import { Button, Card, Heading, Input, NumberField, Select, Stack, Switch, Text, Textarea, useTheme } from "@gemologic/sheen";
 import type { SelectOption, ThemeState } from "@gemologic/sheen";
 import { CodeBlock } from "@gemologic/sheen-code";
 import { accentNames, bundledThemeMetadata, isAccentName } from "@gemologic/sheen-tokens";
 import { adminChromeZones, adminPlacementTargets } from "@gemologic/sheen-patterns/admin-config";
 import type { AdminActionAppearance, AdminChromeAppearance, AdminChromeTarget, AdminChromeZone, AdminNavigationAppearance, AdminPreset } from "@gemologic/sheen-patterns/admin-config";
-import { For, Show, Suspense, createEffect, createMemo, createSignal, lazy, onCleanup, onMount } from "solid-js";
+import { For, Show, Suspense, createEffect, createMemo, createSignal, lazy, on, onCleanup, onMount } from "solid-js";
 import type { JSX } from "solid-js";
 import { composerAllowedRegions, composerCatalog, composerCatalogEntry, createComposerNode } from "../composer/catalog.ts";
 import type { ComposerPropEditor } from "../composer/catalog.ts";
@@ -215,11 +216,20 @@ export default function ComposerRoute(): JSX.Element {
   const [selectedId, setSelectedId] = createSignal<string>();
   const [insertComponent, setInsertComponent] = createSignal<ComposerComponentName>("Card");
   const [previewTheme, setPreviewTheme] = createSignal<ThemeState>({ ...rootTheme.state(), density: "compact" });
-  const [viewport, setViewport] = createSignal("1440x900");
+  const [fit, setFit] = createSignal(true);
+  const [paletteVisible, setPaletteVisible] = createSignal(true);
+  const [inspectorVisible, setInspectorVisible] = createSignal(true);
+  const [canvasWidth, setCanvasWidth] = createSignal(0);
+  let canvas: HTMLDivElement | undefined;
+  let stage: HTMLDivElement | undefined;
+  const [panel, setPanel] = createSignal("Canvas");
   const [width, setWidth] = createSignal<number | null>(1440);
   const [height, setHeight] = createSignal<number | null>(900);
+  const viewport = () => viewportOptions.find(item => item.value === `${width()}x${height()}`)?.value ?? null;
+  const scale = () => fit() && canvasWidth() > 0 ? Math.min(1, Math.max(1, canvasWidth() - 2) / (width() ?? 1440)) : 1;
   const [codeMode, setCodeMode] = createSignal<ComposerGenerationMode>("self-contained");
-  const [jsonSource, setJsonSource] = createSignal(serializeComposerDocument(defaultComposerDocument));
+  const starterSource = serializeComposerDocument(defaultComposerDocument);
+  const [jsonSource, setJsonSource] = createSignal(starterSource);
   const [status, setStatus] = createSignal("Starter ready. Select a block or add a component.");
   const [recovered, setRecovered] = createSignal<ComposerDocument>();
   const [draftWritable, setDraftWritable] = createSignal(false);
@@ -273,6 +283,7 @@ export default function ComposerRoute(): JSX.Element {
   createEffect(() => {
     const current = document();
     if (!draftWritable()) return;
+    if (!history().past.length && !history().future.length && serializeComposerDocument(current) === starterSource) return;
     const result = writeComposerDraft(browserStorage(), draftKey, current);
     if (!result.ok) {
       setDraftWritable(false);
@@ -288,7 +299,8 @@ export default function ComposerRoute(): JSX.Element {
     setHistory(current => commitComposerHistory(current, next));
     if (nextSelected !== undefined) {
       setSelectedId(nextSelected);
-      setFocusId(nextSelected);
+      if (window.matchMedia("(width < 768px)").matches) setPanel("Inspector");
+      else setFocusId(nextSelected);
     }
     announce(message);
   };
@@ -315,14 +327,14 @@ export default function ComposerRoute(): JSX.Element {
     setThemeEdited(true);
     setPreviewTheme(current => ({ ...current, ...next }));
   };
+  const viewportKey = "sheen-loupe-viewport";
   const updateViewport = (value: string): void => {
     const dimensions = value.split("x").map(part => Number(part));
     const nextWidth = dimensions[0];
     const nextHeight = dimensions[1];
-    if (!Number.isFinite(nextWidth) || !Number.isFinite(nextHeight)) return;
-    setViewport(value);
-    setWidth(nextWidth ?? null);
-    setHeight(nextHeight ?? null);
+    if (!nextWidth || !nextHeight || nextWidth < 320 || nextWidth > 1600 || nextHeight < 480 || nextHeight > 1200) return;
+    setWidth(nextWidth);
+    setHeight(nextHeight);
   };
   const undo = (): void => {
     const next = undoComposerHistory(history());
@@ -374,13 +386,56 @@ export default function ComposerRoute(): JSX.Element {
     setSelectedId(undefined);
     setRecovered(undefined);
     setDraftWritable(result.ok);
-    setJsonSource(serializeComposerDocument(defaultComposerDocument));
+    setJsonSource(starterSource);
     announce(result.ok ? "Reset to the polished starter and cleared its local draft." : `Reset the document, but could not clear storage: ${result.message}`);
   };
 
   onMount(() => {
+    let restoringViewport = true;
+    // Let NumberField accept any edits made to the server markup before applying a preset.
+    queueMicrotask(() => {
+      if (!canvas?.isConnected) return;
+      if (width() !== 1440 || height() !== 900) {
+        restoringViewport = false;
+        return;
+      }
+      let saved = "";
+      try { saved = window.localStorage.getItem(viewportKey) ?? ""; }
+      catch { /* Preview preferences are optional. */ }
+      if (saved) updateViewport(saved);
+      else if (window.matchMedia("(width < 768px)").matches) updateViewport("390x844");
+      restoringViewport = false;
+    });
+    createEffect(on([width, height], ([w, h]) => {
+      if (restoringViewport || !w || !h) return;
+      try { window.localStorage.setItem(viewportKey, `${w}x${h}`); }
+      catch { announce("Preview size changed for this session only."); }
+    }, { defer: true }));
+    if (canvas) {
+      let resizeFrame = 0;
+      let available = 0;
+      const observer = new ResizeObserver(entries => {
+        const bounds = entries.find(entry => entry.target === canvas);
+        if (bounds && bounds.contentRect.width > 0) available = bounds.contentRect.width;
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(() => {
+          setCanvasWidth(available);
+          // Native resize writes inline dimensions. Mirror those edits in the viewport fields.
+          if (!fit() && stage && stage.clientWidth && (stage.style.width || stage.style.height)) {
+            setWidth(stage.clientWidth);
+            setHeight(stage.clientHeight);
+          }
+        });
+      });
+      observer.observe(canvas);
+      if (stage) observer.observe(stage);
+      onCleanup(() => {
+        observer.disconnect();
+        cancelAnimationFrame(resizeFrame);
+      });
+    }
     const saved = readComposerDraft(browserStorage(), draftKey);
-    if (saved.kind === "empty") {
+    if (saved.kind === "empty" || (saved.kind === "ready" && serializeComposerDocument(saved.document) === starterSource)) {
       setDraftWritable(true);
       announce("Starter ready. Local draft saving is active.");
     } else if (saved.kind === "ready") {
@@ -429,18 +484,28 @@ export default function ComposerRoute(): JSX.Element {
   });
   const contentRegions: readonly ComposerRegionId[] = ["page-header", "toolbar", "main-grid", "details-panel", "status-bar", "overlays"];
 
-  return <main class="loupe-composer-page">
+  return <main class="loupe-composer-page" data-panel={panel()}>
+    <Title>Application Composer · Sheen</Title>
     <header class="loupe-composer-heading">
-      <div><Heading level={1}>Application Composer</Heading><Text tone="muted">Start from the compact AdminApp baseline, then move branded chrome and compose real Sheen components. Output is copyable TSX, not a runtime page schema.</Text></div>
+      <div><Heading level={1}><span>Application </span>Composer</Heading><Text tone="muted">Choose a layout, select a block to edit it, then copy the TSX into your app.</Text></div>
       <div class="loupe-composer-heading-actions">
         <Button size="sm" variant="outline" onClick={undo} disabled={history().past.length === 0}>Undo</Button>
-        <Button size="sm" variant="outline" onClick={redo} disabled={history().future.length === 0}>Redo</Button>
-        <Button size="sm" variant="outline" tone="danger" onClick={reset}>Reset starter</Button>
+        <Button class="loupe-composer-desktop" size="sm" variant="outline" onClick={redo} disabled={history().future.length === 0}>Redo</Button>
+        <Button class="loupe-composer-desktop" size="sm" variant="outline" tone="danger" onClick={reset}>Reset starter</Button>
+        <Button size="sm" variant="solid" tone="accent" onClick={() => { void copyCode(); }}>Copy TSX</Button>
       </div>
     </header>
-    <div class="loupe-composer-status" role="status" aria-live="polite">{status()}</div>
+    <nav class="loupe-composer-panels" aria-label="Editor panels">
+      <For each={["Canvas", "Components", "Inspector", "Settings"]}>{name =>
+        <Button variant="ghost" aria-pressed={panel() === name} onClick={() => {
+          if (name === "Components") setPaletteVisible(true);
+          if (name === "Inspector") setInspectorVisible(true);
+          setPanel(name);
+        }}>{name}</Button>
+      }</For>
+    </nav>
     <Show when={recovered()}>{draft => <section class="loupe-composer-recovery" aria-label="Recovered draft">
-      <Text>A local draft is available. The server-rendered starter stays in place until you choose to restore it.</Text>
+      <Text>A local draft is available. Restore it to continue editing or discard it to start over.</Text>
       <Button size="sm" variant="outline" onClick={() => {
         setHistory(createComposerHistory(draft()));
         setJsonSource(serializeComposerDocument(draft()));
@@ -455,6 +520,10 @@ export default function ComposerRoute(): JSX.Element {
       }}>Discard draft</Button>
     </section>}</Show>
 
+    <div class="loupe-composer-mobile-settings">
+      <Button size="sm" onClick={redo} disabled={history().future.length === 0}>Redo</Button>
+      <Button size="sm" tone="danger" onClick={reset}>Reset starter</Button>
+    </div>
     <section class="loupe-composer-axis-bar" aria-label="Preview and AdminApp configuration">
       <Select label="AdminApp preset" value={document().preset} options={presetOptions} onValueChange={value => {
         const next = preset(value);
@@ -472,57 +541,74 @@ export default function ComposerRoute(): JSX.Element {
         const next = actions(value);
         if (next) safely(() => commit(setComposerAppearance(document(), { ...document().appearance, actions: next }), `Action appearance changed to ${next}.`));
       }} />
-      <Select label="Theme" value={previewTheme().theme} options={bundledThemeMetadata.map(item => ({ value: item.id, label: item.label }))} onValueChange={value => {
-        if (value && bundledThemeMetadata.some(item => item.id === value)) updateTheme({ theme: value });
-      }} />
-      <Select label="Accent" value={previewTheme().accent} options={accentNames.map(value => ({ value, label: value[0]?.toUpperCase() + value.slice(1) }))} onValueChange={value => {
-        if (value && isAccentName(value)) updateTheme({ accent: value });
-      }} />
-      <Select label="Mode" value={previewTheme().mode} options={modeOptions} onValueChange={value => { const next = mode(value); if (next) updateTheme({ mode: next }); }} />
-      <Select label="Density" value={previewTheme().density} options={densityOptions} onValueChange={value => { const next = density(value); if (next) updateTheme({ density: next }); }} />
-      <Select label="Radius" value={previewTheme().radius} options={radiusOptions} onValueChange={value => { const next = radius(value); if (next) updateTheme({ radius: next }); }} />
-      <Select label="Motion" value={previewTheme().motion} options={motionOptions} onValueChange={value => { const next = motion(value); if (next) updateTheme({ motion: next }); }} />
-      <Select label="Direction" value={previewTheme().direction} options={directionOptions} onValueChange={value => { const next = direction(value); if (next) updateTheme({ direction: next }); }} />
-      <Select label="Locale" value={previewTheme().locale} options={localeOptions} onValueChange={value => { if (value) updateTheme({ locale: value }); }} />
-      <Select label="Viewport" value={viewport()} options={viewportOptions} onValueChange={value => { if (value) updateViewport(value); }} />
     </section>
+    <div class="loupe-composer-config">
+      <details class="loupe-composer-placements">
+        <summary>Preview theme and locale</summary>
+        <div class="loupe-composer-placement-grid">
+          <Select label="Theme" value={previewTheme().theme} options={bundledThemeMetadata.map(item => ({ value: item.id, label: item.label }))} onValueChange={value => {
+            if (value && bundledThemeMetadata.some(item => item.id === value)) updateTheme({ theme: value });
+          }} />
+          <Select label="Accent" value={previewTheme().accent} options={accentNames.map(value => ({ value, label: value[0]?.toUpperCase() + value.slice(1) }))} onValueChange={value => {
+            if (value && isAccentName(value)) updateTheme({ accent: value });
+          }} />
+          <Select label="Mode" value={previewTheme().mode} options={modeOptions} onValueChange={value => { const next = mode(value); if (next) updateTheme({ mode: next }); }} />
+          <Select label="Density" value={previewTheme().density} options={densityOptions} onValueChange={value => { const next = density(value); if (next) updateTheme({ density: next }); }} />
+          <Select label="Radius" value={previewTheme().radius} options={radiusOptions} onValueChange={value => { const next = radius(value); if (next) updateTheme({ radius: next }); }} />
+          <Select label="Motion" value={previewTheme().motion} options={motionOptions} onValueChange={value => { const next = motion(value); if (next) updateTheme({ motion: next }); }} />
+          <Select label="Direction" value={previewTheme().direction} options={directionOptions} onValueChange={value => { const next = direction(value); if (next) updateTheme({ direction: next }); }} />
+          <Select label="Locale" value={previewTheme().locale} options={localeOptions} onValueChange={value => { if (value) updateTheme({ locale: value }); }} />
+        </div>
+      </details>
+      <details class="loupe-composer-placements">
+        <summary>Place navigation, account, and app chrome</summary>
+        <div class="loupe-composer-placement-grid">
+          <For each={adminChromeZones}>{zone => {
+            const location = () => findComposerNode(document(), `placement-${zone}`);
+            const placementValue = () => {
+              const current = location()?.node;
+              return current?.type === "placement" ? current.target : null;
+            };
+            return <Select label={`${zoneLabels[zone]} placement`} value={placementValue()}
+              options={adminPlacementTargets[zone].map(value => ({ value, label: targetLabels[value] }))} onValueChange={value => {
+                const next = target(value, zone);
+                if (next) safely(() => commit(setComposerPlacement(document(), zone, next), `${zoneLabels[zone]} moved to ${targetLabels[next]}.`));
+              }} />;
+          }}</For>
+        </div>
+      </details>
+    </div>
 
-    <details class="loupe-composer-placements">
-      <summary>Place navigation, account, and app chrome</summary>
-      <div class="loupe-composer-placement-grid">
-        <For each={adminChromeZones}>{zone => {
-          const location = () => findComposerNode(document(), `placement-${zone}`);
-          const placementValue = () => {
-            const current = location()?.node;
-            return current?.type === "placement" ? current.target : null;
-          };
-          return <Select label={`${zoneLabels[zone]} placement`} value={placementValue()}
-            options={adminPlacementTargets[zone].map(value => ({ value, label: targetLabels[value] }))} onValueChange={value => {
-              const next = target(value, zone);
-              if (next) safely(() => commit(setComposerPlacement(document(), zone, next), `${zoneLabels[zone]} moved to ${targetLabels[next]}.`));
-            }} />;
-        }}</For>
-      </div>
-    </details>
-
-    <div class="loupe-composer-workspace">
+    <div class="loupe-composer-tools actions" role="group" aria-label="Canvas tools">
+      <Button size="sm" aria-pressed={paletteVisible()} onClick={() => setPaletteVisible(value => !value)}>{paletteVisible() ? "Hide components" : "Show components"}</Button>
+      <Button size="sm" aria-pressed={inspectorVisible()} onClick={() => setInspectorVisible(value => !value)}>{inspectorVisible() ? "Hide inspector" : "Show inspector"}</Button>
+      <Button size="sm" onClick={() => setFit(value => !value)}>{fit() ? "Actual size" : "Fit to width"}</Button>
+      <span>{Math.round(scale() * 100)}%</span>
+      <span class="loupe-composer-status" role="status" aria-live="polite">{status()}</span>
+    </div>
+    <div class="loupe-composer-workspace" data-palette={paletteVisible()} data-inspector={inspectorVisible()}>
       <div ref={paletteRoot} class="loupe-composer-palette-column" data-drag-ready={dragReady() || undefined}>
         <Suspense fallback={<Card><Text>Loading component palette…</Text></Card>}><ComposerPalette onChoose={component => add(component)} /></Suspense>
       </div>
 
       <section class="loupe-composer-canvas-column" aria-labelledby="composer-canvas-heading">
         <div class="loupe-composer-canvas-heading">
-          <div><Heading id="composer-canvas-heading" level={2} size="h4">Preview canvas</Heading><Text size="caption" tone="muted">Resize the frame, use the viewport presets, or drag a palette item to a semantic region.</Text></div>
+          <div><Heading id="composer-canvas-heading" level={2} size="h4">Preview canvas</Heading>
+            <Select label="Viewport" placeholder="Custom" value={viewport()} options={viewportOptions} onValueChange={value => { if (value) updateViewport(value); }} />
+          </div>
+          <Button class="loupe-composer-zoom" size="sm" aria-pressed={fit()} onClick={() => setFit(value => !value)}>{fit() ? `Fit · ${Math.round(scale() * 100)}%` : "100%"} ↔</Button>
           <div class="loupe-composer-dimensions">
             <NumberField label="Width" value={width()} min={320} max={1600} onValueChange={setWidth} />
             <NumberField label="Height" value={height()} min={480} max={1200} onValueChange={setHeight} />
           </div>
         </div>
-        <div class="loupe-composer-canvas-scroll" role="region" aria-label="Scrollable preview canvas" tabIndex={0}>
-          <div class="loupe-composer-viewport" style={`--loupe-composer-width:${width() ?? 1440}px;--loupe-composer-height:${height() ?? 900}px`}>
-            <iframe ref={frame} title="Editable AdminApp preview" src="/composer-preview" data-composer-ready={previewReady() || undefined} onLoad={sendPreview} />
-            <div ref={dropTargets} class="loupe-composer-drop-targets" data-active={dragActive() || undefined} aria-hidden="true">
-              <For each={contentRegions}>{region => <div data-composer-drop-region={region}><span>{regionLabels[region]}</span></div>}</For>
+        <div ref={canvas} class="loupe-composer-canvas-scroll" role="region" aria-label="Scrollable preview canvas" tabIndex={0}>
+          <div ref={stage} class="loupe-composer-stage" data-fit={fit() || undefined} style={`--loupe-composer-scale:${scale()};--loupe-composer-width:${width() ?? 1440}px;--loupe-composer-height:${height() ?? 900}px`}>
+            <div class="loupe-composer-viewport">
+              <iframe ref={frame} title="Editable AdminApp preview" src="/composer-preview" data-composer-ready={previewReady() || undefined} onLoad={sendPreview} />
+              <div ref={dropTargets} class="loupe-composer-drop-targets" data-active={dragActive() || undefined} aria-hidden="true">
+                <For each={contentRegions}>{region => <div data-composer-drop-region={region}><span>{regionLabels[region]}</span></div>}</For>
+              </div>
             </div>
           </div>
         </div>
@@ -593,9 +679,8 @@ export default function ComposerRoute(): JSX.Element {
 
     <section class="loupe-composer-output" aria-labelledby="composer-output-heading">
       <div class="loupe-composer-output-heading">
-        <div><Heading id="composer-output-heading" level={2}>Copyable output</Heading><Text tone="muted">The JSON schema is private and unstable. Generated TSX uses public Sheen imports and deterministic fixtures.</Text></div>
+        <div><Heading id="composer-output-heading" level={2}>Copyable output</Heading><Text tone="muted">Copy TSX for your app or export JSON to edit this layout in Composer later.</Text></div>
         <Select label="TSX output" value={codeMode()} options={generationOptions} onValueChange={value => { const next = generationMode(value); if (next) setCodeMode(next); }} />
-        <Button onClick={() => { void copyCode(); }}>Copy TSX</Button>
         <Button onClick={exportJson}>Export JSON</Button>
       </div>
       <CodeBlock code={generated()} language="tsx" filename={`${document().id}.tsx`} label="Generated Composer TSX" lineNumbers copyable />

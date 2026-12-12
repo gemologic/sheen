@@ -51,27 +51,37 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/ButtonGroup.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Document actions"
+    },
     "controlsSupported": true,
-    "template": "<ButtonGroup label=\"Document actions\"><Button>Save</Button><Button>Discard</Button></ButtonGroup>",
-    "codeInsertionOffset": 37
+    "template": "<ButtonGroup label=\"Document actions\"><Button variant=\"solid\" tone=\"accent\">Save</Button><Button>Discard</Button></ButtonGroup>",
+    "codeInsertionOffset": 37,
+    "authored": {
+      "label": {
+        "start": 13,
+        "end": 37
+      }
+    }
   },
   "examples": [
     {
       "title": "Document actions",
-      "code": "<ButtonGroup label=\"Document actions\"><Button>Save</Button><Button>Discard</Button></ButtonGroup>"
+      "code": "import { Button, ButtonGroup } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ButtonGroup label=\"Document actions\"><Button variant=\"solid\" tone=\"accent\">Save</Button><Button>Discard</Button></ButtonGroup>);\n}"
     }
   ],
   "variants": [
     {
       "label": "orientation: horizontal",
       "values": {
+        "label": "Document actions",
         "orientation": "horizontal"
       }
     },
     {
       "label": "orientation: vertical",
       "values": {
+        "label": "Document actions",
         "orientation": "vertical"
       }
     }

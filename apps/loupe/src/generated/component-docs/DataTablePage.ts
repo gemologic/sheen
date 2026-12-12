@@ -151,7 +151,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Continuous client table page",
-      "code": "<DataTablePage title=\"Accounts\" toolbarLabel=\"Account actions\" loadingFallback={<div>Loading accounts</div>}><section aria-label=\"Accounts table\">Accepted table region</section></DataTablePage>"
+      "code": "import { DataTablePage } from \"@gemologic/sheen-patterns\";\n\nexport function Example() {\n  return (<DataTablePage title=\"Accounts\" toolbarLabel=\"Account actions\" loadingFallback={<div>Loading accounts</div>}><section aria-label=\"Accounts table\">Accepted table region</section></DataTablePage>);\n}"
     }
   ],
   "variants": []

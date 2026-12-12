@@ -143,5 +143,11 @@ test("filter chips have a bounded dark visual baseline", async ({ page }) => {
   editor = await chooseColumn(page, section, "Amount");
   await editor.getByRole("spinbutton", { name: "Value" }).fill("10");
   await editor.getByRole("button", { name: "Apply filter" }).click();
+  const remove = section.locator(".sheen-filter-remove").first();
+  const target = await remove.boundingBox();
+  const icon = await remove.locator("svg").boundingBox();
+  if (!target || !icon) throw new Error("Missing filter removal control");
+  expect(Math.abs(target.y + target.height / 2 - icon.y - icon.height / 2)).toBeLessThanOrEqual(1);
+  expect(Math.abs(target.x + target.width / 2 - icon.x - icon.width / 2)).toBeLessThanOrEqual(1);
   await expect(section.locator(".sheen-data-table")).toHaveScreenshot("filter-bar-dark.png", { animations: "disabled" });
 });

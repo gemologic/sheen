@@ -83,46 +83,61 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Notice.tsx",
   "playground": {
     "defaults": {
-      "tone": "info",
-      "dismissLabel": "Dismiss"
+      "dismissLabel": "Dismiss",
+      "tone": "warning",
+      "heading": "Scheduled maintenance"
     },
     "controlsSupported": true,
     "template": "<>{visible() && <Banner tone=\"warning\" heading=\"Scheduled maintenance\" actions={<Link href=\"/status\">Status page</Link>} onDismiss={() => setVisible(false)}>Writes pause Saturday 02:00 to 02:30 UTC.</Banner>}</>",
-    "codeInsertionOffset": 156
+    "codeInsertionOffset": 156,
+    "authored": {
+      "tone": {
+        "start": 24,
+        "end": 38
+      },
+      "heading": {
+        "start": 39,
+        "end": 70
+      }
+    }
   },
   "examples": [
     {
       "title": "Alert composition",
-      "code": "<>{visible() && <Banner tone=\"warning\" heading=\"Scheduled maintenance\" actions={<Link href=\"/status\">Status page</Link>} onDismiss={() => setVisible(false)}>Writes pause Saturday 02:00 to 02:30 UTC.</Banner>}</>"
+      "code": "import { Banner, Link } from \"@gemologic/sheen\";\nimport { createSignal } from \"solid-js\";\n\nexport function Example() {\n  const [visible, setVisible] = createSignal(true);\n  return (<>{visible() && <Banner tone=\"warning\" heading=\"Scheduled maintenance\" actions={<Link href=\"/status\">Status page</Link>} onDismiss={() => setVisible(false)}>Writes pause Saturday 02:00 to 02:30 UTC.</Banner>}</>);\n}"
     }
   ],
   "variants": [
     {
       "label": "tone: info",
       "values": {
+        "dismissLabel": "Dismiss",
         "tone": "info",
-        "dismissLabel": "Dismiss"
+        "heading": "Scheduled maintenance"
       }
     },
     {
       "label": "tone: success",
       "values": {
+        "dismissLabel": "Dismiss",
         "tone": "success",
-        "dismissLabel": "Dismiss"
+        "heading": "Scheduled maintenance"
       }
     },
     {
       "label": "tone: warning",
       "values": {
+        "dismissLabel": "Dismiss",
         "tone": "warning",
-        "dismissLabel": "Dismiss"
+        "heading": "Scheduled maintenance"
       }
     },
     {
       "label": "tone: danger",
       "values": {
+        "dismissLabel": "Dismiss",
         "tone": "danger",
-        "dismissLabel": "Dismiss"
+        "heading": "Scheduled maintenance"
       }
     }
   ]

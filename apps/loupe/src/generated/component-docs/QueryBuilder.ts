@@ -78,17 +78,23 @@ export const componentDoc = Object.freeze({
   "source": "packages/table/src/QueryBuilder.tsx",
   "playground": {
     "defaults": {
-      "label": "Query builder",
-      "disabled": false
+      "disabled": false,
+      "label": "Account query"
     },
     "controlsSupported": true,
     "template": "<QueryBuilder columns={queryColumns} value={filter()} onChange={setFilter} label=\"Account query\" />",
-    "codeInsertionOffset": 97
+    "codeInsertionOffset": 97,
+    "authored": {
+      "label": {
+        "start": 75,
+        "end": 96
+      }
+    }
   },
   "examples": [
     {
       "title": "Nested account query",
-      "code": "<QueryBuilder columns={queryColumns} value={filter()} onChange={setFilter} label=\"Account query\" />"
+      "code": "import { QueryBuilder } from \"@gemologic/sheen-table\";\nimport { createSignal } from \"solid-js\";\nimport type { FilterNode, QueryBuilderColumn } from \"@gemologic/sheen-table/core\";\n\nexport function Example() {\n  const queryColumns = [\n    { id: \"name\", label: \"Name\", type: \"text\" },\n    { id: \"status\", label: \"Status\", type: \"enum\", options: [\"active\", \"paused\"] },\n  ] satisfies readonly QueryBuilderColumn[];\n  const [filter, setFilter] = createSignal<FilterNode>({ kind: \"and\", children: [\n    { kind: \"text\", column: \"name\", operator: \"contains\", value: \"Acme\", caseSensitive: false },\n    { kind: \"enum\", column: \"status\", operator: \"in\", values: [\"active\"] },\n  ] });\n  return (<QueryBuilder columns={queryColumns} value={filter()} onChange={setFilter} label=\"Account query\" />);\n}"
     }
   ],
   "variants": []

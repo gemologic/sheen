@@ -84,15 +84,23 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/CheckboxGroup.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Alert channels"
+    },
     "controlsSupported": true,
     "template": "<CheckboxGroup label=\"Alert channels\" name=\"channels\" options={[{ value: \"email\", label: \"Email\" }, { value: \"desktop\", label: \"Desktop\" }]} defaultValue={[\"email\"]} />",
-    "codeInsertionOffset": 166
+    "codeInsertionOffset": 166,
+    "authored": {
+      "label": {
+        "start": 15,
+        "end": 37
+      }
+    }
   },
   "examples": [
     {
       "title": "Alert channels",
-      "code": "<CheckboxGroup label=\"Alert channels\" name=\"channels\" options={[{ value: \"email\", label: \"Email\" }, { value: \"desktop\", label: \"Desktop\" }]} defaultValue={[\"email\"]} />"
+      "code": "import { CheckboxGroup } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<CheckboxGroup label=\"Alert channels\" name=\"channels\" options={[{ value: \"email\", label: \"Email\" }, { value: \"desktop\", label: \"Desktop\" }]} defaultValue={[\"email\"]} />);\n}"
     }
   ],
   "variants": []

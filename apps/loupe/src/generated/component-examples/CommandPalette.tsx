@@ -3,23 +3,39 @@ import { Show } from "solid-js";
 import type { ComponentProps } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { ThemeProvider, ThemeScope, useTheme, defaultThemeState, resolveThemeState, readThemeState, createThemeScript, createKeyboardHydrationScript, Button, buttonVariants, Input, Dialog, Drawer, Sheet, AlertDialog, ConfirmDialog, createConfirm, Tooltip, createShortcutRegistry, ShortcutProvider, useShortcut, useShortcutLabel, usePendingShortcut, useShortcutBindings, useShortcutCommands, formatShortcut, ShortcutSheet, ShortcutPending, ShortcutScope, LinkTooltip, TooltipTrigger, Popover, DropdownMenu, ContextMenu, CommandPalette, commandPaletteFilter, cn, flashChange, useOnlineStatus, useIsWindowFocused, optimistic, createToaster, Toast, Toaster, englishMessages, useNumberFormatter, useDateFormatter, Stack, Row, Cluster, Grid, Container, Center, Spacer, Text, Heading, Code, Kbd, Prose, Glyph, glyphNames, createMediaQuery, useBreakpoint, breakpointNames, breakpointQuery, breakpoints, List, ListItem, NumberText, Badge, Tag, Surface, Card, Separator, Alert, Banner, Callout, DescriptionList, DescriptionTerm, DescriptionDetails, Skeleton, EmptyState, Spinner, Field, InputGroup, Form, FormSection, FormActions, SearchInput, Textarea, EditableTextField, Checkbox, Switch, CheckboxGroup, RadioGroup, SegmentedControl, TagInput, FileDropzone, ActivityTimeline, Stepper, Select, Combobox, MultiCombobox, Table, TableCaption, TableHead, TableBody, TableFoot, TableRow, TableHeaderCell, TableCell, Breadcrumb, Collapsible, Accordion, AccordionItem, Tabs, NavList, NavItem, ScrollArea, ButtonGroup, IconButton, Link, Pagination, Avatar, AvatarGroup, Progress, Meter, NumberField, Slider, RangeSlider, Tree, TreeItem, Resizable, ResizablePanel, ResizableHandle, PromptInput, Message, Conversation, StreamingText } from "@gemologic/sheen";
+import { createSignal } from "solid-js";
 import type { CommandPaletteSource } from "@gemologic/sheen";
 import type { PlaygroundValue } from "../component-docs/index.ts";
 import type { ComponentExampleProps } from "./index.ts";
 
 function Playground() {
-  const sources: readonly CommandPaletteSource[] = [{ kind: "static", id: "app", commands: [{ id: "settings", label: "Open settings", group: "Navigation", run: () => {} }] }];
-  return (<ShortcutProvider development><CommandPalette sources={sources} /></ShortcutProvider>);
+  const [open, setOpen] = createSignal(false);
+const [destination, setDestination] = createSignal("Overview");
+const sources: readonly CommandPaletteSource[] = [{ kind: "static", id: "app", commands: [
+  { id: "home", label: "Go to overview", group: "Navigation", icon: () => <Glyph name="chevron-right" />, run: () => { setDestination("Overview"); } },
+  { id: "accounts", label: "Search accounts", group: "Navigation", icon: () => <Glyph name="search" />, run: () => { setDestination("Account search"); } },
+  { id: "settings", label: "Open settings", group: "Workspace", icon: () => <Glyph name="more" />, run: () => { setDestination("Settings"); } },
+  { id: "invite", label: "Invite teammate", group: "Workspace", icon: () => <Glyph name="plus" />, run: () => { setDestination("Invite teammate"); } },
+] }];
+  return (<ShortcutProvider development><Stack><strong>{destination()}</strong><Button onClick={() => setOpen(true)}>Open commands</Button></Stack><CommandPalette shortcutScope="example" sources={sources} open={open()} onOpenChange={setOpen} /></ShortcutProvider>);
 }
 
 const examples = [
   function Example0() {
-    const sources: readonly CommandPaletteSource[] = [{ kind: "static", id: "app", commands: [{ id: "settings", label: "Open settings", group: "Navigation", run: () => {} }] }];
-    return (<ShortcutProvider development><CommandPalette sources={sources} /></ShortcutProvider>);
+    const [open, setOpen] = createSignal(false);
+const [destination, setDestination] = createSignal("Overview");
+const sources: readonly CommandPaletteSource[] = [{ kind: "static", id: "app", commands: [
+  { id: "home", label: "Go to overview", group: "Navigation", icon: () => <Glyph name="chevron-right" />, run: () => { setDestination("Overview"); } },
+  { id: "accounts", label: "Search accounts", group: "Navigation", icon: () => <Glyph name="search" />, run: () => { setDestination("Account search"); } },
+  { id: "settings", label: "Open settings", group: "Workspace", icon: () => <Glyph name="more" />, run: () => { setDestination("Settings"); } },
+  { id: "invite", label: "Invite teammate", group: "Workspace", icon: () => <Glyph name="plus" />, run: () => { setDestination("Invite teammate"); } },
+] }];
+    return (<ShortcutProvider development><Stack><strong>{destination()}</strong><Button onClick={() => setOpen(true)}>Open commands</Button></Stack><CommandPalette shortcutScope="example" sources={sources} open={open()} onOpenChange={setOpen} /></ShortcutProvider>);
   },
   function Example1() {
-    const sources: readonly CommandPaletteSource[] = [{ kind: "static", id: "app", commands: [{ id: "new-project", label: "Create project", group: "Actions", icon: () => <Glyph name="plus" />, trailing: () => <Badge>New</Badge>, run: () => {} }, { id: "search", label: "Search records", group: "Navigation", icon: () => <Glyph name="search" />, trailing: () => <Kbd>/</Kbd>, run: () => {} }] }];
-    return (<ShortcutProvider development><CommandPalette sources={sources} /></ShortcutProvider>);
+    const [open, setOpen] = createSignal(false);
+const sources: readonly CommandPaletteSource[] = [{ kind: "static", id: "app", commands: [{ id: "new-project", label: "Create project", group: "Actions", icon: () => <Glyph name="plus" />, trailing: () => <Badge>New</Badge>, run: () => {} }, { id: "search", label: "Search records", group: "Navigation", icon: () => <Glyph name="search" />, trailing: () => <Kbd>/</Kbd>, run: () => {} }] }];
+    return (<ShortcutProvider development><Button onClick={() => setOpen(true)}>Open commands</Button><CommandPalette shortcutScope="example" sources={sources} open={open()} onOpenChange={setOpen} /></ShortcutProvider>);
   }
 ];
 

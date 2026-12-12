@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/thumbs-down.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "thumbsDown"
     },
     "controlsSupported": true,
     "template": "<ThumbsDownIcon decorative={false} label=\"thumbsDown\" />",
-    "codeInsertionOffset": 54
+    "codeInsertionOffset": 54,
+    "authored": {
+      "decorative": {
+        "start": 16,
+        "end": 34
+      },
+      "label": {
+        "start": 35,
+        "end": 53
+      }
+    }
   },
   "examples": [
     {
       "title": "thumbsDown action",
-      "code": "<ThumbsDownIcon decorative={false} label=\"thumbsDown\" />"
+      "code": "import { ThumbsDownIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<ThumbsDownIcon decorative={false} label=\"thumbsDown\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "thumbsDown"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "thumbsDown"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "thumbsDown"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "thumbsDown"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "thumbsDown"
       }
     }
   ]

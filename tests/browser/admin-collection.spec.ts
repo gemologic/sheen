@@ -26,6 +26,40 @@ for (const width of [375, 1440]) {
   });
 }
 
+test("phone Accounts keeps lookup and filter options reachable without crowding the list", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/admin/accounts");
+  await expect(page.getByRole("searchbox")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Sort", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Filters", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Add filter" })).toBeVisible();
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  const refresh = page.getByRole("button", { name: "Refresh", exact: true });
+  expect(await refresh.locator(".sheen-admin-action-label").evaluate(element => element.clientWidth)).toBeGreaterThan(1);
+  await page.getByRole("button", { name: "Find account", exact: true }).click();
+  await page.getByRole("searchbox", { name: "Search application" }).fill("Beacon 002");
+  await page.getByRole("searchbox", { name: "Search application" }).press("Enter");
+  await expect(page.locator(".sheen-data-table-mobile-card")).toHaveCount(1);
+});
+
+test("a phone lookup opens a matching account and keeps the summary list available", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/admin");
+  await expect(page.locator('[data-sheen-portal="root"]')).toHaveAttribute("data-sheen-ready", "true");
+  const search = page.getByRole("searchbox", { name: "Search application" });
+  await search.fill("Beacon 002");
+  await search.press("Enter");
+  const cards = page.locator(".sheen-data-table-mobile-card");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first().locator('[data-column="region"]')).toBeVisible();
+  await expect(cards.first().locator('[data-column="utilization"]')).toBeHidden();
+  await page.getByRole("button", { name: "Summary, switch to Full cards", exact: true }).click();
+  await expect(cards.first().locator('[data-column="utilization"]')).toBeVisible();
+  await page.getByRole("button", { name: "Full cards, switch to Summary", exact: true }).click();
+  await cards.first().click();
+  await expect(page.getByLabel("Account note")).toBeVisible();
+});
+
 test("collection and long-name details retain accepted owners through failed refresh and retry", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/admin/accounts?content=long&refresh=fail-first");

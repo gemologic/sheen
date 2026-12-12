@@ -118,7 +118,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Low-level focused frame",
-      "code": "<AuthLayout label=\"Sign in\" brand={<strong>Northstar</strong>}><Button variant=\"solid\" tone=\"accent\">Continue with SSO</Button></AuthLayout>"
+      "code": "import { AuthLayout } from \"@gemologic/sheen-patterns/auth\";\nimport { Button } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<AuthLayout label=\"Sign in\" brand={<strong>Northstar</strong>}><Button variant=\"solid\" tone=\"accent\">Continue with SSO</Button></AuthLayout>);\n}"
     }
   ],
   "variants": [

@@ -98,7 +98,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Settings panels",
-      "code": "<Tabs label=\"Settings\" items={[{ value: \"general\", label: \"General\" }, { value: \"advanced\", label: \"Advanced\" }]}>{value => <Input label={`${value} name`} />}</Tabs>"
+      "code": "import { Input, Tabs } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Tabs label=\"Settings\" items={[{ value: \"general\", label: \"General\" }, { value: \"advanced\", label: \"Advanced\" }]}>{value => <Input label={`${value} name`} />}</Tabs>);\n}"
     }
   ],
   "variants": []

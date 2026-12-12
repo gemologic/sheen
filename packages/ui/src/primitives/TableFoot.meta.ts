@@ -23,7 +23,7 @@ export default defineMeta<TableFootProps>({
   "examples": [
     {
       "title": "Small order table",
-      "code": "<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody></Table>"
+      "code": "<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody><TableFoot><TableRow><TableHeaderCell scope=\"row\">Total</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableFoot></Table>"
     }
   ],
   "guidance": {

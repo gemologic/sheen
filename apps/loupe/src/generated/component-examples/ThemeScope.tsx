@@ -29,14 +29,14 @@ function Playground(props: { readonly values: Readonly<Record<string, Playground
         ...(controlled4 === undefined ? {} : { "motion": controlled4 }),
         ...(controlled5 === undefined ? {} : { "direction": controlled5 })
     } satisfies Partial<ComponentProps<typeof ThemeScope>>;
-    return (<ThemeScope theme="paper" mode="light" accent="indigo" {...controlledProps}><Input label="Preview name" /></ThemeScope>);
+    return (<ThemeScope theme="paper" mode="light" accent="indigo" {...controlledProps}><Surface padding="lg"><Input label="Preview name" /></Surface></ThemeScope>);
   }}</Show>;
 }
 
 const examples = [
   function Example0() {
     
-    return (<ThemeScope theme="paper" mode="light" accent="indigo"><Input label="Preview name" /></ThemeScope>);
+    return (<ThemeScope theme="paper" mode="light" accent="indigo"><Surface padding="lg"><Input label="Preview name" /></Surface></ThemeScope>);
   }
 ];
 

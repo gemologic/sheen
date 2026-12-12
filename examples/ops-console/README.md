@@ -23,7 +23,7 @@ Smoke tests: `pnpm exec playwright test --config tests/examples/playwright.confi
   - saved views
   - optimistic bulk suspend, which rolls back when a legal hold returns 409
   - background revalidation that keeps row identity, focus, selection and scroll
-- Incidents (`/incidents`): `ListDetailLayout`. The selected pane and per-incident drafts survive navigation and refreshes.
+- Incidents (`/incidents`): `ListDetailLayout`. The priority list opens the incident timeline directly. Each incident retains its draft as you switch between incidents and refresh the data. Leaving this page discards local notes.
 - Authorization: switch to the viewer role in the header or the command palette. Account rows clear in the same task, even when a refresh is still in flight. Granting the role back waits for the server.
 - Settings (`/settings`): `SettingsLayout` for appearance, the revalidation interval and notification switches.
 - SSR: the server renders the first page of every region. A bootstrap JSON script hands that data to hydration, so markup is complete without JavaScript.

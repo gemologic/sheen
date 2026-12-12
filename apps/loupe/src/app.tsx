@@ -11,8 +11,9 @@ import type { ThemeState } from "@gemologic/sheen";
 
 function WorkbenchFrame(props: ParentProps) {
   const location = useLocation();
+  const pathname = () => location.pathname.replace(/\/+$/u, "") || "/";
   return <>
-    <Show when={hasWorkbenchHeader(location.pathname)}><WorkbenchHeader pathname={location.pathname} /></Show>
+    <Show when={hasWorkbenchHeader(pathname())}><WorkbenchHeader pathname={pathname()} /></Show>
     <Suspense>{props.children}</Suspense>
   </>;
 }

@@ -67,16 +67,23 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "size": "md",
-      "decorative": false
+      "decorative": false,
+      "label": "Saving changes"
     },
     "controlsSupported": true,
     "template": "<Spinner label=\"Saving changes\" />",
-    "codeInsertionOffset": 32
+    "codeInsertionOffset": 32,
+    "authored": {
+      "label": {
+        "start": 9,
+        "end": 31
+      }
+    }
   },
   "examples": [
     {
       "title": "Saving status",
-      "code": "<Spinner label=\"Saving changes\" />"
+      "code": "import { Spinner } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Spinner label=\"Saving changes\" />);\n}"
     }
   ],
   "variants": [
@@ -84,21 +91,24 @@ export const componentDoc = Object.freeze({
       "label": "size: sm",
       "values": {
         "size": "sm",
-        "decorative": false
+        "decorative": false,
+        "label": "Saving changes"
       }
     },
     {
       "label": "size: md",
       "values": {
         "size": "md",
-        "decorative": false
+        "decorative": false,
+        "label": "Saving changes"
       }
     },
     {
       "label": "size: lg",
       "values": {
         "size": "lg",
-        "decorative": false
+        "decorative": false,
+        "label": "Saving changes"
       }
     }
   ]

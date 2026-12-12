@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/bar-chart.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "barChart"
     },
     "controlsSupported": true,
     "template": "<BarChartIcon decorative={false} label=\"barChart\" />",
-    "codeInsertionOffset": 50
+    "codeInsertionOffset": 50,
+    "authored": {
+      "decorative": {
+        "start": 14,
+        "end": 32
+      },
+      "label": {
+        "start": 33,
+        "end": 49
+      }
+    }
   },
   "examples": [
     {
       "title": "barChart action",
-      "code": "<BarChartIcon decorative={false} label=\"barChart\" />"
+      "code": "import { BarChartIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<BarChartIcon decorative={false} label=\"barChart\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "barChart"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "barChart"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "barChart"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "barChart"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "barChart"
       }
     }
   ]

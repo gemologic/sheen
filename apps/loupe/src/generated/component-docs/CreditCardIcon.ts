@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/credit-card.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "creditCard"
     },
     "controlsSupported": true,
     "template": "<CreditCardIcon decorative={false} label=\"creditCard\" />",
-    "codeInsertionOffset": 54
+    "codeInsertionOffset": 54,
+    "authored": {
+      "decorative": {
+        "start": 16,
+        "end": 34
+      },
+      "label": {
+        "start": 35,
+        "end": 53
+      }
+    }
   },
   "examples": [
     {
       "title": "creditCard action",
-      "code": "<CreditCardIcon decorative={false} label=\"creditCard\" />"
+      "code": "import { CreditCardIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<CreditCardIcon decorative={false} label=\"creditCard\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "creditCard"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "creditCard"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "creditCard"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "creditCard"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "creditCard"
       }
     }
   ]

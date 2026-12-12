@@ -24,7 +24,7 @@ Changing zones also requires an explicit policy:
 - `preserve-instant` keeps the epoch milliseconds and changes only the displayed zone.
 - `preserve-wall` keeps the entered calendar and clock fields, then resolves them in the new zone. It can therefore require DST resolution.
 
-Timezone option labels and search data are app-owned. `TimeZoneSelect` does not fetch, infer a device timezone, or persist a preference. During an app-owned refresh, pass `pending` while retaining the accepted option array. The open list, query, focus, and input owner remain present until one coherent replacement is accepted. Transport errors stay separate from field validation and can expose an app retry.
+`TimeZoneSelect` and `DateTimePicker` default to a bundled snapshot of IANA zones, with UTC first. Open the arrow to browse, or type a city or zone ID. Pass `options` or `timeZoneOptions` to restrict the list or localize labels. `TimeZoneSelect` does not fetch, infer a device timezone, or persist a preference. During an app-owned refresh, pass `pending` while retaining the accepted option array. The open list, query, focus, and input owner remain present until one coherent replacement is accepted. Transport errors stay separate from field validation and can expose an app retry.
 
 ## Components and forms
 

@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/forward.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "forward"
     },
     "controlsSupported": true,
     "template": "<ForwardIcon decorative={false} label=\"forward\" />",
-    "codeInsertionOffset": 48
+    "codeInsertionOffset": 48,
+    "authored": {
+      "decorative": {
+        "start": 13,
+        "end": 31
+      },
+      "label": {
+        "start": 32,
+        "end": 47
+      }
+    }
   },
   "examples": [
     {
       "title": "forward action",
-      "code": "<ForwardIcon decorative={false} label=\"forward\" />"
+      "code": "import { ForwardIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<ForwardIcon decorative={false} label=\"forward\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "forward"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "forward"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "forward"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "forward"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "forward"
       }
     }
   ]

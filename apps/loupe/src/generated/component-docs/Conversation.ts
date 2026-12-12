@@ -88,7 +88,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Thread",
-      "code": "<div style={{ \"block-size\": \"20rem\" }}><Conversation items={[{ id: \"1\", text: \"Hello\" }, { id: \"2\", text: \"Hi! How can I help?\" }]}>{turn => <Message from={turn().id === \"1\" ? \"user\" : \"assistant\"}>{turn().text}</Message>}</Conversation></div>"
+      "code": "import { Message, Conversation } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<div style={{ \"block-size\": \"20rem\" }}><Conversation items={[{ id: \"1\", text: \"Hello\" }, { id: \"2\", text: \"Hi! How can I help?\" }]}>{turn => <Message from={turn().id === \"1\" ? \"user\" : \"assistant\"}>{turn().text}</Message>}</Conversation></div>);\n}"
     }
   ],
   "variants": []

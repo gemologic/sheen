@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/contacts.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "contacts"
     },
     "controlsSupported": true,
     "template": "<ContactsIcon decorative={false} label=\"contacts\" />",
-    "codeInsertionOffset": 50
+    "codeInsertionOffset": 50,
+    "authored": {
+      "decorative": {
+        "start": 14,
+        "end": 32
+      },
+      "label": {
+        "start": 33,
+        "end": 49
+      }
+    }
   },
   "examples": [
     {
       "title": "contacts action",
-      "code": "<ContactsIcon decorative={false} label=\"contacts\" />"
+      "code": "import { ContactsIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<ContactsIcon decorative={false} label=\"contacts\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "contacts"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "contacts"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "contacts"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "contacts"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "contacts"
       }
     }
   ]

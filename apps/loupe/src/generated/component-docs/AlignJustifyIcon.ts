@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/align-justify.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "alignJustify"
     },
     "controlsSupported": true,
     "template": "<AlignJustifyIcon decorative={false} label=\"alignJustify\" />",
-    "codeInsertionOffset": 58
+    "codeInsertionOffset": 58,
+    "authored": {
+      "decorative": {
+        "start": 18,
+        "end": 36
+      },
+      "label": {
+        "start": 37,
+        "end": 57
+      }
+    }
   },
   "examples": [
     {
       "title": "alignJustify action",
-      "code": "<AlignJustifyIcon decorative={false} label=\"alignJustify\" />"
+      "code": "import { AlignJustifyIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<AlignJustifyIcon decorative={false} label=\"alignJustify\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "alignJustify"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "alignJustify"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "alignJustify"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "alignJustify"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "alignJustify"
       }
     }
   ]

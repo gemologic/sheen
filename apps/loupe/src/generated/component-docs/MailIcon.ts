@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/mail.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "mail"
     },
     "controlsSupported": true,
     "template": "<MailIcon decorative={false} label=\"mail\" />",
-    "codeInsertionOffset": 42
+    "codeInsertionOffset": 42,
+    "authored": {
+      "decorative": {
+        "start": 10,
+        "end": 28
+      },
+      "label": {
+        "start": 29,
+        "end": 41
+      }
+    }
   },
   "examples": [
     {
       "title": "mail action",
-      "code": "<MailIcon decorative={false} label=\"mail\" />"
+      "code": "import { MailIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<MailIcon decorative={false} label=\"mail\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "mail"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "mail"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "mail"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "mail"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "mail"
       }
     }
   ]

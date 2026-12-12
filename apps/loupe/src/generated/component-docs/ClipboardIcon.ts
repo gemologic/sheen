@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/clipboard.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "clipboard"
     },
     "controlsSupported": true,
     "template": "<ClipboardIcon decorative={false} label=\"clipboard\" />",
-    "codeInsertionOffset": 52
+    "codeInsertionOffset": 52,
+    "authored": {
+      "decorative": {
+        "start": 15,
+        "end": 33
+      },
+      "label": {
+        "start": 34,
+        "end": 51
+      }
+    }
   },
   "examples": [
     {
       "title": "clipboard action",
-      "code": "<ClipboardIcon decorative={false} label=\"clipboard\" />"
+      "code": "import { ClipboardIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<ClipboardIcon decorative={false} label=\"clipboard\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "clipboard"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "clipboard"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "clipboard"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "clipboard"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "clipboard"
       }
     }
   ]

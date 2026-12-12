@@ -88,67 +88,85 @@ export const componentDoc = Object.freeze({
   "source": "packages/patterns/src/MarketingSection.tsx",
   "playground": {
     "defaults": {
-      "columns": 1,
-      "headingLevel": 2
+      "headingLevel": 2,
+      "title": "What teams say",
+      "columns": 2
     },
     "controlsSupported": true,
     "template": "<MarketingSection title=\"What teams say\" columns={2}><Testimonial quote={<p>We shipped our admin in a week.</p>} author=\"Ada Lovelace\" /><Testimonial quote={<p>Dense without feeling cramped.</p>} author=\"Grace Hopper\" /></MarketingSection>",
-    "codeInsertionOffset": 52
+    "codeInsertionOffset": 52,
+    "authored": {
+      "title": {
+        "start": 18,
+        "end": 40
+      },
+      "columns": {
+        "start": 41,
+        "end": 52
+      }
+    }
   },
   "examples": [
     {
       "title": "Testimonials",
-      "code": "<MarketingSection title=\"What teams say\" columns={2}><Testimonial quote={<p>We shipped our admin in a week.</p>} author=\"Ada Lovelace\" /><Testimonial quote={<p>Dense without feeling cramped.</p>} author=\"Grace Hopper\" /></MarketingSection>"
+      "code": "import { Testimonial, MarketingSection } from \"@gemologic/sheen-patterns/marketing\";\n\nexport function Example() {\n  return (<MarketingSection title=\"What teams say\" columns={2}><Testimonial quote={<p>We shipped our admin in a week.</p>} author=\"Ada Lovelace\" /><Testimonial quote={<p>Dense without feeling cramped.</p>} author=\"Grace Hopper\" /></MarketingSection>);\n}"
     }
   ],
   "variants": [
     {
       "label": "columns: 1",
       "values": {
-        "columns": 1,
-        "headingLevel": 2
+        "headingLevel": 2,
+        "title": "What teams say",
+        "columns": 1
       }
     },
     {
       "label": "columns: 2",
       "values": {
-        "columns": 2,
-        "headingLevel": 2
+        "headingLevel": 2,
+        "title": "What teams say",
+        "columns": 2
       }
     },
     {
       "label": "columns: 3",
       "values": {
-        "columns": 3,
-        "headingLevel": 2
+        "headingLevel": 2,
+        "title": "What teams say",
+        "columns": 3
       }
     },
     {
       "label": "headingLevel: 2",
       "values": {
-        "columns": 1,
-        "headingLevel": 2
+        "headingLevel": 2,
+        "title": "What teams say",
+        "columns": 2
       }
     },
     {
       "label": "headingLevel: 3",
       "values": {
-        "columns": 1,
-        "headingLevel": 3
+        "headingLevel": 3,
+        "title": "What teams say",
+        "columns": 2
       }
     },
     {
       "label": "headingLevel: 4",
       "values": {
-        "columns": 1,
-        "headingLevel": 4
+        "headingLevel": 4,
+        "title": "What teams say",
+        "columns": 2
       }
     },
     {
       "label": "headingLevel: 5",
       "values": {
-        "columns": 1,
-        "headingLevel": 5
+        "headingLevel": 5,
+        "title": "What teams say",
+        "columns": 2
       }
     }
   ]

@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/arrow-right.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "arrowRight"
     },
     "controlsSupported": true,
     "template": "<ArrowRightIcon decorative={false} label=\"arrowRight\" />",
-    "codeInsertionOffset": 54
+    "codeInsertionOffset": 54,
+    "authored": {
+      "decorative": {
+        "start": 16,
+        "end": 34
+      },
+      "label": {
+        "start": 35,
+        "end": 53
+      }
+    }
   },
   "examples": [
     {
       "title": "arrowRight action",
-      "code": "<ArrowRightIcon decorative={false} label=\"arrowRight\" />"
+      "code": "import { ArrowRightIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<ArrowRightIcon decorative={false} label=\"arrowRight\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "arrowRight"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "arrowRight"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "arrowRight"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "arrowRight"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "arrowRight"
       }
     }
   ]

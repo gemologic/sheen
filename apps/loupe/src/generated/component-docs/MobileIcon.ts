@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/mobile.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "mobile"
     },
     "controlsSupported": true,
     "template": "<MobileIcon decorative={false} label=\"mobile\" />",
-    "codeInsertionOffset": 46
+    "codeInsertionOffset": 46,
+    "authored": {
+      "decorative": {
+        "start": 12,
+        "end": 30
+      },
+      "label": {
+        "start": 31,
+        "end": 45
+      }
+    }
   },
   "examples": [
     {
       "title": "mobile action",
-      "code": "<MobileIcon decorative={false} label=\"mobile\" />"
+      "code": "import { MobileIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<MobileIcon decorative={false} label=\"mobile\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "mobile"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "mobile"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "mobile"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "mobile"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "mobile"
       }
     }
   ]

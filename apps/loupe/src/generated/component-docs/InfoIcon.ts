@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/info.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "info"
     },
     "controlsSupported": true,
     "template": "<InfoIcon decorative={false} label=\"info\" />",
-    "codeInsertionOffset": 42
+    "codeInsertionOffset": 42,
+    "authored": {
+      "decorative": {
+        "start": 10,
+        "end": 28
+      },
+      "label": {
+        "start": 29,
+        "end": 41
+      }
+    }
   },
   "examples": [
     {
       "title": "info action",
-      "code": "<InfoIcon decorative={false} label=\"info\" />"
+      "code": "import { InfoIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<InfoIcon decorative={false} label=\"info\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "info"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "info"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "info"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "info"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "info"
       }
     }
   ]

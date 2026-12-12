@@ -12,6 +12,6 @@ export default defineMeta<ShortcutProviderProps>({
   },
   tokens: [],
   a11y: { role: "none", keyboard: ["Registered chords"] },
-  examples: [{ title: "Keyboard owner", code: '<ShortcutProvider development={true}><p>Workspace</p></ShortcutProvider>' }],
+  examples: [{ title: "Keyboard owner", imports: 'import { createSignal } from "solid-js";', setup: 'const [count, setCount] = createSignal(0);', code: '<ShortcutProvider platform="other" development><ShortcutScope scope="workspace"><Stack gap="sm"><Button shortcut={{ keys: "alt+w", scope: "workspace", label: "Switch workspace", group: "Navigation" }} onClick={() => setCount(value => value + 1)}>Switch workspace <Kbd>ALT+W</Kbd></Button><Text>Focus the button and press ALT+W.</Text><output>Activations: {count()}</output></Stack></ShortcutScope></ShortcutProvider>' }],
   guidance: { do: ["Use useShortcut inside an owned child component.", "Keep platform and development configuration stable for the provider lifetime."], dont: ["Do not infer backend or modal state from this provider.", "Do not register reserved browser shortcuts or assume disposal cancels application transport."] },
 });

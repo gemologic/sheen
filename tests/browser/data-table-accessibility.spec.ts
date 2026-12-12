@@ -48,10 +48,10 @@ test("keyboard search, filter, and sort publish atomic assistive state", async (
     if (!setter) throw new Error("Expected the native input value setter");
     setter.call(element, "Acme 01");
     element.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: "Acme 01" }));
-    return element.closest(".sheen-data-table")?.hasAttribute("data-previous-results") ?? false;
+    const table = element.closest(".sheen-data-table");
+    return { guarded: table?.hasAttribute("data-previous-results"), status: table?.querySelector(".sheen-data-table-result-count")?.textContent };
   });
-  expect(pending).toBe(true);
-  await expect(result).toContainText("Previous results");
+  expect(pending).toEqual({ guarded: true, status: "80 results" });
   await expect(result).toHaveText("1 result");
   await expect(search).toBeFocused();
   await expect(search).toHaveAttribute("data-focus-identity", "retained");

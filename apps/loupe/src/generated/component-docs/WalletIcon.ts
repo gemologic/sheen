@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/wallet.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "wallet"
     },
     "controlsSupported": true,
     "template": "<WalletIcon decorative={false} label=\"wallet\" />",
-    "codeInsertionOffset": 46
+    "codeInsertionOffset": 46,
+    "authored": {
+      "decorative": {
+        "start": 12,
+        "end": 30
+      },
+      "label": {
+        "start": 31,
+        "end": 45
+      }
+    }
   },
   "examples": [
     {
       "title": "wallet action",
-      "code": "<WalletIcon decorative={false} label=\"wallet\" />"
+      "code": "import { WalletIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<WalletIcon decorative={false} label=\"wallet\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "wallet"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "wallet"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "wallet"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "wallet"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "wallet"
       }
     }
   ]

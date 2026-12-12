@@ -1,3 +1,4 @@
+import { Title } from "@solidjs/meta";
 import { For, Show, createEffect, createMemo, createSignal, onCleanup, onMount, untrack } from "solid-js";
 import {
   Badge,
@@ -229,6 +230,7 @@ function ThemeEditorContent() {
   };
 
   return <main class="loupe-theme-editor-page">
+    <Title>Theme editor · Sheen</Title>
     <header class="loupe-theme-editor-heading">
       <div><Heading level={1}>Theme editor</Heading><Text tone="muted">Edit resolved semantic tokens in an isolated scope. Invalid contrast stays visible while import and export fail closed.</Text></div>
       <div class="actions"><Button onClick={exportTheme}>Export theme.ts</Button></div>

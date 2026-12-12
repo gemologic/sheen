@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/numbered-list.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "numberedList"
     },
     "controlsSupported": true,
     "template": "<NumberedListIcon decorative={false} label=\"numberedList\" />",
-    "codeInsertionOffset": 58
+    "codeInsertionOffset": 58,
+    "authored": {
+      "decorative": {
+        "start": 18,
+        "end": 36
+      },
+      "label": {
+        "start": 37,
+        "end": 57
+      }
+    }
   },
   "examples": [
     {
       "title": "numberedList action",
-      "code": "<NumberedListIcon decorative={false} label=\"numberedList\" />"
+      "code": "import { NumberedListIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<NumberedListIcon decorative={false} label=\"numberedList\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "numberedList"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "numberedList"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "numberedList"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "numberedList"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "numberedList"
       }
     }
   ]

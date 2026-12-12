@@ -83,34 +83,50 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/Message.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "from": "assistant",
+      "timeLabel": "9:30 AM"
+    },
     "controlsSupported": true,
     "template": "<Message from=\"assistant\" author=\"Assistant\" timestamp=\"2026-11-15T09:30:00Z\" timeLabel=\"9:30 AM\" actions={<Button size=\"xs\">Copy</Button>}>Here is the summary you asked for.</Message>",
-    "codeInsertionOffset": 139
+    "codeInsertionOffset": 139,
+    "authored": {
+      "from": {
+        "start": 9,
+        "end": 25
+      },
+      "timeLabel": {
+        "start": 78,
+        "end": 97
+      }
+    }
   },
   "examples": [
     {
       "title": "Assistant turn",
-      "code": "<Message from=\"assistant\" author=\"Assistant\" timestamp=\"2026-11-15T09:30:00Z\" timeLabel=\"9:30 AM\" actions={<Button size=\"xs\">Copy</Button>}>Here is the summary you asked for.</Message>"
+      "code": "import { Button, Message } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Message from=\"assistant\" author=\"Assistant\" timestamp=\"2026-11-15T09:30:00Z\" timeLabel=\"9:30 AM\" actions={<Button size=\"xs\">Copy</Button>}>Here is the summary you asked for.</Message>);\n}"
     }
   ],
   "variants": [
     {
       "label": "from: user",
       "values": {
-        "from": "user"
+        "from": "user",
+        "timeLabel": "9:30 AM"
       }
     },
     {
       "label": "from: assistant",
       "values": {
-        "from": "assistant"
+        "from": "assistant",
+        "timeLabel": "9:30 AM"
       }
     },
     {
       "label": "from: system",
       "values": {
-        "from": "system"
+        "from": "system",
+        "timeLabel": "9:30 AM"
       }
     }
   ]

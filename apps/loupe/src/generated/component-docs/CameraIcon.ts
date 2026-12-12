@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/camera.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "camera"
     },
     "controlsSupported": true,
     "template": "<CameraIcon decorative={false} label=\"camera\" />",
-    "codeInsertionOffset": 46
+    "codeInsertionOffset": 46,
+    "authored": {
+      "decorative": {
+        "start": 12,
+        "end": 30
+      },
+      "label": {
+        "start": 31,
+        "end": 45
+      }
+    }
   },
   "examples": [
     {
       "title": "camera action",
-      "code": "<CameraIcon decorative={false} label=\"camera\" />"
+      "code": "import { CameraIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<CameraIcon decorative={false} label=\"camera\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "camera"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "camera"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "camera"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "camera"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "camera"
       }
     }
   ]

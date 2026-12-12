@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/notifications-off.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "notificationsOff"
     },
     "controlsSupported": true,
     "template": "<NotificationsOffIcon decorative={false} label=\"notificationsOff\" />",
-    "codeInsertionOffset": 66
+    "codeInsertionOffset": 66,
+    "authored": {
+      "decorative": {
+        "start": 22,
+        "end": 40
+      },
+      "label": {
+        "start": 41,
+        "end": 65
+      }
+    }
   },
   "examples": [
     {
       "title": "notificationsOff action",
-      "code": "<NotificationsOffIcon decorative={false} label=\"notificationsOff\" />"
+      "code": "import { NotificationsOffIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<NotificationsOffIcon decorative={false} label=\"notificationsOff\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "notificationsOff"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "notificationsOff"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "notificationsOff"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "notificationsOff"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "notificationsOff"
       }
     }
   ]

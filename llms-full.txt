@@ -280,7 +280,7 @@ const errorGrid = { x: ['00', '06', '12', '18'], y: ['Mon', 'Tue', 'Wed'], value
 
 ### Histogram
 
-Bins raw numeric values deterministically and renders the counts as adjacent responsive SVG bars with the BarChart inspection and table contract.
+Show how often values fall within each range. Use it to spot clusters, gaps and outliers.
 
 Category: data
 
@@ -592,16 +592,19 @@ const source = 'const ready: boolean = true;'
 
 ### DiffViewer
 
-Shows a searchable, copyable unified line diff with bounded computation and virtualized large-content DOM.
+Compares revisions in unified, side-by-side or top/bottom views with bounded computation and virtualized large-content DOM.
 
 Category: content
 
 Props:
+- `layout: DiffLayout` (optional). Controlled layout. Omit onLayoutChange to lock this view.
+- `defaultLayout: DiffLayout` (optional; default "unified"). Initial layout for the built-in view switcher.
+- `onLayoutChange: (layout:DiffLayout)=>void` (optional). Receives unified, side-by-side or top-bottom layout selections.
 - `oldText: string` (required). Complete accepted source before the change.
 - `newText: string` (required). Complete accepted source after the change.
 - `label: string` (required). Required accessible viewer and line-list name.
-- `oldLabel: string` (optional; default "Before"). Label used by the copied unified diff header.
-- `newLabel: string` (optional; default "After"). Label used by the copied unified diff header.
+- `oldLabel: string` (optional; default "Before"). Before pane and unified diff header.
+- `newLabel: string` (optional; default "After"). After pane and unified diff header.
 - `searchable: boolean` (optional; default true). Shows a debounced line search that does not mutate the source.
 - `copyable: boolean` (optional; default true). Copies the complete unified diff.
 - `initialHeight: number` (optional; default 360). Deterministic SSR and initial viewport height in pixels from 120 to 1200.
@@ -622,8 +625,8 @@ Do not:
 
 Example, Configuration change:
 ```tsx
-const before = "port = 80\nenabled = false";
-const after = "port = 443\nenabled = true";
+const before = "[server]\nport = 80\nhost = localhost";
+const after = "[server]\nport = 443\ntls = true\nhost = localhost";
 <DiffViewer oldText={before} newText={after} label="Configuration changes" oldLabel="before.toml" newLabel="after.toml" />
 ```
 
@@ -693,8 +696,8 @@ Do not:
 Example, Deployment logs:
 ```tsx
 import type { LogEntry } from "@gemologic/sheen-code/log-viewer";
-const entries = [{ id: "one", timestamp: "2026-09-09T12:00:00Z", level: "info", message: "Deployment started" }] satisfies readonly LogEntry[];
-<LogViewer entries={entries} label="Deployment logs" />
+const entries = [{ id: "one", timestamp: "2026-09-09T12:00:00Z", level: "info", message: "Deployment started" }, { id: "two", timestamp: "2026-09-09T12:00:03Z", level: "warn", message: "Waiting for worker" }, { id: "three", timestamp: "2026-09-09T12:00:08Z", level: "info", message: "Worker ready" }] satisfies readonly LogEntry[];
+<LogViewer initialHeight={160} entries={entries} label="Deployment logs" />
 ```
 
 ## @gemologic/sheen-date
@@ -874,7 +877,7 @@ Props:
 - `defaultValue: DateTime|null` (optional). Initial uncontrolled instant.
 - `onValueChange: (value:DateTime|null)=>void` (optional). Receives exact or explicitly disambiguated instants and clearing.
 - `onResolution: (resolution:DateTimeResolution)=>void` (optional). Observes every exact, ambiguous, or nonexistent wall-time resolution.
-- `timeZoneOptions: readonly TimeZoneOption[]` (required). Explicit stable IANA zones passed to the zone combobox.
+- `timeZoneOptions: readonly TimeZoneOption[]` (optional). Optional app-specific timezone list. Defaults to UTC and a searchable IANA catalog.
 - `timeZonePending: boolean` (optional; default false). Retains accepted zone options while an app-owned refresh is in flight.
 - `timeZoneError: string` (optional). Safe app-owned zone request error.
 - `onTimeZoneRetry: ()=>void` (optional). Optional app retry action for a failed zone request.
@@ -911,7 +914,7 @@ Do not:
 
 Example, Maintenance start:
 ```tsx
-<DateTimePicker label="Maintenance start" name="startsAt" timeZoneOptions={[{ id: "UTC", label: "UTC" }, { id: "America/New_York", label: "New York" }]} defaultValue={createDateTime(1788897600000, createTimeZone("UTC"))} />
+<DateTimePicker label="Maintenance start" name="startsAt" defaultValue={createDateTime(1788897600000, createTimeZone("UTC"))} />
 ```
 
 ### NativeDateField
@@ -1111,13 +1114,13 @@ Example, Review slot:
 
 ### TimeZoneSelect
 
-An app-bounded IANA timezone combobox with stable SSR and hydration options.
+A searchable IANA timezone combobox with stable SSR and hydration options.
 
 Category: date and time
 
 Props:
 - `label: string` (required). Required visible combobox label.
-- `options: readonly TimeZoneOption[]` (required). Explicit stable IANA IDs and app-localized labels; no host-derived default list.
+- `options: readonly TimeZoneOption[]` (optional). Optional IANA IDs and localized labels. Defaults to UTC and a stable searchable catalog.
 - `value: TimeZone|null` (optional). App-owned Sheen TimeZone, or null.
 - `defaultValue: TimeZone|null` (optional). Initial uncontrolled zone.
 - `onValueChange: (value:TimeZone|null)=>void` (optional). Receives validated Sheen TimeZone values and clearing.
@@ -1145,7 +1148,7 @@ Do not:
 
 Example, Market timezone:
 ```tsx
-<TimeZoneSelect label="Market timezone" name="timeZone" options={[{ id: "UTC", label: "UTC" }, { id: "America/New_York", label: "New York" }]} defaultValue={createTimeZone("UTC")} />
+<TimeZoneSelect label="Market timezone" name="timeZone" defaultValue={createTimeZone("UTC")} />
 ```
 
 ## @gemologic/sheen-icons
@@ -9475,6 +9478,7 @@ const queryColumns = [
 ] satisfies readonly QueryBuilderColumn[];
 const [filter, setFilter] = createSignal<FilterNode>({ kind: "and", children: [
   { kind: "text", column: "name", operator: "contains", value: "Acme", caseSensitive: false },
+  { kind: "enum", column: "status", operator: "in", values: ["active"] },
 ] });
 <QueryBuilder columns={queryColumns} value={filter()} onChange={setFilter} label="Account query" />
 ```
@@ -9779,8 +9783,16 @@ Example, Sprint board:
 ```tsx
 import { createSignal } from "solid-js";
 import type { BoardColumn } from "@gemologic/sheen/sortable";
-const [columns] = createSignal<readonly BoardColumn[]>([{ id: "todo", label: "To do", cards: [{ id: "c1", label: "Audit log export" }] }, { id: "done", label: "Done", cards: [] }]);
-<Board label="Sprint" columns={columns()} onMove={move => console.info(move)}>{card => <span>{card().label}</span>}</Board>
+const [columns, setColumns] = createSignal<readonly BoardColumn[]>([{ id: "todo", label: "To do", cards: [{ id: "c1", label: "Audit log export" }] }, { id: "done", label: "Done", cards: [] }]);
+<Board label="Sprint" columns={columns()} onMove={move => {
+  const card = columns().flatMap(column => column.cards).find(item => item.id === move.id);
+  if (!card) return;
+  setColumns(items => items.map(column => {
+    const cards = column.cards.filter(item => item.id !== move.id);
+    if (column.id === move.toColumn) cards.splice(move.index, 0, card);
+    return { ...column, cards };
+  }));
+}}>{card => <span>{card().label}</span>}</Board>
 ```
 
 Example, Custom header and column reordering:
@@ -9838,19 +9850,24 @@ Do:
 Do not:
 - Do not use Button for URL navigation.
 
+Example, Form actions:
+```tsx
+<ButtonGroup label="Form actions">
+  <Button variant="solid" tone="accent">Save changes</Button>
+  <Button>Cancel</Button>
+</ButtonGroup>
+```
+
 Example, Quiet action:
 ```tsx
 <Button>Cancel</Button>
 ```
 
-Example, Primary action:
-```tsx
-<Button variant="solid" tone="accent">Save changes</Button>
-```
-
 Example, Shortcut action:
 ```tsx
-<Button shortcut={{ keys: "mod+s", scope: "global", label: "Save changes", group: "Editing" }}>Save changes</Button>
+import { createSignal } from "solid-js";
+const [saved, setSaved] = createSignal(false);
+<ShortcutProvider development><ShortcutScope scope="form"><Button shortcut={{ keys: "mod+s", scope: "form", label: "Save changes", group: "Editing" }} onClick={() => setSaved(true)}>{saved() ? "Saved" : "Save changes"}</Button></ShortcutScope></ShortcutProvider>
 ```
 
 ### ButtonGroup
@@ -9876,7 +9893,7 @@ Do not:
 
 Example, Document actions:
 ```tsx
-<ButtonGroup label="Document actions"><Button>Save</Button><Button>Discard</Button></ButtonGroup>
+<ButtonGroup label="Document actions"><Button variant="solid" tone="accent">Save</Button><Button>Discard</Button></ButtonGroup>
 ```
 
 ### Callout
@@ -10191,16 +10208,26 @@ Do not:
 
 Example, Application commands:
 ```tsx
+import { createSignal } from "solid-js";
 import type { CommandPaletteSource } from "@gemologic/sheen";
-const sources: readonly CommandPaletteSource[] = [{ kind: "static", id: "app", commands: [{ id: "settings", label: "Open settings", group: "Navigation", run: () => {} }] }];
-<ShortcutProvider development><CommandPalette sources={sources} /></ShortcutProvider>
+const [open, setOpen] = createSignal(false);
+const [destination, setDestination] = createSignal("Overview");
+const sources: readonly CommandPaletteSource[] = [{ kind: "static", id: "app", commands: [
+  { id: "home", label: "Go to overview", group: "Navigation", icon: () => <Glyph name="chevron-right" />, run: () => { setDestination("Overview"); } },
+  { id: "accounts", label: "Search accounts", group: "Navigation", icon: () => <Glyph name="search" />, run: () => { setDestination("Account search"); } },
+  { id: "settings", label: "Open settings", group: "Workspace", icon: () => <Glyph name="more" />, run: () => { setDestination("Settings"); } },
+  { id: "invite", label: "Invite teammate", group: "Workspace", icon: () => <Glyph name="plus" />, run: () => { setDestination("Invite teammate"); } },
+] }];
+<ShortcutProvider development><Stack><strong>{destination()}</strong><Button onClick={() => setOpen(true)}>Open commands</Button></Stack><CommandPalette shortcutScope="example" sources={sources} open={open()} onOpenChange={setOpen} /></ShortcutProvider>
 ```
 
 Example, Icons and trailing hints:
 ```tsx
+import { createSignal } from "solid-js";
 import type { CommandPaletteSource } from "@gemologic/sheen";
+const [open, setOpen] = createSignal(false);
 const sources: readonly CommandPaletteSource[] = [{ kind: "static", id: "app", commands: [{ id: "new-project", label: "Create project", group: "Actions", icon: () => <Glyph name="plus" />, trailing: () => <Badge>New</Badge>, run: () => {} }, { id: "search", label: "Search records", group: "Navigation", icon: () => <Glyph name="search" />, trailing: () => <Kbd>/</Kbd>, run: () => {} }] }];
-<ShortcutProvider development><CommandPalette sources={sources} /></ShortcutProvider>
+<ShortcutProvider development><Button onClick={() => setOpen(true)}>Open commands</Button><CommandPalette shortcutScope="example" sources={sources} open={open()} onOpenChange={setOpen} /></ShortcutProvider>
 ```
 
 ### ConfirmDialog
@@ -10290,7 +10317,9 @@ Do not:
 
 Example, Row actions:
 ```tsx
-<ContextMenu as="div" items={[{ kind: "action", id: "open", label: "Open", onSelect: () => {} }]}>Account A</ContextMenu>
+import { createSignal } from "solid-js";
+const [opened, setOpened] = createSignal(false);
+<ContextMenu as="div" items={[{ kind: "action", id: "open", label: "Open", onSelect: () => setOpened(true) }]}><Surface bordered padding="md"><Button onClick={() => setOpened(true)}>Open account A</Button><p role="status">{opened() ? "Account A opened" : "Right-click or press Shift+F10 for actions."}</p></Surface></ContextMenu>
 ```
 
 ### Conversation
@@ -10430,9 +10459,13 @@ Do:
 Do not:
 - Do not portal overlays to document.body.
 
-Example, Scoped modal:
+Example, Rename a workspace:
 ```tsx
-<Dialog title="Workspace settings" trigger="Open settings"><Input label="Name" /></Dialog>
+import { createSignal } from "solid-js";
+const [open, setOpen] = createSignal(false);
+const [name, setName] = createSignal("Northstar");
+const [draft, setDraft] = createSignal(name());
+<Stack><strong>{name()}</strong><Dialog title="Rename workspace" description="This name appears in the sidebar for everyone on your team." trigger="Open settings" open={open()} onOpenChange={next => { if (next) setDraft(name()); setOpen(next); }} closeLabel="Cancel" footer={<Button variant="solid" tone="accent" disabled={!draft().trim() || draft().trim() === name()} onClick={() => { setName(draft().trim()); setOpen(false); }}>Save changes</Button>}><Input label="Workspace name" value={draft()} onInput={event => setDraft(event.currentTarget.value)} /></Dialog></Stack>
 ```
 
 ### Drawer
@@ -10598,7 +10631,7 @@ Do not:
 
 Example, Custom native control:
 ```tsx
-<Field label="Notes" description="Visible to the team.">{control => <textarea {...control} />}</Field>
+<Field label="Notes" description="Visible to the team.">{control => <textarea class="sheen-input sheen-textarea" {...control} />}</Field>
 ```
 
 ### FileDropzone
@@ -11144,7 +11177,7 @@ Do not:
 
 Example, Multiple owners:
 ```tsx
-<MultiCombobox label="Owners" options={[{ value: "ada", label: "Ada" }]} defaultValue={["ada"]} />
+<MultiCombobox label="Owners" options={[{ value: "ada", label: "Ada" }, { value: "grace", label: "Grace" }, { value: "alan", label: "Alan" }]} defaultValue={["ada"]} />
 ```
 
 ### NavItem
@@ -11862,7 +11895,9 @@ Do not:
 
 Example, Sequence feedback:
 ```tsx
-<ShortcutProvider platform="other" development={true}><ShortcutPending /></ShortcutProvider>
+import { createSignal } from "solid-js";
+const [count, setCount] = createSignal(0);
+<ShortcutProvider platform="other" development><ShortcutScope scope="example"><Stack gap="sm"><Button shortcut={{ keys: "g i", scope: "example", label: "Inbox", group: "Navigation" }} onClick={() => setCount(value => value + 1)}>Inbox <Kbd>G I</Kbd></Button><Text>Focus the button and press G to see the next key.</Text><output>Activations: {count()}</output><ShortcutPending /></Stack></ShortcutScope></ShortcutProvider>
 ```
 
 ### ShortcutProvider
@@ -11892,7 +11927,9 @@ Do not:
 
 Example, Keyboard owner:
 ```tsx
-<ShortcutProvider development={true}><p>Workspace</p></ShortcutProvider>
+import { createSignal } from "solid-js";
+const [count, setCount] = createSignal(0);
+<ShortcutProvider platform="other" development><ShortcutScope scope="workspace"><Stack gap="sm"><Button shortcut={{ keys: "alt+w", scope: "workspace", label: "Switch workspace", group: "Navigation" }} onClick={() => setCount(value => value + 1)}>Switch workspace <Kbd>ALT+W</Kbd></Button><Text>Focus the button and press ALT+W.</Text><output>Activations: {count()}</output></Stack></ShortcutScope></ShortcutProvider>
 ```
 
 ### ShortcutScope
@@ -11917,7 +11954,9 @@ Do not:
 
 Example, Inspector pane:
 ```tsx
-<ShortcutProvider development={true}><ShortcutScope scope="inspector"><Button>Inspect</Button></ShortcutScope></ShortcutProvider>
+import { createSignal } from "solid-js";
+const [count, setCount] = createSignal(0);
+<ShortcutProvider platform="other" development><ShortcutScope scope="inspector"><Stack gap="sm"><Button shortcut={{ keys: "alt+i", scope: "inspector", label: "Inspect", group: "Navigation" }} onClick={() => setCount(value => value + 1)}>Inspect <Kbd>ALT+I</Kbd></Button><Text>Focus the button and press ALT+I.</Text><output>Activations: {count()}</output></Stack></ShortcutScope></ShortcutProvider>
 ```
 
 ### ShortcutSheet
@@ -12402,7 +12441,7 @@ Do not:
 
 Example, Small order table:
 ```tsx
-<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope="row">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody></Table>
+<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope="row">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody><TableFoot><TableRow><TableHeaderCell scope="row">Total</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableFoot></Table>
 ```
 
 ### TableHead
@@ -12709,7 +12748,7 @@ Do not:
 
 Example, Light comparison pane:
 ```tsx
-<ThemeScope theme="paper" mode="light" accent="indigo"><Input label="Preview name" /></ThemeScope>
+<ThemeScope theme="paper" mode="light" accent="indigo"><Surface padding="lg"><Input label="Preview name" /></Surface></ThemeScope>
 ```
 
 ### Toast

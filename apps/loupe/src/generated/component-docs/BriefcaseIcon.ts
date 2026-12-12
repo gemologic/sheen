@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/briefcase.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "briefcase"
     },
     "controlsSupported": true,
     "template": "<BriefcaseIcon decorative={false} label=\"briefcase\" />",
-    "codeInsertionOffset": 52
+    "codeInsertionOffset": 52,
+    "authored": {
+      "decorative": {
+        "start": 15,
+        "end": 33
+      },
+      "label": {
+        "start": 34,
+        "end": 51
+      }
+    }
   },
   "examples": [
     {
       "title": "briefcase action",
-      "code": "<BriefcaseIcon decorative={false} label=\"briefcase\" />"
+      "code": "import { BriefcaseIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<BriefcaseIcon decorative={false} label=\"briefcase\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "briefcase"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "briefcase"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "briefcase"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "briefcase"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "briefcase"
       }
     }
   ]

@@ -760,7 +760,7 @@ export const componentIndex = Object.freeze([
     "name": "DiffViewer",
     "package": "@gemologic/sheen-code",
     "category": "content",
-    "summary": "Shows a searchable, copyable unified line diff with bounded computation and virtualized large-content DOM."
+    "summary": "Compares revisions in unified, side-by-side or top/bottom views with bounded computation and virtualized large-content DOM."
   },
   {
     "name": "DiscordLogoIcon",
@@ -1186,7 +1186,7 @@ export const componentIndex = Object.freeze([
     "name": "Histogram",
     "package": "@gemologic/sheen-charts",
     "category": "data",
-    "summary": "Bins raw numeric values deterministically and renders the counts as adjacent responsive SVG bars with the BarChart inspection and table contract."
+    "summary": "Show how often values fall within each range. Use it to spot clusters, gaps and outliers."
   },
   {
     "name": "HistoryIcon",
@@ -2356,7 +2356,7 @@ export const componentIndex = Object.freeze([
     "name": "TimeZoneSelect",
     "package": "@gemologic/sheen-date",
     "category": "date and time",
-    "summary": "An app-bounded IANA timezone combobox with stable SSR and hydration options."
+    "summary": "A searchable IANA timezone combobox with stable SSR and hydration options."
   },
   {
     "name": "Toast",

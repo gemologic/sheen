@@ -12,7 +12,7 @@ export default defineMeta<ButtonProps>({
   },
   tokens: ["--sheen-button-radius", "--sheen-control-h-md", "--sheen-color-accent"],
   a11y: { role: "button", keyboard: ["Enter", "Space"] },
-  examples: [{ title: "Quiet action", code: "<Button>Cancel</Button>" }, { title: "Primary action", code: '<Button variant="solid" tone="accent">Save changes</Button>' }, { title: "Shortcut action", code: '<Button shortcut={{ keys: "mod+s", scope: "global", label: "Save changes", group: "Editing" }}>Save changes</Button>' }],
+  examples: [{ title: "Form actions", code: '<ButtonGroup label="Form actions">\n  <Button variant="solid" tone="accent">Save changes</Button>\n  <Button>Cancel</Button>\n</ButtonGroup>' }, { title: "Quiet action", code: '<Button>Cancel</Button>' }, { title: "Shortcut action", imports: 'import { createSignal } from "solid-js";', setup: 'const [saved, setSaved] = createSignal(false);', code: '<ShortcutProvider development><ShortcutScope scope="form"><Button shortcut={{ keys: "mod+s", scope: "form", label: "Save changes", group: "Editing" }} onClick={() => setSaved(true)}>{saved() ? "Saved" : "Save changes"}</Button></ShortcutScope></ShortcutProvider>' }],
   composer: { allowedParentRegions: ["page-header", "toolbar", "main-grid", "details-panel", "status-bar", "overlays"], acceptedChildRegions: [], editableSafeProps: ["children", "variant", "tone", "size", "loading", "disabled"], fixtureFactory: "action", codeGenerationAdapter: "text-child" },
   guidance: { do: ["Keep existing content visible while an action is pending."], dont: ["Do not use Button for URL navigation."] },
 });

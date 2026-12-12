@@ -1,6 +1,6 @@
 import type { ComposerFixtureCatalog } from "./fixtures.ts";
 import type { ComposerComponentNode, ComposerDocument, ComposerRegionId, ComposerScalar } from "./model.ts";
-import { composerPlacements, composerRegion, readComposerDocument } from "./model.ts";
+import { pairedGridColumns, composerPlacements, composerRegion, readComposerDocument } from "./model.ts";
 
 export type ComposerGenerationMode = "self-contained" | "structure-only";
 
@@ -38,8 +38,9 @@ function textChild(node: ComposerComponentNode, fallback: string): string {
 
 function containerCode(node: ComposerComponentNode, depth: number, mode: ComposerGenerationMode): string {
   const children = nodeChildren(node, depth + 1, mode);
+  const layout = node.component === "Grid" && node.props.columns === 2 ? ` style={{ "grid-template-columns": ${quote(pairedGridColumns)} }}` : "";
   if (!children) return indent(`<${node.component}${propsCode(node)} />`, depth);
-  return `${indent(`<${node.component}${propsCode(node)}>`, depth)}\n${children}\n${indent(`</${node.component}>`, depth)}`;
+  return `${indent(`<${node.component}${propsCode(node)}${layout}>`, depth)}\n${children}\n${indent(`</${node.component}>`, depth)}`;
 }
 
 function nodeCode(node: ComposerComponentNode, depth: number, mode: ComposerGenerationMode): string {
@@ -176,8 +177,8 @@ function renderApplication(document: ComposerDocument, mode: ComposerGenerationM
       product={{ name: ${quote(document.title)}, href: "/" }}
       workspace={{ label: "Workspace", currentId: workspace(), items: [{ id: "production", label: "Production" }, { id: "staging", label: "Staging" }], onChange: setWorkspace }}
       primaryNavigation={{ id: "primary", label: "Primary navigation", items: [{ kind: "link", id: "overview", label: "Overview", href: "/" }, { kind: "link", id: "accounts", label: "Accounts", href: "/accounts", match: "prefix" }] }}
-      currentView={<strong>Accounts</strong>}
-      globalSearch={<SearchInput label="Search application" />}
+      currentView={<strong>Northstar</strong>}
+      globalSearch={<SearchInput label="Search application" placeholder="Search workspace" />}
       actionGroups={[{ id: "create", label: "Create", role: "primary", items: [{ kind: "action", id: "new", label: "New account", onSelect: () => setDetailsOpen(true) }] }]}
       notifications={{ items: [{ kind: "link", id: "deployed", title: "Deploy completed", href: "/", timeLabel: "4 minutes ago" }] }}
       account={{ id: "ada", name: "Ada Lovelace", email: "ada@northstar.example.test", items: [{ kind: "action", id: "profile", label: "Profile settings", onSelect: () => undefined }] }}
@@ -198,7 +199,7 @@ ${main}${mainExtra}
   const wrapped = mode === "self-contained" ? `<ThemeProvider>\n${indent(app, 2)}\n  </ThemeProvider>` : app;
   return `${functionStart} {
   const [workspace, setWorkspace] = createSignal("production");
-  const [detailsOpen, setDetailsOpen] = createSignal(true);${dataAliases}
+  const [detailsOpen, setDetailsOpen] = createSignal(false);${dataAliases}
   const [queryFilter, setQueryFilter] = createSignal<FilterNode>(initialQuery);
   return (
   ${wrapped}

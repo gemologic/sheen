@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/calendar.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "calendar"
     },
     "controlsSupported": true,
     "template": "<CalendarIcon decorative={false} label=\"calendar\" />",
-    "codeInsertionOffset": 50
+    "codeInsertionOffset": 50,
+    "authored": {
+      "decorative": {
+        "start": 14,
+        "end": 32
+      },
+      "label": {
+        "start": 33,
+        "end": 49
+      }
+    }
   },
   "examples": [
     {
       "title": "calendar action",
-      "code": "<CalendarIcon decorative={false} label=\"calendar\" />"
+      "code": "import { CalendarIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<CalendarIcon decorative={false} label=\"calendar\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendar"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendar"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendar"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendar"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "calendar"
       }
     }
   ]

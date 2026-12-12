@@ -151,7 +151,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Review slot",
-      "code": "<TimePicker label=\"Review slot\" name=\"slot\" stepMinutes={30} defaultValue={createTime(14, 30)} />"
+      "code": "import { TimePicker, createTime } from \"@gemologic/sheen-date\";\n\nexport function Example() {\n  return (<TimePicker label=\"Review slot\" name=\"slot\" stepMinutes={30} defaultValue={createTime(14, 30)} />);\n}"
     }
   ],
   "variants": [

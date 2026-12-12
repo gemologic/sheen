@@ -6,6 +6,7 @@ export interface ViewerTextRow {
   readonly kind?: string;
   readonly oldLine?: number;
   readonly newLine?: number;
+  readonly pair?: { before: ViewerTextRow | undefined; after: ViewerTextRow | undefined };
 }
 
 export interface ViewerWindow {
@@ -34,7 +35,8 @@ export function validateViewerRows(rows: readonly ViewerTextRow[]): readonly Vie
 export function filterViewerRows(rows: readonly ViewerTextRow[], query: string, locale: string): readonly ViewerTextRow[] {
   const normalized = query.trim().toLocaleLowerCase(locale);
   if (!normalized) return rows;
-  return rows.filter(row => `${row.prefix ?? ""}${row.text}`.toLocaleLowerCase(locale).includes(normalized));
+  const matches = (row: ViewerTextRow | undefined): boolean => row !== undefined && `${row.prefix ?? ""}${row.text}`.toLocaleLowerCase(locale).includes(normalized);
+  return rows.filter(row => row.pair ? matches(row.pair.before) || matches(row.pair.after) : matches(row));
 }
 
 export function viewerWindow(total: number, scrollTop: number, viewportHeight: number, rowHeight: number, overscan = 4): ViewerWindow {

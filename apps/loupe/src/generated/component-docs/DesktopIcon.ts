@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/desktop.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "desktop"
     },
     "controlsSupported": true,
     "template": "<DesktopIcon decorative={false} label=\"desktop\" />",
-    "codeInsertionOffset": 48
+    "codeInsertionOffset": 48,
+    "authored": {
+      "decorative": {
+        "start": 13,
+        "end": 31
+      },
+      "label": {
+        "start": 32,
+        "end": 47
+      }
+    }
   },
   "examples": [
     {
       "title": "desktop action",
-      "code": "<DesktopIcon decorative={false} label=\"desktop\" />"
+      "code": "import { DesktopIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<DesktopIcon decorative={false} label=\"desktop\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "desktop"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "desktop"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "desktop"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "desktop"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "desktop"
       }
     }
   ]

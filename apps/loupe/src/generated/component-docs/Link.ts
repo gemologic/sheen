@@ -119,11 +119,11 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Destination",
-      "code": "<Link href=\"/orders\">Orders</Link>"
+      "code": "import { Link } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Link href=\"/orders\">Orders</Link>);\n}"
     },
     {
       "title": "Button-styled destination",
-      "code": "<Link href=\"/orders/new\" variant=\"button\">New order</Link>"
+      "code": "import { Link } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Link href=\"/orders/new\" variant=\"button\">New order</Link>);\n}"
     }
   ],
   "variants": [

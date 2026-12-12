@@ -36,6 +36,7 @@ describe("TimeSeries", () => {
     expect(html).toContain('style="height:220px"');
     expect(html).toContain("sheen-time-series-fallback");
     expect(html).toContain('data-series="p99"');
+    expect(html).toMatch(/class="sheen-chart-isolated"[^>]*d="M[^"]+h0 M[^"]+h0"/u);
     expect(html.match(/data-series="p99"[^>]*d="[^"]*M/gu)).toHaveLength(1);
     expect(html).toContain("sheen-chart-data");
     expect(html).toContain("Missing value");

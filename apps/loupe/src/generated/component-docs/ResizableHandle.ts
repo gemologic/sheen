@@ -55,7 +55,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Editor separator",
-      "code": "<Resizable><ResizablePanel index={0}>Source</ResizablePanel><ResizableHandle index={0} label=\"Resize source and result\" /><ResizablePanel index={1}>Result</ResizablePanel></Resizable>"
+      "code": "import { Resizable, ResizablePanel, ResizableHandle } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Resizable><ResizablePanel index={0}>Source</ResizablePanel><ResizableHandle index={0} label=\"Resize source and result\" /><ResizablePanel index={1}>Result</ResizablePanel></Resizable>);\n}"
     }
   ],
   "variants": []

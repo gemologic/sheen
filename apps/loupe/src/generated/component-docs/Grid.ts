@@ -85,195 +85,201 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/layout/Layout.tsx",
   "playground": {
     "defaults": {
-      "columns": 1,
       "gap": "md",
-      "align": "stretch"
+      "align": "stretch",
+      "columns": 2
     },
     "controlsSupported": true,
     "template": "<Grid columns={2}><Input label=\"First name\" /><Input label=\"Last name\" /></Grid>",
-    "codeInsertionOffset": 17
+    "codeInsertionOffset": 17,
+    "authored": {
+      "columns": {
+        "start": 6,
+        "end": 17
+      }
+    }
   },
   "examples": [
     {
       "title": "Grid composition",
-      "code": "<Grid columns={2}><Input label=\"First name\" /><Input label=\"Last name\" /></Grid>"
+      "code": "import { Input, Grid } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Grid columns={2}><Input label=\"First name\" /><Input label=\"Last name\" /></Grid>);\n}"
     }
   ],
   "variants": [
     {
       "label": "columns: 1",
       "values": {
-        "columns": 1,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 1
       }
     },
     {
       "label": "columns: 2",
       "values": {
-        "columns": 2,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 2
       }
     },
     {
       "label": "columns: 3",
       "values": {
-        "columns": 3,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 3
       }
     },
     {
       "label": "columns: 4",
       "values": {
-        "columns": 4,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 4
       }
     },
     {
       "label": "columns: 5",
       "values": {
-        "columns": 5,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 5
       }
     },
     {
       "label": "columns: 6",
       "values": {
-        "columns": 6,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 6
       }
     },
     {
       "label": "columns: 7",
       "values": {
-        "columns": 7,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 7
       }
     },
     {
       "label": "columns: 8",
       "values": {
-        "columns": 8,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 8
       }
     },
     {
       "label": "columns: 9",
       "values": {
-        "columns": 9,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 9
       }
     },
     {
       "label": "columns: 10",
       "values": {
-        "columns": 10,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 10
       }
     },
     {
       "label": "columns: 11",
       "values": {
-        "columns": 11,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 11
       }
     },
     {
       "label": "columns: 12",
       "values": {
-        "columns": 12,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 12
       }
     },
     {
       "label": "gap: none",
       "values": {
-        "columns": 1,
         "gap": "none",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 2
       }
     },
     {
       "label": "gap: xs",
       "values": {
-        "columns": 1,
         "gap": "xs",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 2
       }
     },
     {
       "label": "gap: sm",
       "values": {
-        "columns": 1,
         "gap": "sm",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 2
       }
     },
     {
       "label": "gap: md",
       "values": {
-        "columns": 1,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 2
       }
     },
     {
       "label": "gap: lg",
       "values": {
-        "columns": 1,
         "gap": "lg",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 2
       }
     },
     {
       "label": "gap: xl",
       "values": {
-        "columns": 1,
         "gap": "xl",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 2
       }
     },
     {
       "label": "align: start",
       "values": {
-        "columns": 1,
         "gap": "md",
-        "align": "start"
+        "align": "start",
+        "columns": 2
       }
     },
     {
       "label": "align: center",
       "values": {
-        "columns": 1,
         "gap": "md",
-        "align": "center"
+        "align": "center",
+        "columns": 2
       }
     },
     {
       "label": "align: end",
       "values": {
-        "columns": 1,
         "gap": "md",
-        "align": "end"
+        "align": "end",
+        "columns": 2
       }
     },
     {
       "label": "align: stretch",
       "values": {
-        "columns": 1,
         "gap": "md",
-        "align": "stretch"
+        "align": "stretch",
+        "columns": 2
       }
     }
   ]

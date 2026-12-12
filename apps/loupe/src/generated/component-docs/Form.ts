@@ -48,7 +48,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Settings form",
-      "code": "<Form onSubmit={data => console.info(Object.fromEntries(data))}>\n  <FormSection title=\"Profile\" description=\"Shown to your teammates.\">\n    <Input label=\"Display name\" name=\"name\" required />\n  </FormSection>\n  <FormActions sticky><Button type=\"reset\">Discard</Button><Button type=\"submit\" variant=\"solid\" tone=\"accent\">Save</Button></FormActions>\n</Form>"
+      "code": "import { Button, Input, Form, FormSection, FormActions } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Form onSubmit={data => console.info(Object.fromEntries(data))}>\n    <FormSection title=\"Profile\" description=\"Shown to your teammates.\">\n      <Input label=\"Display name\" name=\"name\" required />\n    </FormSection>\n    <FormActions sticky><Button type=\"reset\">Discard</Button><Button type=\"submit\" variant=\"solid\" tone=\"accent\">Save</Button></FormActions>\n  </Form>);\n}"
     }
   ],
   "variants": []

@@ -3,9 +3,12 @@ import { expect, test } from "@playwright/test";
 test("Loupe landing page exposes Composer and reflows without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Build the application, then inspect every seam.", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Dense data. Clear decisions.", level: 1 })).toBeVisible();
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
   await expect(page.getByRole("link", { name: "Composer", exact: true })).toHaveAttribute("href", "/composer");
   await expect(page.getByRole("link", { name: "Open Composer", exact: true })).toHaveAttribute("href", "/composer");
+  await page.getByRole("button", { name: "Theme", exact: true }).click();
+  await expect(page.getByRole("combobox", { name: "Accent", exact: true })).toBeVisible();
   expect(await page.locator("#app").evaluate(element => element.scrollWidth - element.clientWidth)).toBe(0);
 });
 
@@ -34,6 +37,13 @@ test("Composer keeps a real page scroll owner and usable intermediate-width canv
   expect(canvasBox).not.toBeNull();
   expect(paletteBox?.width ?? 0).toBeGreaterThan(200);
   expect(canvasBox?.width ?? 0).toBeGreaterThan(560);
+  await expect.poll(() => canvas.evaluate(element => element.scrollWidth - element.clientWidth)).toBe(0);
+  const frame = page.getByTitle("Editable AdminApp preview");
+  await expect(frame).toHaveJSProperty("clientWidth", 1440);
+  await page.getByRole("button", { name: "Actual size", exact: true }).click();
+  expect(await canvas.evaluate(element => element.scrollWidth - element.clientWidth)).toBeGreaterThan(500);
+  await page.getByRole("button", { name: "Fit to width", exact: true }).click();
+  await expect.poll(() => canvas.evaluate(element => element.scrollWidth - element.clientWidth)).toBe(0);
   const clearSearch = page.locator(".loupe-composer-palette .sheen-input-addon > .sheen-button");
   await expect(clearSearch).toHaveText("Clear search");
   const clearSize = await clearSearch.evaluate(element => {

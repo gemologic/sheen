@@ -56,35 +56,45 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Form.tsx",
   "playground": {
     "defaults": {
-      "align": "end"
+      "align": "end",
+      "sticky": true
     },
     "controlsSupported": true,
     "template": "<FormActions sticky><Button type=\"reset\">Discard</Button><Button type=\"submit\" variant=\"solid\" tone=\"accent\">Save</Button></FormActions>",
-    "codeInsertionOffset": 19
+    "codeInsertionOffset": 19,
+    "authored": {
+      "sticky": {
+        "start": 13,
+        "end": 19
+      }
+    }
   },
   "examples": [
     {
       "title": "Save row",
-      "code": "<FormActions sticky><Button type=\"reset\">Discard</Button><Button type=\"submit\" variant=\"solid\" tone=\"accent\">Save</Button></FormActions>"
+      "code": "import { Button, FormActions } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<FormActions sticky><Button type=\"reset\">Discard</Button><Button type=\"submit\" variant=\"solid\" tone=\"accent\">Save</Button></FormActions>);\n}"
     }
   ],
   "variants": [
     {
       "label": "align: start",
       "values": {
-        "align": "start"
+        "align": "start",
+        "sticky": true
       }
     },
     {
       "label": "align: end",
       "values": {
-        "align": "end"
+        "align": "end",
+        "sticky": true
       }
     },
     {
       "label": "align: between",
       "values": {
-        "align": "between"
+        "align": "between",
+        "sticky": true
       }
     }
   ]

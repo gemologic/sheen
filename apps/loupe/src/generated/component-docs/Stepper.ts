@@ -97,7 +97,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Workspace setup",
-      "code": "<Stepper label=\"Workspace setup\" steps={[{ kind: \"status\", id: \"account\", label: \"Account\", state: \"completed\" }, { kind: \"link\", id: \"team\", label: \"Team\", state: \"current\", href: \"/setup/team\" }, { kind: \"status\", id: \"finish\", label: \"Finish\", state: \"upcoming\" }]} />"
+      "code": "import { Stepper } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Stepper label=\"Workspace setup\" steps={[{ kind: \"status\", id: \"account\", label: \"Account\", state: \"completed\" }, { kind: \"link\", id: \"team\", label: \"Team\", state: \"current\", href: \"/setup/team\" }, { kind: \"status\", id: \"finish\", label: \"Finish\", state: \"upcoming\" }]} />);\n}"
     }
   ],
   "variants": [

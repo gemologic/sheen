@@ -156,19 +156,25 @@ export const componentDoc = Object.freeze({
     "defaults": {
       "type": "button",
       "placement": "top",
-      "variant": "outline",
       "tone": "neutral",
       "size": "md",
-      "loading": false
+      "loading": false,
+      "variant": "outline"
     },
     "controlsSupported": true,
     "template": "<Tooltip content=\"Save the workspace\" shortcut={{ keys: \"mod+s\", scope: \"global\", label: \"Save workspace\", group: \"Editing\" }} variant=\"outline\">Save</Tooltip>",
-    "codeInsertionOffset": 144
+    "codeInsertionOffset": 144,
+    "authored": {
+      "variant": {
+        "start": 127,
+        "end": 144
+      }
+    }
   },
   "examples": [
     {
       "title": "Save hint",
-      "code": "<Tooltip content=\"Save the workspace\" shortcut={{ keys: \"mod+s\", scope: \"global\", label: \"Save workspace\", group: \"Editing\" }} variant=\"outline\">Save</Tooltip>"
+      "code": "import { Tooltip } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Tooltip content=\"Save the workspace\" shortcut={{ keys: \"mod+s\", scope: \"global\", label: \"Save workspace\", group: \"Editing\" }} variant=\"outline\">Save</Tooltip>);\n}"
     }
   ],
   "variants": [
@@ -177,10 +183,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "outline",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -188,10 +194,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "submit",
         "placement": "top",
-        "variant": "outline",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -199,10 +205,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "reset",
         "placement": "top",
-        "variant": "outline",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -210,10 +216,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "outline",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -221,10 +227,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "bottom",
-        "variant": "outline",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -232,10 +238,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "left",
-        "variant": "outline",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -243,10 +249,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "right",
-        "variant": "outline",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -254,10 +260,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "solid",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "solid"
       }
     },
     {
@@ -265,10 +271,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "soft",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "soft"
       }
     },
     {
@@ -276,10 +282,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "outline",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -287,10 +293,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "ghost",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "ghost"
       }
     },
     {
@@ -298,10 +304,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "link",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "link"
       }
     },
     {
@@ -309,10 +315,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "outline",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -320,10 +326,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "outline",
         "tone": "accent",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -331,10 +337,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "outline",
         "tone": "danger",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -342,10 +348,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "outline",
         "tone": "success",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -353,10 +359,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "outline",
         "tone": "neutral",
         "size": "xs",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -364,10 +370,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "outline",
         "tone": "neutral",
         "size": "sm",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -375,10 +381,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "outline",
         "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     },
     {
@@ -386,10 +392,10 @@ export const componentDoc = Object.freeze({
       "values": {
         "type": "button",
         "placement": "top",
-        "variant": "outline",
         "tone": "neutral",
         "size": "lg",
-        "loading": false
+        "loading": false,
+        "variant": "outline"
       }
     }
   ]

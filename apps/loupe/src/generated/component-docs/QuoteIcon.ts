@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/quote.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "quote"
     },
     "controlsSupported": true,
     "template": "<QuoteIcon decorative={false} label=\"quote\" />",
-    "codeInsertionOffset": 44
+    "codeInsertionOffset": 44,
+    "authored": {
+      "decorative": {
+        "start": 11,
+        "end": 29
+      },
+      "label": {
+        "start": 30,
+        "end": 43
+      }
+    }
   },
   "examples": [
     {
       "title": "quote action",
-      "code": "<QuoteIcon decorative={false} label=\"quote\" />"
+      "code": "import { QuoteIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<QuoteIcon decorative={false} label=\"quote\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "quote"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "quote"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "quote"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "quote"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "quote"
       }
     }
   ]

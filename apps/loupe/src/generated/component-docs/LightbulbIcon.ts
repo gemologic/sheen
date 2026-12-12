@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/lightbulb.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "lightbulb"
     },
     "controlsSupported": true,
     "template": "<LightbulbIcon decorative={false} label=\"lightbulb\" />",
-    "codeInsertionOffset": 52
+    "codeInsertionOffset": 52,
+    "authored": {
+      "decorative": {
+        "start": 15,
+        "end": 33
+      },
+      "label": {
+        "start": 34,
+        "end": 51
+      }
+    }
   },
   "examples": [
     {
       "title": "lightbulb action",
-      "code": "<LightbulbIcon decorative={false} label=\"lightbulb\" />"
+      "code": "import { LightbulbIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<LightbulbIcon decorative={false} label=\"lightbulb\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "lightbulb"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "lightbulb"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "lightbulb"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "lightbulb"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "lightbulb"
       }
     }
   ]

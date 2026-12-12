@@ -35,6 +35,12 @@ export interface ExtensionMessages {
   readonly viewerCopied?: string;
   readonly viewerCopyFailed?: string;
   readonly viewerMatches?: string;
+  readonly diffUnified?: string;
+  readonly diffSideBySide?: string;
+  readonly diffTopBottom?: string;
+  readonly diffLayout?: string;
+  readonly commandNavigate?: string;
+  readonly commandRun?: string;
   readonly searchTable?: string;
   readonly tableShortcuts?: string;
   readonly refreshing?: string;
@@ -100,6 +106,7 @@ export interface ExtensionMessages {
   readonly filterInheritedNot?: string;
   readonly queryBuilder?: string;
   readonly queryGroup?: string;
+  readonly queryEmpty?: string;
   readonly queryRule?: string;
   readonly queryMatch?: string;
   readonly queryMatchAll?: string;

@@ -99,7 +99,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Cluster composition",
-      "code": "<Cluster><Button>One</Button><Button>Two</Button></Cluster>"
+      "code": "import { Button, Cluster } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Cluster><Button>One</Button><Button>Two</Button></Cluster>);\n}"
     }
   ],
   "variants": [

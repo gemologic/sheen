@@ -2,7 +2,7 @@ import { Card, Stack } from "@gemologic/sheen";
 import { DataTable, QueryBuilder, defineColumns, deserializeFilter, queryBuilderFilterColumns, serializeFilter } from "@gemologic/sheen-table";
 import type { FilterNode, QueryBuilderColumn } from "@gemologic/sheen-table";
 import { useSolidRouterAdapter } from "@gemologic/sheen-patterns/solid-router";
-import { Show, createEffect, createSignal } from "solid-js";
+import { Show, createEffect, createSignal, untrack } from "solid-js";
 import "@gemologic/sheen-table/styles.css";
 
 interface AccountRow {
@@ -55,7 +55,7 @@ export default function QueryBuilderFixture() {
 
   createEffect(() => {
     const next = queryFromSearch(router.location().search);
-    if (serializeFilter(next.filter, filterSchema) !== serializeFilter(filter(), filterSchema)) setFilter(next.filter);
+    if (serializeFilter(next.filter, filterSchema) !== serializeFilter(untrack(filter), filterSchema)) setFilter(next.filter);
     setInvalid(next.invalid);
   });
 

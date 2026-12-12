@@ -153,15 +153,23 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/TagInput.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Labels"
+    },
     "controlsSupported": true,
     "template": "<TagInput label=\"Labels\" name=\"labels\" defaultValue={[\"frontend\", \"urgent\"]} description=\"Press Enter to add a label.\" />",
-    "codeInsertionOffset": 119
+    "codeInsertionOffset": 119,
+    "authored": {
+      "label": {
+        "start": 10,
+        "end": 24
+      }
+    }
   },
   "examples": [
     {
       "title": "Project labels",
-      "code": "<TagInput label=\"Labels\" name=\"labels\" defaultValue={[\"frontend\", \"urgent\"]} description=\"Press Enter to add a label.\" />"
+      "code": "import { TagInput } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<TagInput label=\"Labels\" name=\"labels\" defaultValue={[\"frontend\", \"urgent\"]} description=\"Press Enter to add a label.\" />);\n}"
     }
   ],
   "variants": []

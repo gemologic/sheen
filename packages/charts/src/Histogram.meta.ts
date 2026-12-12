@@ -2,7 +2,7 @@ import { defineMeta } from "../../ui/src/metadata.ts";
 import type { HistogramProps } from "./chart-types.ts";
 
 export default defineMeta<HistogramProps>({
-  name: "Histogram", package: "@gemologic/sheen-charts", category: "data", summary: "Bins raw numeric values deterministically and renders the counts as adjacent responsive SVG bars with the BarChart inspection and table contract.",
+  name: "Histogram", package: "@gemologic/sheen-charts", category: "data", summary: "Show how often values fall within each range. Use it to spot clusters, gaps and outliers.",
   props: {
     label: { description: "Required visible and accessible chart name." }, summary: { description: "Required narrative interpretation." },
     valueLabel: { description: "Required label for the measured quantity on the bin axis and table header." }, countLabel: { description: "Required label for the count axis and table column." },

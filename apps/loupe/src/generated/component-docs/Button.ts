@@ -96,145 +96,155 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Button.tsx",
   "playground": {
     "defaults": {
-      "variant": "outline",
-      "tone": "neutral",
       "size": "md",
-      "loading": false
+      "loading": false,
+      "variant": "solid",
+      "tone": "accent"
     },
     "controlsSupported": true,
-    "template": "<Button>Cancel</Button>",
-    "codeInsertionOffset": 7
+    "template": "<ButtonGroup label=\"Form actions\">\n  <Button variant=\"solid\" tone=\"accent\">Save changes</Button>\n  <Button>Cancel</Button>\n</ButtonGroup>",
+    "codeInsertionOffset": 74,
+    "authored": {
+      "variant": {
+        "start": 45,
+        "end": 60
+      },
+      "tone": {
+        "start": 61,
+        "end": 74
+      }
+    }
   },
   "examples": [
     {
-      "title": "Quiet action",
-      "code": "<Button>Cancel</Button>"
+      "title": "Form actions",
+      "code": "import { Button, ButtonGroup } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ButtonGroup label=\"Form actions\">\n    <Button variant=\"solid\" tone=\"accent\">Save changes</Button>\n    <Button>Cancel</Button>\n  </ButtonGroup>);\n}"
     },
     {
-      "title": "Primary action",
-      "code": "<Button variant=\"solid\" tone=\"accent\">Save changes</Button>"
+      "title": "Quiet action",
+      "code": "import { Button } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Button>Cancel</Button>);\n}"
     },
     {
       "title": "Shortcut action",
-      "code": "<Button shortcut={{ keys: \"mod+s\", scope: \"global\", label: \"Save changes\", group: \"Editing\" }}>Save changes</Button>"
+      "code": "import { Button, ShortcutProvider, ShortcutScope } from \"@gemologic/sheen\";\nimport { createSignal } from \"solid-js\";\n\nexport function Example() {\n  const [saved, setSaved] = createSignal(false);\n  return (<ShortcutProvider development><ShortcutScope scope=\"form\"><Button shortcut={{ keys: \"mod+s\", scope: \"form\", label: \"Save changes\", group: \"Editing\" }} onClick={() => setSaved(true)}>{saved() ? \"Saved\" : \"Save changes\"}</Button></ShortcutScope></ShortcutProvider>);\n}"
     }
   ],
   "variants": [
     {
       "label": "variant: solid",
       "values": {
-        "variant": "solid",
-        "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "solid",
+        "tone": "accent"
       }
     },
     {
       "label": "variant: soft",
       "values": {
-        "variant": "soft",
-        "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "soft",
+        "tone": "accent"
       }
     },
     {
       "label": "variant: outline",
       "values": {
-        "variant": "outline",
-        "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "outline",
+        "tone": "accent"
       }
     },
     {
       "label": "variant: ghost",
       "values": {
-        "variant": "ghost",
-        "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "ghost",
+        "tone": "accent"
       }
     },
     {
       "label": "variant: link",
       "values": {
-        "variant": "link",
-        "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "link",
+        "tone": "accent"
       }
     },
     {
       "label": "tone: neutral",
       "values": {
-        "variant": "outline",
-        "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "solid",
+        "tone": "neutral"
       }
     },
     {
       "label": "tone: accent",
       "values": {
-        "variant": "outline",
-        "tone": "accent",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "solid",
+        "tone": "accent"
       }
     },
     {
       "label": "tone: danger",
       "values": {
-        "variant": "outline",
-        "tone": "danger",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "solid",
+        "tone": "danger"
       }
     },
     {
       "label": "tone: success",
       "values": {
-        "variant": "outline",
-        "tone": "success",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "solid",
+        "tone": "success"
       }
     },
     {
       "label": "size: xs",
       "values": {
-        "variant": "outline",
-        "tone": "neutral",
         "size": "xs",
-        "loading": false
+        "loading": false,
+        "variant": "solid",
+        "tone": "accent"
       }
     },
     {
       "label": "size: sm",
       "values": {
-        "variant": "outline",
-        "tone": "neutral",
         "size": "sm",
-        "loading": false
+        "loading": false,
+        "variant": "solid",
+        "tone": "accent"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "variant": "outline",
-        "tone": "neutral",
         "size": "md",
-        "loading": false
+        "loading": false,
+        "variant": "solid",
+        "tone": "accent"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "variant": "outline",
-        "tone": "neutral",
         "size": "lg",
-        "loading": false
+        "loading": false,
+        "variant": "solid",
+        "tone": "accent"
       }
     }
   ]

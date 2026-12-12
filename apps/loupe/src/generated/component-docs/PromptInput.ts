@@ -162,36 +162,48 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/PromptInput.tsx",
   "playground": {
     "defaults": {
-      "status": "idle",
-      "disabled": false
+      "disabled": false,
+      "placeholder": "Ask anything"
     },
     "controlsSupported": true,
     "template": "<PromptInput placeholder=\"Ask anything\" status={status()} onSubmit={() => setStatus(\"streaming\")} onStop={() => setStatus(\"idle\")} />",
-    "codeInsertionOffset": 131
+    "codeInsertionOffset": 131,
+    "authored": {
+      "placeholder": {
+        "start": 13,
+        "end": 39
+      },
+      "status": {
+        "start": 40,
+        "end": 57
+      }
+    }
   },
   "examples": [
     {
       "title": "Chat composer",
-      "code": "<PromptInput placeholder=\"Ask anything\" status={status()} onSubmit={() => setStatus(\"streaming\")} onStop={() => setStatus(\"idle\")} />"
+      "code": "import { PromptInput } from \"@gemologic/sheen\";\nimport { createSignal } from \"solid-js\";\n\nexport function Example() {\n  const [status, setStatus] = createSignal<\"idle\" | \"streaming\">(\"idle\");\n  return (<PromptInput placeholder=\"Ask anything\" status={status()} onSubmit={() => setStatus(\"streaming\")} onStop={() => setStatus(\"idle\")} />);\n}"
     },
     {
       "title": "Attachment slot",
-      "code": "<PromptInput onSubmit={() => {}} leading={<Button size=\"sm\">Attach</Button>} />"
+      "code": "import { Button, PromptInput } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<PromptInput onSubmit={() => {}} leading={<Button size=\"sm\">Attach</Button>} />);\n}"
     }
   ],
   "variants": [
     {
       "label": "status: idle",
       "values": {
-        "status": "idle",
-        "disabled": false
+        "disabled": false,
+        "placeholder": "Ask anything",
+        "status": "idle"
       }
     },
     {
       "label": "status: streaming",
       "values": {
-        "status": "streaming",
-        "disabled": false
+        "disabled": false,
+        "placeholder": "Ask anything",
+        "status": "streaming"
       }
     }
   ]

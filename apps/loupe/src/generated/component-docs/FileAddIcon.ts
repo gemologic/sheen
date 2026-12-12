@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/file-add.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "fileAdd"
     },
     "controlsSupported": true,
     "template": "<FileAddIcon decorative={false} label=\"fileAdd\" />",
-    "codeInsertionOffset": 48
+    "codeInsertionOffset": 48,
+    "authored": {
+      "decorative": {
+        "start": 13,
+        "end": 31
+      },
+      "label": {
+        "start": 32,
+        "end": 47
+      }
+    }
   },
   "examples": [
     {
       "title": "fileAdd action",
-      "code": "<FileAddIcon decorative={false} label=\"fileAdd\" />"
+      "code": "import { FileAddIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<FileAddIcon decorative={false} label=\"fileAdd\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileAdd"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileAdd"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileAdd"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileAdd"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "fileAdd"
       }
     }
   ]

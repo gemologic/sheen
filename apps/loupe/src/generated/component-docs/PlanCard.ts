@@ -136,16 +136,38 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "highlighted": false,
-      "headingLevel": 3
+      "headingLevel": 3,
+      "name": "Team",
+      "description": "For growing teams.",
+      "currency": "USD",
+      "periodSuffix": "/ month"
     },
     "controlsSupported": true,
     "template": "<PlanCard name=\"Team\" description=\"For growing teams.\" price={29} currency=\"USD\" periodSuffix=\"/ month\" features={[\"Unlimited projects\", \"Email support\"]} action={<Link href=\"/signup?plan=team\" variant=\"button\">Start with Team</Link>} />",
-    "codeInsertionOffset": 235
+    "codeInsertionOffset": 235,
+    "authored": {
+      "name": {
+        "start": 10,
+        "end": 21
+      },
+      "description": {
+        "start": 22,
+        "end": 54
+      },
+      "currency": {
+        "start": 66,
+        "end": 80
+      },
+      "periodSuffix": {
+        "start": 81,
+        "end": 103
+      }
+    }
   },
   "examples": [
     {
       "title": "Standalone plan",
-      "code": "<PlanCard name=\"Team\" description=\"For growing teams.\" price={29} currency=\"USD\" periodSuffix=\"/ month\" features={[\"Unlimited projects\", \"Email support\"]} action={<Link href=\"/signup?plan=team\" variant=\"button\">Start with Team</Link>} />"
+      "code": "import { PlanCard } from \"@gemologic/sheen-patterns/marketing\";\nimport { Link } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<PlanCard name=\"Team\" description=\"For growing teams.\" price={29} currency=\"USD\" periodSuffix=\"/ month\" features={[\"Unlimited projects\", \"Email support\"]} action={<Link href=\"/signup?plan=team\" variant=\"button\">Start with Team</Link>} />);\n}"
     }
   ],
   "variants": [
@@ -153,35 +175,55 @@ export const componentDoc = Object.freeze({
       "label": "headingLevel: 2",
       "values": {
         "highlighted": false,
-        "headingLevel": 2
+        "headingLevel": 2,
+        "name": "Team",
+        "description": "For growing teams.",
+        "currency": "USD",
+        "periodSuffix": "/ month"
       }
     },
     {
       "label": "headingLevel: 3",
       "values": {
         "highlighted": false,
-        "headingLevel": 3
+        "headingLevel": 3,
+        "name": "Team",
+        "description": "For growing teams.",
+        "currency": "USD",
+        "periodSuffix": "/ month"
       }
     },
     {
       "label": "headingLevel: 4",
       "values": {
         "highlighted": false,
-        "headingLevel": 4
+        "headingLevel": 4,
+        "name": "Team",
+        "description": "For growing teams.",
+        "currency": "USD",
+        "periodSuffix": "/ month"
       }
     },
     {
       "label": "headingLevel: 5",
       "values": {
         "highlighted": false,
-        "headingLevel": 5
+        "headingLevel": 5,
+        "name": "Team",
+        "description": "For growing teams.",
+        "currency": "USD",
+        "periodSuffix": "/ month"
       }
     },
     {
       "label": "headingLevel: 6",
       "values": {
         "highlighted": false,
-        "headingLevel": 6
+        "headingLevel": 6,
+        "name": "Team",
+        "description": "For growing teams.",
+        "currency": "USD",
+        "periodSuffix": "/ month"
       }
     }
   ]

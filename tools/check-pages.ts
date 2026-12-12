@@ -34,7 +34,7 @@ for (const route of pagesRoutes) {
 }
 
 const landing = await readFile(htmlPath("/"), "utf8");
-assert.match(landing, /<h1 id="loupe-home-heading">Build the application, then inspect every seam\.<\/h1>/u);
+assert.match(landing, /<h1 id="loupe-home-heading">Dense data\. Clear decisions\.<\/h1>/u);
 assert.match(
   landing,
   /<link\b(?=[^>]*\brel="canonical")(?=[^>]*\bhref="https:\/\/sheen\.gemologic\.dev\/")[^>]*>/u,

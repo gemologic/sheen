@@ -65,7 +65,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Workspace status",
-      "code": "<StatusBar connection=\"connected\" tasks={2} counts={[{ label: \"Rows\", value: 1200 }]} />"
+      "code": "import { StatusBar } from \"@gemologic/sheen-patterns\";\n\nexport function Example() {\n  return (<StatusBar connection=\"connected\" tasks={2} counts={[{ label: \"Rows\", value: 1200 }]} />);\n}"
     }
   ],
   "variants": []

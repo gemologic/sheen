@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/moon.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "moon"
     },
     "controlsSupported": true,
     "template": "<MoonIcon decorative={false} label=\"moon\" />",
-    "codeInsertionOffset": 42
+    "codeInsertionOffset": 42,
+    "authored": {
+      "decorative": {
+        "start": 10,
+        "end": 28
+      },
+      "label": {
+        "start": 29,
+        "end": 41
+      }
+    }
   },
   "examples": [
     {
       "title": "moon action",
-      "code": "<MoonIcon decorative={false} label=\"moon\" />"
+      "code": "import { MoonIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<MoonIcon decorative={false} label=\"moon\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "moon"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "moon"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "moon"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "moon"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "moon"
       }
     }
   ]

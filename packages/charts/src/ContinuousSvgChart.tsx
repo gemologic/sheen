@@ -29,6 +29,7 @@ interface SeriesPath {
   readonly encoding: ChartSeriesEncoding;
   readonly index: number;
   readonly line: string;
+  readonly markers?: string;
   readonly area?: string;
   readonly visible: boolean;
 }
@@ -191,7 +192,7 @@ function model(props: ChartCommonProps, kind: "line" | "area", curve: "linear" |
   const data = validateColumnar(props.data, definitions);
   if (data.t.length * definitions.length > maximumMarks) throw new Error(`${component} supports at most ${maximumMarks} SVG marks; use TimeSeries for larger data`);
   const plotBottom = height - margin.bottom;
-  const plotRight = chartWidth - margin.right;
+  const plotRight = Math.max(margin.left + 1, chartWidth - (props.x.type === "time" ? 48 : margin.right));
   const first = data.t[0] ?? 0;
   const last = data.t[data.t.length - 1] ?? 1;
   const domain = first === last ? [first - 0.5, last + 0.5] : [first, last];
@@ -206,17 +207,26 @@ function model(props: ChartCommonProps, kind: "line" | "area", curve: "linear" |
     const encoding = resolveChartSeriesEncoding(definition, index);
     if (!points) return Object.freeze({ key: definition.key, label: definition.label, color: definition.color, encoding, index, line: "", visible: false });
     const makeLine = line<ChartPoint>().defined(point => point.defined).x(point => xScale(point.domain)).y(point => yScale(point.upper)).curve(curveFactory);
-    const linePath = makeLine(points);
-    if (kind === "line") return Object.freeze({ key: definition.key, label: definition.label, color: definition.color, encoding, index, line: linePath ?? "", visible: visible[index] ?? false });
+    // A single defined point has no segment to stroke. Give it a round cap, even on dashed series.
+    const markers = points.flatMap((point, i) => point.defined && !points[i - 1]?.defined && !points[i + 1]?.defined
+      ? [`M${xScale(point.domain)},${yScale(point.upper)}h0`] : []).join(" ");
+    const series = { key: definition.key, label: definition.label, color: definition.color, encoding, index, line: makeLine(points) ?? "", markers, visible: visible[index] ?? false };
+    if (kind === "line") return Object.freeze(series);
     const baseline = yScale(yScale.domain()[0] ?? 0);
     const makeArea = area<ChartPoint>().defined(point => point.defined).x(point => xScale(point.domain))
       .y0(point => stacked ? yScale(point.lower) : baseline).y1(point => yScale(point.upper)).curve(curveFactory);
     const areaPath = makeArea(points);
-    return Object.freeze({ key: definition.key, label: definition.label, color: definition.color, encoding, index, line: linePath ?? "", visible: visible[index] ?? false, ...(typeof areaPath === "string" ? { area: areaPath } : {}) });
+    return Object.freeze({ ...series, ...(typeof areaPath === "string" ? { area: areaPath } : {}) });
   });
   const formatX = createChartAxisFormatter(locale, props.x);
   const formatValue = createChartTableFormatters(locale, props.x, props.y).value;
-  const xValues = xScale.ticks(6);
+  // D3 rounds the requested count to a convenient step, which can add ticks.
+  const spacing = props.x.type === "time" ? 96 : 60;
+  const count = Math.max(1, Math.min(6, Math.floor((plotRight - margin.left) / spacing)));
+  const candidates = xScale.ticks(count);
+  const distance = Math.abs(xScale(candidates[1] ?? last) - xScale(candidates[0] ?? first));
+  const stride = Math.max(1, Math.ceil(spacing / Math.max(1, distance)));
+  const xValues = candidates.filter((_, index) => index % stride === 0);
   const increment = Math.abs((xValues[1] ?? last) - (xValues[0] ?? first)) || 1;
   const xTicks = Object.freeze(xValues.map(value => Object.freeze({ value, position: xScale(value), label: formatX(value, increment) })));
   const yTicks = Object.freeze(yScale.ticks(4).map(value => Object.freeze({ value, position: yScale(value), label: formatValue(value) })));
@@ -341,10 +351,11 @@ function ContinuousChart(props: LineChartProps | AreaChartProps, kind: "line" | 
         <g class="sheen-chart-grid" aria-hidden="true"><Index each={resolved().yTicks}>{tick => <line x1={margin.left} x2={resolved().plotRight} y1={tick().position} y2={tick().position} />}</Index></g>
         <g class="sheen-chart-axis sheen-chart-axis-y" aria-hidden="true"><Index each={resolved().yTicks}>{tick => <text x={margin.left - 8} y={tick().position}>{tick().label}</text>}</Index></g>
         <g class="sheen-chart-axis sheen-chart-axis-x" aria-hidden="true"><Index each={resolved().xTicks}>{tick => <text x={tick().position} y={resolved().plotBottom + 18}>{tick().label}</text>}</Index><text class="sheen-chart-axis-label" x={(margin.left + resolved().plotRight) / 2} y={resolved().height - 12}>{props.xLabel}</text></g>
-        <g clip-path={`url(#${clipId})`}><Index each={resolved().paths}>{path => <g data-series={path().key} data-hidden={!path().visible || undefined}>
-          <Show when={path().area}>{areaPath => <path class="sheen-chart-series-area" data-color={path().color} data-encoding={path().encoding} data-series-index={path().index} d={areaPath()} />}</Show>
-          <path class="sheen-chart-series-line" data-color={path().color} data-encoding={path().encoding} data-series-index={path().index} d={path().line}><title>{path().label}</title></path>
-        </g>}</Index></g>
+        <Index each={resolved().paths}>{path => <g data-series={path().key} data-hidden={!path().visible || undefined}>
+          <Show when={path().area}>{areaPath => <path clip-path={`url(#${clipId})`} class="sheen-chart-series-area" data-color={path().color} data-encoding={path().encoding} data-series-index={path().index} d={areaPath()} />}</Show>
+          <path clip-path={`url(#${clipId})`} class="sheen-chart-series-line" data-color={path().color} data-encoding={path().encoding} data-series-index={path().index} d={path().line}><title>{path().label}</title></path>
+          <Show when={path().markers}>{marks => <path class="sheen-chart-isolated" data-color={path().color} d={marks()} />}</Show>
+        </g>}</Index>
         <g class="sheen-chart-annotations" aria-hidden="true"><Index each={resolved().annotations}>{annotation => <g class="sheen-chart-annotation" data-tone={annotation().tone ?? "neutral"}><line x1={annotation().position} x2={annotation().position} y1={margin.top} y2={resolved().plotBottom} /><text x={annotation().position + 4} y={margin.top + 12}>{annotation().label}</text></g>}</Index></g>
         <g class="sheen-chart-inspection" aria-hidden="true"><line ref={crosshair} class="sheen-chart-inspection-crosshair" data-active="false" /></g>
       </svg>

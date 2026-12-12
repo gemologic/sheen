@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/donut-chart.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "donutChart"
     },
     "controlsSupported": true,
     "template": "<DonutChartIcon decorative={false} label=\"donutChart\" />",
-    "codeInsertionOffset": 54
+    "codeInsertionOffset": 54,
+    "authored": {
+      "decorative": {
+        "start": 16,
+        "end": 34
+      },
+      "label": {
+        "start": 35,
+        "end": 53
+      }
+    }
   },
   "examples": [
     {
       "title": "donutChart action",
-      "code": "<DonutChartIcon decorative={false} label=\"donutChart\" />"
+      "code": "import { DonutChartIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<DonutChartIcon decorative={false} label=\"donutChart\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "donutChart"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "donutChart"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "donutChart"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "donutChart"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "donutChart"
       }
     }
   ]

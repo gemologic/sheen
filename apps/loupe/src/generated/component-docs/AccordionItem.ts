@@ -69,7 +69,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Details section",
-      "code": "<Accordion><AccordionItem value=\"details\" label=\"Details\">Section content</AccordionItem></Accordion>"
+      "code": "import { Accordion, AccordionItem } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Accordion><AccordionItem value=\"details\" label=\"Details\">Section content</AccordionItem></Accordion>);\n}"
     }
   ],
   "variants": []

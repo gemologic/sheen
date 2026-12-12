@@ -48,16 +48,22 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Skeleton.tsx",
   "playground": {
     "defaults": {
-      "shape": "text"
+      "shape": "rectangle"
     },
     "controlsSupported": true,
     "template": "<Skeleton shape=\"rectangle\" style={{ \"block-size\": \"var(--sheen-control-h-lg)\" }} />",
-    "codeInsertionOffset": 82
+    "codeInsertionOffset": 82,
+    "authored": {
+      "shape": {
+        "start": 10,
+        "end": 27
+      }
+    }
   },
   "examples": [
     {
       "title": "Cold-load placeholder",
-      "code": "<Skeleton shape=\"rectangle\" style={{ \"block-size\": \"var(--sheen-control-h-lg)\" }} />"
+      "code": "import { Skeleton } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Skeleton shape=\"rectangle\" style={{ \"block-size\": \"var(--sheen-control-h-lg)\" }} />);\n}"
     }
   ],
   "variants": [

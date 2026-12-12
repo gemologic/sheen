@@ -117,20 +117,27 @@ export const componentDoc = Object.freeze({
     "defaults": {
       "orientation": "vertical",
       "handle": false,
-      "disabled": false
+      "disabled": false,
+      "label": "Tasks"
     },
     "controlsSupported": true,
     "template": "<SortableList label=\"Tasks\" items={tasks()} onReorder={event => setTasks(current => event.ids.flatMap(id => current.filter(task => task.id === id)))}>{task => <span>{task().label}</span>}</SortableList>",
-    "codeInsertionOffset": 149
+    "codeInsertionOffset": 149,
+    "authored": {
+      "label": {
+        "start": 14,
+        "end": 27
+      }
+    }
   },
   "examples": [
     {
       "title": "Reorderable tasks",
-      "code": "<SortableList label=\"Tasks\" items={tasks()} onReorder={event => setTasks(current => event.ids.flatMap(id => current.filter(task => task.id === id)))}>{task => <span>{task().label}</span>}</SortableList>"
+      "code": "import { SortableList } from \"@gemologic/sheen/sortable\";\nimport { createSignal } from \"solid-js\";\n\nexport function Example() {\n  const [tasks, setTasks] = createSignal([{ id: \"a\", label: \"Draft notes\" }, { id: \"b\", label: \"Rotate keys\" }]);\n  return (<SortableList label=\"Tasks\" items={tasks()} onReorder={event => setTasks(current => event.ids.flatMap(id => current.filter(task => task.id === id)))}>{task => <span>{task().label}</span>}</SortableList>);\n}"
     },
     {
       "title": "Horizontal with handles",
-      "code": "<SortableList label=\"Priorities\" orientation=\"horizontal\" handle items={[{ id: \"p1\", label: \"Speed\" }, { id: \"p2\", label: \"Cost\" }]} onReorder={() => {}}>{item => item().label}</SortableList>"
+      "code": "import { SortableList } from \"@gemologic/sheen/sortable\";\n\nexport function Example() {\n  return (<SortableList label=\"Priorities\" orientation=\"horizontal\" handle items={[{ id: \"p1\", label: \"Speed\" }, { id: \"p2\", label: \"Cost\" }]} onReorder={() => {}}>{item => item().label}</SortableList>);\n}"
     }
   ],
   "variants": [
@@ -139,7 +146,8 @@ export const componentDoc = Object.freeze({
       "values": {
         "orientation": "vertical",
         "handle": false,
-        "disabled": false
+        "disabled": false,
+        "label": "Tasks"
       }
     },
     {
@@ -147,7 +155,8 @@ export const componentDoc = Object.freeze({
       "values": {
         "orientation": "horizontal",
         "handle": false,
-        "disabled": false
+        "disabled": false,
+        "label": "Tasks"
       }
     }
   ]

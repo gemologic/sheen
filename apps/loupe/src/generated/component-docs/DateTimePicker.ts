@@ -39,9 +39,9 @@ export const componentDoc = Object.freeze({
     },
     {
       "name": "timeZoneOptions",
-      "description": "Explicit stable IANA zones passed to the zone combobox.",
+      "description": "Optional app-specific timezone list. Defaults to UTC and a searchable IANA catalog.",
       "type": "readonly TimeZoneOption[]",
-      "required": true
+      "required": false
     },
     {
       "name": "timeZonePending",
@@ -251,13 +251,13 @@ export const componentDoc = Object.freeze({
       "granularity": "minute"
     },
     "controlsSupported": true,
-    "template": "<DateTimePicker label=\"Maintenance start\" name=\"startsAt\" timeZoneOptions={[{ id: \"UTC\", label: \"UTC\" }, { id: \"America/New_York\", label: \"New York\" }]} defaultValue={createDateTime(1788897600000, createTimeZone(\"UTC\"))} />",
-    "codeInsertionOffset": 221
+    "template": "<DateTimePicker label=\"Maintenance start\" name=\"startsAt\" defaultValue={createDateTime(1788897600000, createTimeZone(\"UTC\"))} />",
+    "codeInsertionOffset": 126
   },
   "examples": [
     {
       "title": "Maintenance start",
-      "code": "<DateTimePicker label=\"Maintenance start\" name=\"startsAt\" timeZoneOptions={[{ id: \"UTC\", label: \"UTC\" }, { id: \"America/New_York\", label: \"New York\" }]} defaultValue={createDateTime(1788897600000, createTimeZone(\"UTC\"))} />"
+      "code": "import { DateTimePicker, createTimeZone, createDateTime } from \"@gemologic/sheen-date\";\n\nexport function Example() {\n  return (<DateTimePicker label=\"Maintenance start\" name=\"startsAt\" defaultValue={createDateTime(1788897600000, createTimeZone(\"UTC\"))} />);\n}"
     }
   ],
   "variants": [

@@ -68,7 +68,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Scoped notifications",
-      "code": "<><Button onClick={() => { notices.show({ title: \"Saved\", tone: \"success\" }); }}>Save</Button><Toaster controller={notices} /></>"
+      "code": "import { Button, createToaster, Toaster } from \"@gemologic/sheen\";\n\nexport function Example() {\n  const notices = createToaster();\n  return (<><Button onClick={() => { notices.show({ title: \"Saved\", tone: \"success\" }); }}>Save</Button><Toaster controller={notices} /></>);\n}"
     }
   ],
   "variants": []

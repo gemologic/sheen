@@ -15,6 +15,6 @@ export default defineMeta<FieldProps>({
   },
   tokens: ["--sheen-color-fg-muted", "--sheen-color-danger-fg", "--sheen-space-block-xs"],
   a11y: { role: "native label association; no additional landmark or live region", keyboard: ["Native control behavior", "Label activation focuses its control"] },
-  examples: [{ title: "Custom native control", code: '<Field label="Notes" description="Visible to the team.">{control => <textarea {...control} />}</Field>' }],
+  examples: [{ title: "Custom native control", code: '<Field label="Notes" description="Visible to the team.">{control => <textarea class="sheen-input sheen-textarea" {...control} />}</Field>' }],
   guidance: { do: ["Use within wrapper implementations or for a custom labelable control. Input already composes Field.", "Keep controls mounted when descriptions or errors change. Apps own validation and announcements."], dont: ["Do not wrap a labeled Input in another Field.", "Do not use a single Field label for a group of controls; use group semantics."] },
 });

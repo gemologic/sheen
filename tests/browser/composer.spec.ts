@@ -69,6 +69,7 @@ test("brand axes and semantic placements update a retained preview independently
   await draft.fill("preserve this draft");
   await draft.evaluate(element => element.setAttribute("data-composer-draft", "retained"));
 
+  await page.getByText("Preview theme and locale", { exact: true }).click();
   await choose(page, "Theme", "Paper");
   await choose(page, "Accent", "Rose");
   await choose(page, "Navigation", "Indicator");
@@ -168,6 +169,17 @@ test("pointer dragging is lazy, valid-region constrained, and backed by the same
   await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeEnabled();
 });
 
+test("opening Composer does not create a recovery prompt for an untouched starter", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/composer");
+  await ready(page);
+  await choose(page, "Viewport", "Tablet, 1024 × 768");
+  await page.reload();
+  await ready(page);
+  await expect(page.getByRole("region", { name: "Recovered draft" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Viewport Tablet/u })).toBeVisible();
+});
+
 test("local drafts are recoverable without replacing the server starter during hydration", async ({ page }) => {
   await page.goto("/composer");
   await ready(page);
@@ -223,6 +235,9 @@ test("hostile multilingual content reflows in a reduced-motion RTL phone preview
   await page.setViewportSize({ width: 760, height: 900 });
   await page.goto("/composer");
   await ready(page);
+  const panels = page.getByRole("navigation", { name: "Editor panels" });
+  await expect(page.getByRole("button", { name: /^Viewport Phone/u })).toBeVisible();
+  await panels.getByRole("button", { name: "Components" }).click();
   const frame = page.frameLocator('iframe[title="Editable AdminApp preview"]');
   await page.locator('[data-composer-palette-component="Text"]').getByRole("button", { name: "Add", exact: true }).click();
   const hostileCopy = frame.locator('[data-composer-node-id="text-1"]');
@@ -230,10 +245,13 @@ test("hostile multilingual content reflows in a reduced-motion RTL phone preview
   const hostile = `مرحبا بالعالم · 中文測試 · 日本語テスト · नमस्ते दुनिया · 👩🏽‍💻 ${"a-very-long-unbroken-identifier".repeat(18)}`;
   await text.fill(hostile);
   await text.press("Tab");
+  await panels.getByRole("button", { name: "Settings" }).click();
+  await page.getByText("Preview theme and locale", { exact: true }).click();
   await choose(page, "Motion", "Reduced");
   await choose(page, "Direction", "Right to left");
   await choose(page, "Locale", "العربية");
-  await choose(page, "Viewport", "Phone, 390 × 844");
+  await panels.getByRole("button", { name: "Canvas" }).click();
+  await expect(frame.locator(".sheen-admin-details-header")).toBeHidden();
 
   const scope = frame.locator(".loupe-composer-preview-scope");
   await expect(scope).toHaveAttribute("data-sheen-motion", "reduced");
@@ -242,6 +260,7 @@ test("hostile multilingual content reflows in a reduced-motion RTL phone preview
   expect(await scope.evaluate(element => getComputedStyle(element).getPropertyValue("--sheen-duration-fast").trim())).toBe("0ms");
   expect(await frame.locator("html").evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
 
+  await frame.getByRole("button", { name: "Create account", exact: true }).click();
   const close = frame.locator(".sheen-admin-details-header").getByRole("button", { name: "Close details", exact: true });
   await close.focus();
   const focusGeometry = await close.evaluate(element => {

@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/sliders.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "sliders"
     },
     "controlsSupported": true,
     "template": "<SlidersIcon decorative={false} label=\"sliders\" />",
-    "codeInsertionOffset": 48
+    "codeInsertionOffset": 48,
+    "authored": {
+      "decorative": {
+        "start": 13,
+        "end": 31
+      },
+      "label": {
+        "start": 32,
+        "end": 47
+      }
+    }
   },
   "examples": [
     {
       "title": "sliders action",
-      "code": "<SlidersIcon decorative={false} label=\"sliders\" />"
+      "code": "import { SlidersIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<SlidersIcon decorative={false} label=\"sliders\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sliders"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sliders"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sliders"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sliders"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "sliders"
       }
     }
   ]

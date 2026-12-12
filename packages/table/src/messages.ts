@@ -10,7 +10,7 @@ export const englishTableMessages = Object.freeze({
   filterCaseSensitive: "Case sensitive", filterNegated: "Exclude matches", filterInheritedNegation: "This condition is also inside an excluded group.", filterInvalid: "Enter a valid filter value.",
   filterEquals: "is", filterContains: "contains", filterStartsWith: "starts with", filterEndsWith: "ends with", filterLessThan: "is less than", filterAtMost: "is at most", filterGreaterThan: "is greater than", filterAtLeast: "is at least", filterBetween: "is between", filterIsEmpty: "is empty", filterIsAnyOf: "is any of",
   filterSummary: "{column} {operator} {value}", filterNot: "Not: {filter}", filterInheritedNot: "Excluded group: {filter}",
-  queryBuilder: "Query builder", queryGroup: "Query group", queryRule: "Query rule", queryMatch: "Match", queryMatchAll: "All rules", queryMatchAny: "Any rule",
+  queryBuilder: "Query builder", queryGroup: "Query group", queryEmpty: "Add a rule to start filtering, or a group to combine conditions.", queryRule: "Query rule", queryMatch: "Match", queryMatchAll: "All rules", queryMatchAny: "Any rule",
   queryColumn: "Column", queryAddRule: "Add rule", queryAddGroup: "Add group", queryNegate: "Exclude", queryRemoveNegation: "Include", queryRemove: "Remove", queryMoveBefore: "Move before", queryMoveAfter: "Move after", queryChanged: "Query updated",
   groupMissing: "No value", loadingChildren: "Loading children",
   columns: "Columns", showColumn: "Show column", moveColumnStart: "Move toward start", moveColumnEnd: "Move toward end",

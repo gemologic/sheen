@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/blocked.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "blocked"
     },
     "controlsSupported": true,
     "template": "<BlockedIcon decorative={false} label=\"blocked\" />",
-    "codeInsertionOffset": 48
+    "codeInsertionOffset": 48,
+    "authored": {
+      "decorative": {
+        "start": 13,
+        "end": 31
+      },
+      "label": {
+        "start": 32,
+        "end": 47
+      }
+    }
   },
   "examples": [
     {
       "title": "blocked action",
-      "code": "<BlockedIcon decorative={false} label=\"blocked\" />"
+      "code": "import { BlockedIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<BlockedIcon decorative={false} label=\"blocked\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "blocked"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "blocked"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "blocked"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "blocked"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "blocked"
       }
     }
   ]

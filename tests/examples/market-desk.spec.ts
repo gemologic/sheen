@@ -49,13 +49,26 @@ test("ticking order book sizes flash their direction, and reduced motion suppres
   expect(await flashes()).toBe(0);
 });
 
+test("phone instrument picker switches the quote without visiting the watchlist", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator('[data-sheen-portal="root"]')).toHaveAttribute("data-sheen-ready", "true");
+  const picker = page.getByRole("combobox", { name: "Instrument" });
+  await picker.fill("BORM");
+  await page.getByRole("option", { name: /BORM/ }).click({ timeout: 5000 });
+  await expect(page).toHaveURL(/symbol=BORM/);
+  await expect(page.getByRole("figure", { name: /BORM price/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "BORM" })).toHaveAttribute("aria-current", "page");
+});
+
 test("submitting an order from the drawer reaches the blotter and notifies", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New order" }).click();
   const drawer = page.getByRole("dialog", { name: /New order/ });
   await expect(drawer).toBeVisible();
   await drawer.getByRole("spinbutton", { name: "Quantity" }).fill("300");
-  await drawer.getByRole("button", { name: /^Buy / }).click();
+  await expect(drawer).toContainText("Estimated value");
+  await drawer.getByRole("button", { name: "Buy 300 AXIF" }).click();
   await expect(drawer).toBeHidden();
   const blotter = page.getByRole("region", { name: "Blotter" });
   await expect(blotter.locator("tbody tr[data-row-id]")).toHaveCount(1);

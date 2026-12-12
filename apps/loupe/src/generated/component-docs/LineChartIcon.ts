@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/line-chart.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "lineChart"
     },
     "controlsSupported": true,
     "template": "<LineChartIcon decorative={false} label=\"lineChart\" />",
-    "codeInsertionOffset": 52
+    "codeInsertionOffset": 52,
+    "authored": {
+      "decorative": {
+        "start": 15,
+        "end": 33
+      },
+      "label": {
+        "start": 34,
+        "end": 51
+      }
+    }
   },
   "examples": [
     {
       "title": "lineChart action",
-      "code": "<LineChartIcon decorative={false} label=\"lineChart\" />"
+      "code": "import { LineChartIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<LineChartIcon decorative={false} label=\"lineChart\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "lineChart"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "lineChart"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "lineChart"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "lineChart"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "lineChart"
       }
     }
   ]

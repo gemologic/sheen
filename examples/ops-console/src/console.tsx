@@ -8,7 +8,7 @@ import { useSolidRouterAdapter } from "@gemologic/sheen-patterns/solid-router";
 import { batch, createContext, createMemo, createSignal, onCleanup, useContext } from "solid-js";
 import type { Accessor, JSX, ParentProps } from "solid-js";
 import { bootstrap } from "./bootstrap.ts";
-import { incidents } from "./lib/incidents.ts";
+import { openIncidents } from "./lib/incidents.ts";
 import type { Role } from "./lib/session.ts";
 
 export interface DetailsRequest {
@@ -36,7 +36,6 @@ export function useConsole(): ConsoleContextValue {
   return value;
 }
 
-const openIncidents = incidents.filter(incident => incident.status !== "Resolved");
 const modes: readonly ThemeState["mode"][] = ["dark", "light", "system"];
 
 export function Console(props: ParentProps) {

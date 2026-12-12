@@ -3,6 +3,8 @@ import type { AdminAppearance, AdminChromeTarget, AdminChromeZone, AdminPlacemen
 
 export const composerSchemaVersion = 1;
 
+export const pairedGridColumns = "repeat(auto-fit, minmax(min(100%, max(20rem, 40%)), 1fr))";
+
 export const composerRegionIds = [
   "topbar",
   "sidebar",

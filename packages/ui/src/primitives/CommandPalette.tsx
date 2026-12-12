@@ -4,6 +4,8 @@ import { For, Show, createEffect, createMemo, createSignal, createUniqueId, onCl
 import { useTheme } from "../theme/ThemeProvider.tsx";
 import { cn } from "../utils/cn.ts";
 import { useModalShortcutScope, useShortcut, useShortcutCommands } from "./ShortcutProvider.tsx";
+import { Button } from "./Button.tsx";
+import { Glyph } from "./Glyph.tsx";
 import { Kbd, Text } from "./Typography.tsx";
 
 export interface CommandPaletteCommand {
@@ -229,7 +231,11 @@ export function CommandPalette(props: CommandPaletteProps): JSX.Element {
       onEscapeKeyDown={event => { if (!theme.layers.isTop(paletteId)) event.preventDefault(); }}>
       <Command class={cn("sheen-command-palette", local.class)} label={theme.messages().commandPalette}
         filter={(value, query, keywords) => commandPaletteFilter(value, query, keywords)} loop data-refreshing={pending() || undefined}>
-        <Command.Input value={search()} onValueChange={setSearch} placeholder={theme.messages().searchCommands} aria-label={theme.messages().searchCommands} />
+        <div class="sheen-command-search">
+          <Glyph name="search" />
+          <Command.Input value={search()} onValueChange={setSearch} placeholder={theme.messages().searchCommands} aria-label={theme.messages().searchCommands} />
+          <Button variant="ghost" size="xs" aria-label={theme.messages().close} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") event.stopPropagation(); }} onClick={() => change(false)}><Glyph name="close" /></Button>
+        </div>
         <Command.List label={theme.messages().commandResults}>
           <Show when={pending()}><Command.Loading label={theme.messages().loading}>{theme.messages().refreshingCommands}</Command.Loading></Show>
           <Show when={sourceError()}>{message => <div role="alert"><Text tone="muted">{message()}</Text></div>}</Show>
@@ -237,6 +243,11 @@ export function CommandPalette(props: CommandPaletteProps): JSX.Element {
           <Show when={recents().length}><Command.Group heading={theme.messages().recentCommands}><For each={recents()}>{item}</For></Command.Group></Show>
           <For each={groups()}>{group => <Command.Group heading={group}><For each={commands().filter(command => command.group === group && !recentSet().has(command.id))}>{item}</For></Command.Group>}</For>
         </Command.List>
+        <div class="sheen-command-hints" aria-hidden="true">
+          <span><Kbd><Glyph name="chevron-up" /></Kbd><Kbd><Glyph name="chevron-down" /></Kbd> {theme.messages().commandNavigate ?? "Navigate"}</span>
+          <span><Kbd>Enter</Kbd> {theme.messages().commandRun ?? "Run"}</span>
+          <span><Kbd>Esc</Kbd> {theme.messages().close}</span>
+        </div>
       </Command>
     </KobalteDialog.Content>
   </KobalteDialog.Portal>}</Show></KobalteDialog.Root>;

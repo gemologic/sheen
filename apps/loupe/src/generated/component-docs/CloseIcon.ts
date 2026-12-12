@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/close.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "close"
     },
     "controlsSupported": true,
     "template": "<CloseIcon decorative={false} label=\"close\" />",
-    "codeInsertionOffset": 44
+    "codeInsertionOffset": 44,
+    "authored": {
+      "decorative": {
+        "start": 11,
+        "end": 29
+      },
+      "label": {
+        "start": 30,
+        "end": 43
+      }
+    }
   },
   "examples": [
     {
       "title": "close action",
-      "code": "<CloseIcon decorative={false} label=\"close\" />"
+      "code": "import { CloseIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<CloseIcon decorative={false} label=\"close\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "close"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "close"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "close"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "close"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "close"
       }
     }
   ]

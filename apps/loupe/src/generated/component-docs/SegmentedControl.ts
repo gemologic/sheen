@@ -175,7 +175,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Report period",
-      "code": "<SegmentedControl label=\"Report period\" name=\"period\" options={[{ value: \"day\", label: \"Day\" }, { value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }]} defaultValue=\"week\" />"
+      "code": "import { SegmentedControl } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<SegmentedControl label=\"Report period\" name=\"period\" options={[{ value: \"day\", label: \"Day\" }, { value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }]} defaultValue=\"week\" />);\n}"
     }
   ],
   "variants": [

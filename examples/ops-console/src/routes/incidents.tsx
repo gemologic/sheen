@@ -4,12 +4,14 @@ import { ListDetailLayout, PageHeader, resolveListDetailActive } from "@gemologi
 import type { ListDetailItem } from "@gemologic/sheen-patterns";
 import { useSolidRouterAdapter } from "@gemologic/sheen-patterns/solid-router";
 import { Show, batch, createEffect, createMemo, createSignal, on, onCleanup, onMount } from "solid-js";
+import { IncidentQueue } from "../IncidentQueue.tsx";
 import { initialData } from "../bootstrap.ts";
 import { useConsole } from "../console.tsx";
 import { UPDATE_INTERVAL_MS, findIncident, incidents, parseIncidentDetail } from "../lib/incidents.ts";
 import type { Incident, IncidentDetail } from "../lib/incidents.ts";
 
 const timeFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
+const updateTime = new Intl.DateTimeFormat("en-US", { timeStyle: "medium", timeZone: "UTC" });
 const severityTone = (incident: Incident) => incident.severity === "SEV1" ? "danger" : incident.severity === "SEV2" ? "warning" : "neutral";
 
 export default function Incidents() {
@@ -63,20 +65,28 @@ export default function Incidents() {
   });
   onCleanup(() => request?.abort());
 
+  const freshness = createMemo(() => {
+    const current = detail();
+    const latest = current?.id === activeId() ? current?.updates[0] : undefined;
+    if (error()) return latest ? "Refresh failed. Showing the last loaded timeline." : "Could not load the timeline.";
+    if (!latest) return "Loading timeline…";
+    return active()?.status === "Resolved" ? `Closed ${timeFormat.format(latest.at)} UTC` : `Last update ${updateTime.format(latest.at)} UTC`;
+  });
+
   const timeline = createMemo<readonly ActivityTimelineItem[]>(() => {
     const current = detail();
     if (!current || current.id !== activeId()) return [];
     return current.updates.map((update, index) => ({
-      id: update.id, title: update.message, actor: update.author, timestamp: new Date(update.at).toISOString(), timeLabel: `${timeFormat.format(update.at)} UTC`,
+      id: update.id, title: update.message, actor: update.author, timestamp: new Date(update.at).toISOString(), timeLabel: `${updateTime.format(update.at)} UTC`,
       state: index === 0 && active()?.status !== "Resolved" ? "current" : "completed",
     }));
   });
 
   return <div class="ops-fill ops-fill-headed">
-    <PageHeader title="Incidents" />
+    <PageHeader title="Incidents" actions={<Text tone="muted" size="caption">Simulated incidents</Text>} />
     <ListDetailLayout router={router} items={items} listLabel="Incidents" detailLabel="Incident detail" listHref="/incidents" backLabel="Back to incidents"
       detailReady={detail()?.id === activeId()}
-      emptyDetail={<div class="ops-detail"><Text tone="muted">Select an incident to see its timeline.</Text></div>}
+      emptyDetail={<div class="ops-detail"><IncidentQueue /><Text tone="muted">Open an incident to see the timeline and draft a responder note.</Text></div>}
       detail={<Show when={active()}>{incident => <article class="ops-detail" data-testid="incident-detail">
         <header>
           <h2>{incident().id} · {incident().title}</h2>
@@ -85,10 +95,10 @@ export default function Incidents() {
         <div class="ops-meta">
           <span>Commander: {incident().commander}</span>
           <span>Started {timeFormat.format(incident().startedAt)} UTC</span>
-          <span>{error() ? "Refresh failed; showing the last accepted timeline." : pending() ? "Refreshing…" : `Revision ${detail()?.id === incident().id ? detail()?.revision ?? 0 : 0}`}</span>
+          <span>{freshness()}</span>
           <Button size="sm" variant="outline" disabled={pending()} onClick={() => { void load(incident().id); }}>Refresh</Button>
         </div>
-        <Textarea label="Responder note" description="Drafts are kept per incident while you browse." autoResize value={drafts()[incident().id] ?? ""}
+        <Textarea label="Responder note" description="Private draft for this incident. Leaving the incidents page clears your notes." autoResize value={drafts()[incident().id] ?? ""}
           onInput={event => { const value = event.currentTarget.value; setDrafts(previous => ({ ...previous, [incident().id]: value })); }} />
         <ActivityTimeline label={`${incident().id} timeline`} items={timeline()} density="compact" refreshing={pending()} />
       </article>}</Show>} />

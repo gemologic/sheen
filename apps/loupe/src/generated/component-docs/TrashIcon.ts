@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/trash.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "trash"
     },
     "controlsSupported": true,
     "template": "<TrashIcon decorative={false} label=\"trash\" />",
-    "codeInsertionOffset": 44
+    "codeInsertionOffset": 44,
+    "authored": {
+      "decorative": {
+        "start": 11,
+        "end": 29
+      },
+      "label": {
+        "start": 30,
+        "end": 43
+      }
+    }
   },
   "examples": [
     {
       "title": "trash action",
-      "code": "<TrashIcon decorative={false} label=\"trash\" />"
+      "code": "import { TrashIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<TrashIcon decorative={false} label=\"trash\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "trash"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "trash"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "trash"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "trash"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "trash"
       }
     }
   ]

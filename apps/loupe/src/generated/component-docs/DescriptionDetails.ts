@@ -50,7 +50,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Order details",
-      "code": "<DescriptionList layout=\"columns\"><DescriptionTerm>Symbol</DescriptionTerm><DescriptionDetails>BTC</DescriptionDetails><DescriptionTerm>Quantity</DescriptionTerm><DescriptionDetails numeric>1.25</DescriptionDetails></DescriptionList>"
+      "code": "import { DescriptionList, DescriptionTerm, DescriptionDetails } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<DescriptionList layout=\"columns\"><DescriptionTerm>Symbol</DescriptionTerm><DescriptionDetails>BTC</DescriptionDetails><DescriptionTerm>Quantity</DescriptionTerm><DescriptionDetails numeric>1.25</DescriptionDetails></DescriptionList>);\n}"
     }
   ],
   "variants": []

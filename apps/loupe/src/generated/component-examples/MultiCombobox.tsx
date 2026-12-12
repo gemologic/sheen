@@ -20,14 +20,14 @@ function Playground(props: { readonly values: Readonly<Record<string, Playground
         ...(controlled1 === undefined ? {} : { "placeholder": controlled1 }),
         ...(controlled2 === undefined ? {} : { "filter": controlled2 })
     } satisfies Partial<ComponentProps<typeof MultiCombobox>>;
-    return (<MultiCombobox label="Owners" options={[{ value: "ada", label: "Ada" }]} defaultValue={["ada"]}  {...controlledProps}/>);
+    return (<MultiCombobox label="Owners" options={[{ value: "ada", label: "Ada" }, { value: "grace", label: "Grace" }, { value: "alan", label: "Alan" }]} defaultValue={["ada"]}  {...controlledProps}/>);
   }}</Show>;
 }
 
 const examples = [
   function Example0() {
     
-    return (<MultiCombobox label="Owners" options={[{ value: "ada", label: "Ada" }]} defaultValue={["ada"]} />);
+    return (<MultiCombobox label="Owners" options={[{ value: "ada", label: "Ada" }, { value: "grace", label: "Grace" }, { value: "alan", label: "Alan" }]} defaultValue={["ada"]} />);
   }
 ];
 

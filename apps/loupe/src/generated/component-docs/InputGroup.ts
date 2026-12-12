@@ -72,15 +72,23 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/InputGroup.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Amount (USD)"
+    },
     "controlsSupported": true,
     "template": "<InputGroup label=\"Amount (USD)\" inputMode=\"decimal\" endContent=\"USD\" />",
-    "codeInsertionOffset": 70
+    "codeInsertionOffset": 70,
+    "authored": {
+      "label": {
+        "start": 12,
+        "end": 32
+      }
+    }
   },
   "examples": [
     {
       "title": "Amount with unit",
-      "code": "<InputGroup label=\"Amount (USD)\" inputMode=\"decimal\" endContent=\"USD\" />"
+      "code": "import { InputGroup } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<InputGroup label=\"Amount (USD)\" inputMode=\"decimal\" endContent=\"USD\" />);\n}"
     }
   ],
   "variants": []

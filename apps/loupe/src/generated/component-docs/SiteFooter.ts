@@ -102,7 +102,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Product site footer",
-      "code": "<SiteFooter brand={<strong>Northstar</strong>} columns={[{ id: \"product\", title: \"Product\", links: [{ href: \"/features\", label: \"Features\" }, { href: \"/pricing\", label: \"Pricing\" }] }, { id: \"company\", title: \"Company\", links: [{ href: \"/about\", label: \"About\" }, { href: \"/careers\", label: \"Careers\" }] }]} legal={<span>© 2026 Northstar, Inc.</span>} legalLinks={[{ href: \"/privacy\", label: \"Privacy\" }, { href: \"/terms\", label: \"Terms\" }]} />"
+      "code": "import { SiteFooter } from \"@gemologic/sheen-patterns/marketing\";\n\nexport function Example() {\n  return (<SiteFooter brand={<strong>Northstar</strong>} columns={[{ id: \"product\", title: \"Product\", links: [{ href: \"/features\", label: \"Features\" }, { href: \"/pricing\", label: \"Pricing\" }] }, { id: \"company\", title: \"Company\", links: [{ href: \"/about\", label: \"About\" }, { href: \"/careers\", label: \"Careers\" }] }]} legal={<span>© 2026 Northstar, Inc.</span>} legalLinks={[{ href: \"/privacy\", label: \"Privacy\" }, { href: \"/terms\", label: \"Terms\" }]} />);\n}"
     }
   ],
   "variants": [

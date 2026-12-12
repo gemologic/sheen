@@ -33,7 +33,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Spacer composition",
-      "code": "<Row><Button>Back</Button><Spacer /><Button>Next</Button></Row>"
+      "code": "import { Button, Row, Spacer } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Row><Button>Back</Button><Spacer /><Button>Next</Button></Row>);\n}"
     }
   ],
   "variants": []

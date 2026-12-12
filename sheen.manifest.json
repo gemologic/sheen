@@ -897,7 +897,7 @@
       "name": "Histogram",
       "package": "@gemologic/sheen-charts",
       "category": "data",
-      "summary": "Bins raw numeric values deterministically and renders the counts as adjacent responsive SVG bars with the BarChart inspection and table contract.",
+      "summary": "Show how often values fall within each range. Use it to spot clusters, gaps and outliers.",
       "props": {
         "label": {
           "description": "Required visible and accessible chart name.",
@@ -4563,8 +4563,27 @@
       "name": "DiffViewer",
       "package": "@gemologic/sheen-code",
       "category": "content",
-      "summary": "Shows a searchable, copyable unified line diff with bounded computation and virtualized large-content DOM.",
+      "summary": "Compares revisions in unified, side-by-side or top/bottom views with bounded computation and virtualized large-content DOM.",
       "props": {
+        "layout": {
+          "description": "Controlled layout. Omit onLayoutChange to lock this view.",
+          "type": "DiffLayout",
+          "required": false,
+          "inherited": false
+        },
+        "defaultLayout": {
+          "description": "Initial layout for the built-in view switcher.",
+          "default": "unified",
+          "type": "DiffLayout",
+          "required": false,
+          "inherited": false
+        },
+        "onLayoutChange": {
+          "description": "Receives unified, side-by-side or top-bottom layout selections.",
+          "type": "(layout: DiffLayout) => void",
+          "required": false,
+          "inherited": false
+        },
         "oldText": {
           "description": "Complete accepted source before the change.",
           "type": "string",
@@ -4584,14 +4603,14 @@
           "inherited": false
         },
         "oldLabel": {
-          "description": "Label used by the copied unified diff header.",
+          "description": "Before pane and unified diff header.",
           "default": "Before",
           "type": "string",
           "required": false,
           "inherited": false
         },
         "newLabel": {
-          "description": "Label used by the copied unified diff header.",
+          "description": "After pane and unified diff header.",
           "default": "After",
           "type": "string",
           "required": false,
@@ -7348,7 +7367,7 @@
       "examples": [
         {
           "title": "Configuration change",
-          "setup": "const before = \"port = 80\\nenabled = false\";\nconst after = \"port = 443\\nenabled = true\";",
+          "setup": "const before = \"[server]\\nport = 80\\nhost = localhost\";\nconst after = \"[server]\\nport = 443\\ntls = true\\nhost = localhost\";",
           "code": "<DiffViewer oldText={before} newText={after} label=\"Configuration changes\" oldLabel=\"before.toml\" newLabel=\"after.toml\" />"
         }
       ],
@@ -12940,9 +12959,9 @@
       "examples": [
         {
           "title": "Deployment logs",
-          "setup": "const entries = [{ id: \"one\", timestamp: \"2026-09-09T12:00:00Z\", level: \"info\", message: \"Deployment started\" }] satisfies readonly LogEntry[];",
+          "setup": "const entries = [{ id: \"one\", timestamp: \"2026-09-09T12:00:00Z\", level: \"info\", message: \"Deployment started\" }, { id: \"two\", timestamp: \"2026-09-09T12:00:03Z\", level: \"warn\", message: \"Waiting for worker\" }, { id: \"three\", timestamp: \"2026-09-09T12:00:08Z\", level: \"info\", message: \"Worker ready\" }] satisfies readonly LogEntry[];",
           "imports": "import type { LogEntry } from \"@gemologic/sheen-code/log-viewer\";",
-          "code": "<LogViewer entries={entries} label=\"Deployment logs\" />"
+          "code": "<LogViewer initialHeight={160} entries={entries} label=\"Deployment logs\" />"
         }
       ],
       "guidance": {
@@ -24379,9 +24398,9 @@
           "inherited": false
         },
         "timeZoneOptions": {
-          "description": "Explicit stable IANA zones passed to the zone combobox.",
+          "description": "Optional app-specific timezone list. Defaults to UTC and a searchable IANA catalog.",
           "type": "readonly TimeZoneOption[]",
-          "required": true,
+          "required": false,
           "inherited": false
         },
         "timeZonePending": {
@@ -27272,7 +27291,7 @@
       "examples": [
         {
           "title": "Maintenance start",
-          "code": "<DateTimePicker label=\"Maintenance start\" name=\"startsAt\" timeZoneOptions={[{ id: \"UTC\", label: \"UTC\" }, { id: \"America/New_York\", label: \"New York\" }]} defaultValue={createDateTime(1788897600000, createTimeZone(\"UTC\"))} />"
+          "code": "<DateTimePicker label=\"Maintenance start\" name=\"startsAt\" defaultValue={createDateTime(1788897600000, createTimeZone(\"UTC\"))} />"
         }
       ],
       "guidance": {
@@ -42101,7 +42120,7 @@
       "name": "TimeZoneSelect",
       "package": "@gemologic/sheen-date",
       "category": "date and time",
-      "summary": "An app-bounded IANA timezone combobox with stable SSR and hydration options.",
+      "summary": "A searchable IANA timezone combobox with stable SSR and hydration options.",
       "props": {
         "label": {
           "description": "Required visible combobox label.",
@@ -42110,9 +42129,9 @@
           "inherited": false
         },
         "options": {
-          "description": "Explicit stable IANA IDs and app-localized labels; no host-derived default list.",
+          "description": "Optional IANA IDs and localized labels. Defaults to UTC and a stable searchable catalog.",
           "type": "readonly TimeZoneOption[]",
-          "required": true,
+          "required": false,
           "inherited": false
         },
         "value": {
@@ -44918,7 +44937,7 @@
       "examples": [
         {
           "title": "Market timezone",
-          "code": "<TimeZoneSelect label=\"Market timezone\" name=\"timeZone\" options={[{ id: \"UTC\", label: \"UTC\" }, { id: \"America/New_York\", label: \"New York\" }]} defaultValue={createTimeZone(\"UTC\")} />"
+          "code": "<TimeZoneSelect label=\"Market timezone\" name=\"timeZone\" defaultValue={createTimeZone(\"UTC\")} />"
         }
       ],
       "guidance": {
@@ -160820,7 +160839,7 @@
       "examples": [
         {
           "title": "Nested account query",
-          "setup": "const queryColumns = [\n  { id: \"name\", label: \"Name\", type: \"text\" },\n  { id: \"status\", label: \"Status\", type: \"enum\", options: [\"active\", \"paused\"] },\n] satisfies readonly QueryBuilderColumn[];\nconst [filter, setFilter] = createSignal<FilterNode>({ kind: \"and\", children: [\n  { kind: \"text\", column: \"name\", operator: \"contains\", value: \"Acme\", caseSensitive: false },\n] });",
+          "setup": "const queryColumns = [\n  { id: \"name\", label: \"Name\", type: \"text\" },\n  { id: \"status\", label: \"Status\", type: \"enum\", options: [\"active\", \"paused\"] },\n] satisfies readonly QueryBuilderColumn[];\nconst [filter, setFilter] = createSignal<FilterNode>({ kind: \"and\", children: [\n  { kind: \"text\", column: \"name\", operator: \"contains\", value: \"Acme\", caseSensitive: false },\n  { kind: \"enum\", column: \"status\", operator: \"in\", values: [\"active\"] },\n] });",
           "imports": "import { createSignal } from \"solid-js\";\nimport type { FilterNode, QueryBuilderColumn } from \"@gemologic/sheen-table/core\";",
           "code": "<QueryBuilder columns={queryColumns} value={filter()} onChange={setFilter} label=\"Account query\" />"
         }
@@ -185993,8 +186012,8 @@
         {
           "title": "Sprint board",
           "imports": "import { createSignal } from \"solid-js\";\nimport type { BoardColumn } from \"@gemologic/sheen/sortable\";",
-          "setup": "const [columns] = createSignal<readonly BoardColumn[]>([{ id: \"todo\", label: \"To do\", cards: [{ id: \"c1\", label: \"Audit log export\" }] }, { id: \"done\", label: \"Done\", cards: [] }]);",
-          "code": "<Board label=\"Sprint\" columns={columns()} onMove={move => console.info(move)}>{card => <span>{card().label}</span>}</Board>"
+          "setup": "const [columns, setColumns] = createSignal<readonly BoardColumn[]>([{ id: \"todo\", label: \"To do\", cards: [{ id: \"c1\", label: \"Audit log export\" }] }, { id: \"done\", label: \"Done\", cards: [] }]);",
+          "code": "<Board label=\"Sprint\" columns={columns()} onMove={move => {\n  const card = columns().flatMap(column => column.cards).find(item => item.id === move.id);\n  if (!card) return;\n  setColumns(items => items.map(column => {\n    const cards = column.cards.filter(item => item.id !== move.id);\n    if (column.id === move.toColumn) cards.splice(move.index, 0, card);\n    return { ...column, cards };\n  }));\n}}>{card => <span>{card().label}</span>}</Board>"
         },
         {
           "title": "Custom header and column reordering",
@@ -191674,16 +191693,18 @@
       },
       "examples": [
         {
+          "title": "Form actions",
+          "code": "<ButtonGroup label=\"Form actions\">\n  <Button variant=\"solid\" tone=\"accent\">Save changes</Button>\n  <Button>Cancel</Button>\n</ButtonGroup>"
+        },
+        {
           "title": "Quiet action",
           "code": "<Button>Cancel</Button>"
         },
         {
-          "title": "Primary action",
-          "code": "<Button variant=\"solid\" tone=\"accent\">Save changes</Button>"
-        },
-        {
           "title": "Shortcut action",
-          "code": "<Button shortcut={{ keys: \"mod+s\", scope: \"global\", label: \"Save changes\", group: \"Editing\" }}>Save changes</Button>"
+          "imports": "import { createSignal } from \"solid-js\";",
+          "setup": "const [saved, setSaved] = createSignal(false);",
+          "code": "<ShortcutProvider development><ShortcutScope scope=\"form\"><Button shortcut={{ keys: \"mod+s\", scope: \"form\", label: \"Save changes\", group: \"Editing\" }} onClick={() => setSaved(true)}>{saved() ? \"Saved\" : \"Save changes\"}</Button></ShortcutScope></ShortcutProvider>"
         }
       ],
       "composer": {
@@ -194460,7 +194481,7 @@
       "examples": [
         {
           "title": "Document actions",
-          "code": "<ButtonGroup label=\"Document actions\"><Button>Save</Button><Button>Discard</Button></ButtonGroup>"
+          "code": "<ButtonGroup label=\"Document actions\"><Button variant=\"solid\" tone=\"accent\">Save</Button><Button>Discard</Button></ButtonGroup>"
         }
       ],
       "guidance": {
@@ -219662,15 +219683,15 @@
       "examples": [
         {
           "title": "Application commands",
-          "imports": "import type { CommandPaletteSource } from \"@gemologic/sheen\";",
-          "setup": "const sources: readonly CommandPaletteSource[] = [{ kind: \"static\", id: \"app\", commands: [{ id: \"settings\", label: \"Open settings\", group: \"Navigation\", run: () => {} }] }];",
-          "code": "<ShortcutProvider development><CommandPalette sources={sources} /></ShortcutProvider>"
+          "imports": "import { createSignal } from \"solid-js\";\nimport type { CommandPaletteSource } from \"@gemologic/sheen\";",
+          "setup": "const [open, setOpen] = createSignal(false);\nconst [destination, setDestination] = createSignal(\"Overview\");\nconst sources: readonly CommandPaletteSource[] = [{ kind: \"static\", id: \"app\", commands: [\n  { id: \"home\", label: \"Go to overview\", group: \"Navigation\", icon: () => <Glyph name=\"chevron-right\" />, run: () => { setDestination(\"Overview\"); } },\n  { id: \"accounts\", label: \"Search accounts\", group: \"Navigation\", icon: () => <Glyph name=\"search\" />, run: () => { setDestination(\"Account search\"); } },\n  { id: \"settings\", label: \"Open settings\", group: \"Workspace\", icon: () => <Glyph name=\"more\" />, run: () => { setDestination(\"Settings\"); } },\n  { id: \"invite\", label: \"Invite teammate\", group: \"Workspace\", icon: () => <Glyph name=\"plus\" />, run: () => { setDestination(\"Invite teammate\"); } },\n] }];",
+          "code": "<ShortcutProvider development><Stack><strong>{destination()}</strong><Button onClick={() => setOpen(true)}>Open commands</Button></Stack><CommandPalette shortcutScope=\"example\" sources={sources} open={open()} onOpenChange={setOpen} /></ShortcutProvider>"
         },
         {
           "title": "Icons and trailing hints",
-          "imports": "import type { CommandPaletteSource } from \"@gemologic/sheen\";",
-          "setup": "const sources: readonly CommandPaletteSource[] = [{ kind: \"static\", id: \"app\", commands: [{ id: \"new-project\", label: \"Create project\", group: \"Actions\", icon: () => <Glyph name=\"plus\" />, trailing: () => <Badge>New</Badge>, run: () => {} }, { id: \"search\", label: \"Search records\", group: \"Navigation\", icon: () => <Glyph name=\"search\" />, trailing: () => <Kbd>/</Kbd>, run: () => {} }] }];",
-          "code": "<ShortcutProvider development><CommandPalette sources={sources} /></ShortcutProvider>"
+          "imports": "import { createSignal } from \"solid-js\";\nimport type { CommandPaletteSource } from \"@gemologic/sheen\";",
+          "setup": "const [open, setOpen] = createSignal(false);\nconst sources: readonly CommandPaletteSource[] = [{ kind: \"static\", id: \"app\", commands: [{ id: \"new-project\", label: \"Create project\", group: \"Actions\", icon: () => <Glyph name=\"plus\" />, trailing: () => <Badge>New</Badge>, run: () => {} }, { id: \"search\", label: \"Search records\", group: \"Navigation\", icon: () => <Glyph name=\"search\" />, trailing: () => <Kbd>/</Kbd>, run: () => {} }] }];",
+          "code": "<ShortcutProvider development><Button onClick={() => setOpen(true)}>Open commands</Button><CommandPalette shortcutScope=\"example\" sources={sources} open={open()} onOpenChange={setOpen} /></ShortcutProvider>"
         }
       ],
       "guidance": {
@@ -225316,7 +225337,9 @@
       "examples": [
         {
           "title": "Row actions",
-          "code": "<ContextMenu as=\"div\" items={[{ kind: \"action\", id: \"open\", label: \"Open\", onSelect: () => {} }]}>Account A</ContextMenu>"
+          "imports": "import { createSignal } from \"solid-js\";",
+          "setup": "const [opened, setOpened] = createSignal(false);",
+          "code": "<ContextMenu as=\"div\" items={[{ kind: \"action\", id: \"open\", label: \"Open\", onSelect: () => setOpened(true) }]}><Surface bordered padding=\"md\"><Button onClick={() => setOpened(true)}>Open account A</Button><p role=\"status\">{opened() ? \"Account A opened\" : \"Right-click or press Shift+F10 for actions.\"}</p></Surface></ContextMenu>"
         }
       ],
       "guidance": {
@@ -236453,8 +236476,10 @@
       },
       "examples": [
         {
-          "title": "Scoped modal",
-          "code": "<Dialog title=\"Workspace settings\" trigger=\"Open settings\"><Input label=\"Name\" /></Dialog>"
+          "title": "Rename a workspace",
+          "imports": "import { createSignal } from \"solid-js\";",
+          "setup": "const [open, setOpen] = createSignal(false);\nconst [name, setName] = createSignal(\"Northstar\");\nconst [draft, setDraft] = createSignal(name());",
+          "code": "<Stack><strong>{name()}</strong><Dialog title=\"Rename workspace\" description=\"This name appears in the sidebar for everyone on your team.\" trigger=\"Open settings\" open={open()} onOpenChange={next => { if (next) setDraft(name()); setOpen(next); }} closeLabel=\"Cancel\" footer={<Button variant=\"solid\" tone=\"accent\" disabled={!draft().trim() || draft().trim() === name()} onClick={() => { setName(draft().trim()); setOpen(false); }}>Save changes</Button>}><Input label=\"Workspace name\" value={draft()} onInput={event => setDraft(event.currentTarget.value)} /></Dialog></Stack>"
         }
       ],
       "guidance": {
@@ -245046,7 +245071,7 @@
       "examples": [
         {
           "title": "Custom native control",
-          "code": "<Field label=\"Notes\" description=\"Visible to the team.\">{control => <textarea {...control} />}</Field>"
+          "code": "<Field label=\"Notes\" description=\"Visible to the team.\">{control => <textarea class=\"sheen-input sheen-textarea\" {...control} />}</Field>"
         }
       ],
       "guidance": {
@@ -296782,7 +296807,7 @@
       "examples": [
         {
           "title": "Multiple owners",
-          "code": "<MultiCombobox label=\"Owners\" options={[{ value: \"ada\", label: \"Ada\" }]} defaultValue={[\"ada\"]} />"
+          "code": "<MultiCombobox label=\"Owners\" options={[{ value: \"ada\", label: \"Ada\" }, { value: \"grace\", label: \"Grace\" }, { value: \"alan\", label: \"Alan\" }]} defaultValue={[\"ada\"]} />"
         }
       ],
       "guidance": {
@@ -353365,7 +353390,9 @@
       "examples": [
         {
           "title": "Sequence feedback",
-          "code": "<ShortcutProvider platform=\"other\" development={true}><ShortcutPending /></ShortcutProvider>"
+          "imports": "import { createSignal } from \"solid-js\";",
+          "setup": "const [count, setCount] = createSignal(0);",
+          "code": "<ShortcutProvider platform=\"other\" development><ShortcutScope scope=\"example\"><Stack gap=\"sm\"><Button shortcut={{ keys: \"g i\", scope: \"example\", label: \"Inbox\", group: \"Navigation\" }} onClick={() => setCount(value => value + 1)}>Inbox <Kbd>G I</Kbd></Button><Text>Focus the button and press G to see the next key.</Text><output>Activations: {count()}</output><ShortcutPending /></Stack></ShortcutScope></ShortcutProvider>"
         }
       ],
       "guidance": {
@@ -353434,7 +353461,9 @@
       "examples": [
         {
           "title": "Keyboard owner",
-          "code": "<ShortcutProvider development={true}><p>Workspace</p></ShortcutProvider>"
+          "imports": "import { createSignal } from \"solid-js\";",
+          "setup": "const [count, setCount] = createSignal(0);",
+          "code": "<ShortcutProvider platform=\"other\" development><ShortcutScope scope=\"workspace\"><Stack gap=\"sm\"><Button shortcut={{ keys: \"alt+w\", scope: \"workspace\", label: \"Switch workspace\", group: \"Navigation\" }} onClick={() => setCount(value => value + 1)}>Switch workspace <Kbd>ALT+W</Kbd></Button><Text>Focus the button and press ALT+W.</Text><output>Activations: {count()}</output></Stack></ShortcutScope></ShortcutProvider>"
         }
       ],
       "guidance": {
@@ -356173,7 +356202,9 @@
       "examples": [
         {
           "title": "Inspector pane",
-          "code": "<ShortcutProvider development={true}><ShortcutScope scope=\"inspector\"><Button>Inspect</Button></ShortcutScope></ShortcutProvider>"
+          "imports": "import { createSignal } from \"solid-js\";",
+          "setup": "const [count, setCount] = createSignal(0);",
+          "code": "<ShortcutProvider platform=\"other\" development><ShortcutScope scope=\"inspector\"><Stack gap=\"sm\"><Button shortcut={{ keys: \"alt+i\", scope: \"inspector\", label: \"Inspect\", group: \"Navigation\" }} onClick={() => setCount(value => value + 1)}>Inspect <Kbd>ALT+I</Kbd></Button><Text>Focus the button and press ALT+I.</Text><output>Activations: {count()}</output></Stack></ShortcutScope></ShortcutProvider>"
         }
       ],
       "guidance": {
@@ -397962,7 +397993,7 @@
       "examples": [
         {
           "title": "Small order table",
-          "code": "<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody></Table>"
+          "code": "<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody><TableFoot><TableRow><TableHeaderCell scope=\"row\">Total</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableFoot></Table>"
         }
       ],
       "guidance": {
@@ -420737,7 +420768,7 @@
       "examples": [
         {
           "title": "Light comparison pane",
-          "code": "<ThemeScope theme=\"paper\" mode=\"light\" accent=\"indigo\"><Input label=\"Preview name\" /></ThemeScope>"
+          "code": "<ThemeScope theme=\"paper\" mode=\"light\" accent=\"indigo\"><Surface padding=\"lg\"><Input label=\"Preview name\" /></Surface></ThemeScope>"
         }
       ],
       "guidance": {

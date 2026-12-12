@@ -171,29 +171,38 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Slider.tsx",
   "playground": {
     "defaults": {
-      "orientation": "horizontal"
+      "orientation": "horizontal",
+      "label": "Latency window"
     },
     "controlsSupported": true,
     "template": "<RangeSlider label=\"Latency window\" defaultValue={[20, 80]} min={0} max={100} minStepsBetweenThumbs={5} />",
-    "codeInsertionOffset": 104
+    "codeInsertionOffset": 104,
+    "authored": {
+      "label": {
+        "start": 13,
+        "end": 35
+      }
+    }
   },
   "examples": [
     {
       "title": "Latency window",
-      "code": "<RangeSlider label=\"Latency window\" defaultValue={[20, 80]} min={0} max={100} minStepsBetweenThumbs={5} />"
+      "code": "import { RangeSlider } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<RangeSlider label=\"Latency window\" defaultValue={[20, 80]} min={0} max={100} minStepsBetweenThumbs={5} />);\n}"
     }
   ],
   "variants": [
     {
       "label": "orientation: horizontal",
       "values": {
-        "orientation": "horizontal"
+        "orientation": "horizontal",
+        "label": "Latency window"
       }
     },
     {
       "label": "orientation: vertical",
       "values": {
-        "orientation": "vertical"
+        "orientation": "vertical",
+        "label": "Latency window"
       }
     }
   ]

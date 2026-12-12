@@ -29,14 +29,14 @@ function Playground(props: { readonly values: Readonly<Record<string, Playground
         ...(controlled4 === undefined ? {} : { "required": controlled4 }),
         ...(controlled5 === undefined ? {} : { "disabled": controlled5 })
     } satisfies Partial<ComponentProps<typeof Field>>;
-    return (<Field label="Notes" description="Visible to the team." {...controlledProps}>{control => <textarea {...control} />}</Field>);
+    return (<Field label="Notes" description="Visible to the team." {...controlledProps}>{control => <textarea class="sheen-input sheen-textarea" {...control} />}</Field>);
   }}</Show>;
 }
 
 const examples = [
   function Example0() {
     
-    return (<Field label="Notes" description="Visible to the team.">{control => <textarea {...control} />}</Field>);
+    return (<Field label="Notes" description="Visible to the team.">{control => <textarea class="sheen-input sheen-textarea" {...control} />}</Field>);
   }
 ];
 

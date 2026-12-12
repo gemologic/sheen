@@ -162,15 +162,23 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/FileDropzone.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Documents"
+    },
     "controlsSupported": true,
     "template": "<FileDropzone label=\"Documents\" accept=\".pdf,text/plain\" multiple items={[]} onFilesSelected={files => queueUploads(files)} />",
-    "codeInsertionOffset": 124
+    "codeInsertionOffset": 124,
+    "authored": {
+      "label": {
+        "start": 14,
+        "end": 31
+      }
+    }
   },
   "examples": [
     {
       "title": "Document intake",
-      "code": "<FileDropzone label=\"Documents\" accept=\".pdf,text/plain\" multiple items={[]} onFilesSelected={files => queueUploads(files)} />"
+      "code": "import { FileDropzone } from \"@gemologic/sheen\";\n\nexport function Example() {\n  const queueUploads = (_files: readonly File[]) => {};\n  return (<FileDropzone label=\"Documents\" accept=\".pdf,text/plain\" multiple items={[]} onFilesSelected={files => queueUploads(files)} />);\n}"
     }
   ],
   "variants": []

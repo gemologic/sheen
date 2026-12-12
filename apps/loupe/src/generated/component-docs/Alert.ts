@@ -84,16 +84,23 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "tone": "danger",
-      "dismissLabel": "Dismiss"
+      "dismissLabel": "Dismiss",
+      "heading": "Save failed"
     },
     "controlsSupported": true,
     "template": "<Alert heading=\"Save failed\">Your draft is retained. Try saving again.</Alert>",
-    "codeInsertionOffset": 28
+    "codeInsertionOffset": 28,
+    "authored": {
+      "heading": {
+        "start": 7,
+        "end": 28
+      }
+    }
   },
   "examples": [
     {
       "title": "Alert composition",
-      "code": "<Alert heading=\"Save failed\">Your draft is retained. Try saving again.</Alert>"
+      "code": "import { Alert } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Alert heading=\"Save failed\">Your draft is retained. Try saving again.</Alert>);\n}"
     }
   ],
   "variants": [
@@ -101,28 +108,32 @@ export const componentDoc = Object.freeze({
       "label": "tone: info",
       "values": {
         "tone": "info",
-        "dismissLabel": "Dismiss"
+        "dismissLabel": "Dismiss",
+        "heading": "Save failed"
       }
     },
     {
       "label": "tone: success",
       "values": {
         "tone": "success",
-        "dismissLabel": "Dismiss"
+        "dismissLabel": "Dismiss",
+        "heading": "Save failed"
       }
     },
     {
       "label": "tone: warning",
       "values": {
         "tone": "warning",
-        "dismissLabel": "Dismiss"
+        "dismissLabel": "Dismiss",
+        "heading": "Save failed"
       }
     },
     {
       "label": "tone: danger",
       "values": {
         "tone": "danger",
-        "dismissLabel": "Dismiss"
+        "dismissLabel": "Dismiss",
+        "heading": "Save failed"
       }
     }
   ]

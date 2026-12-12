@@ -20,7 +20,7 @@ test("serves and hydrates the prerendered public landing page", async ({ page })
 
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { name: "Build the application, then inspect every seam." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Dense data. Clear decisions." })).toBeVisible();
   await expect(page.getByRole("link", { name: "sheen, gemologic ui", exact: true })).toHaveAttribute("href", "/");
   const root = page.locator(".loupe-home");
   const rootIdentity = await root.evaluate(element => {
@@ -29,6 +29,7 @@ test("serves and hydrates the prerendered public landing page", async ({ page })
   });
   expect(rootIdentity).toBe("retained");
 
+  await page.getByRole("button", { name: "Theme", exact: true }).click();
   await page.getByRole("combobox", { name: "Accent" }).selectOption("violet");
   await expect(page.locator("html")).toHaveAttribute("data-sheen-accent", "violet");
   await expect(root).toHaveAttribute("data-pages-root", "retained");
@@ -46,17 +47,39 @@ test("serves a static component route with the workbench header", async ({ page 
 });
 
 test("serves the static composer route with the workbench header", async ({ page }) => {
-  await page.goto("/composer");
+  await page.goto("/composer/");
+  await page.getByRole("button", { name: "Theme", exact: true }).click();
+  await page.getByRole("combobox", { name: "Accent", exact: true }).first().selectOption("violet");
+  await expect(page.locator("html")).toHaveAttribute("data-sheen-accent", "violet");
   await expect(page.getByRole("heading", { level: 1, name: "Application Composer" })).toBeVisible();
   await expect(page.getByTitle("Editable AdminApp preview")).toBeVisible();
   await expect(page.locator(".loupe-workbench-header")).toBeVisible();
 });
 
 test("serves the static laboratory route with the workbench header", async ({ page }) => {
-  await page.goto("/lab");
+  await page.goto("/lab/");
   await expect(page.getByRole("heading", { level: 1, name: "Cross-system laboratory" })).toBeVisible();
   await expect(page.getByTitle("Full layout preview")).toBeVisible();
   await expect(page.locator(".loupe-workbench-header")).toBeVisible();
+});
+
+test("supports direct links to both sign-in layouts and policy creation", async ({ page }) => {
+  for (const route of ["/auth/brand-split/", "/auth/focused/", "/admin/policies/"]) {
+    const response = await page.goto(route);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator(route.includes("/auth/") ? ".sheen-auth-layout" : "#create-policy")).toBeVisible();
+  }
+});
+
+test("the status bar review link keeps its filter after a static reload", async ({ page }) => {
+  await page.goto("/admin/settings");
+  await page.getByRole("link", { name: "Review flagged accounts" }).click();
+  const result = page.locator(".sheen-data-table-result-count");
+  await expect(result).toHaveText("32 results");
+  await page.reload();
+  await expect(result).toHaveText("32 results");
+  await page.getByRole("link", { name: "Needs review · Clear" }).click();
+  await expect(result).toHaveText("240 results");
 });
 
 test("serves the static AdminApp without workbench chrome", async ({ page }) => {

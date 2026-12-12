@@ -48,15 +48,23 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/patterns/src/LogoCloud.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Trusted by teams at"
+    },
     "controlsSupported": true,
     "template": "<LogoCloud label=\"Trusted by teams at\" items={[{ id: \"acme\", name: \"Acme\" }, { id: \"globex\", name: \"Globex\" }, { id: \"initech\", name: \"Initech\" }]} />",
-    "codeInsertionOffset": 148
+    "codeInsertionOffset": 148,
+    "authored": {
+      "label": {
+        "start": 11,
+        "end": 38
+      }
+    }
   },
   "examples": [
     {
       "title": "Wordmarks",
-      "code": "<LogoCloud label=\"Trusted by teams at\" items={[{ id: \"acme\", name: \"Acme\" }, { id: \"globex\", name: \"Globex\" }, { id: \"initech\", name: \"Initech\" }]} />"
+      "code": "import { LogoCloud } from \"@gemologic/sheen-patterns/marketing\";\n\nexport function Example() {\n  return (<LogoCloud label=\"Trusted by teams at\" items={[{ id: \"acme\", name: \"Acme\" }, { id: \"globex\", name: \"Globex\" }, { id: \"initech\", name: \"Initech\" }]} />);\n}"
     }
   ],
   "variants": []

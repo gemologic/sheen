@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/chevron-double-right.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "chevronDoubleRight"
     },
     "controlsSupported": true,
     "template": "<ChevronDoubleRightIcon decorative={false} label=\"chevronDoubleRight\" />",
-    "codeInsertionOffset": 70
+    "codeInsertionOffset": 70,
+    "authored": {
+      "decorative": {
+        "start": 24,
+        "end": 42
+      },
+      "label": {
+        "start": 43,
+        "end": 69
+      }
+    }
   },
   "examples": [
     {
       "title": "chevronDoubleRight action",
-      "code": "<ChevronDoubleRightIcon decorative={false} label=\"chevronDoubleRight\" />"
+      "code": "import { ChevronDoubleRightIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<ChevronDoubleRightIcon decorative={false} label=\"chevronDoubleRight\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronDoubleRight"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronDoubleRight"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronDoubleRight"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronDoubleRight"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "chevronDoubleRight"
       }
     }
   ]

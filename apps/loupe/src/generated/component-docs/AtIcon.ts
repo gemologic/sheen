@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/at.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "at"
     },
     "controlsSupported": true,
     "template": "<AtIcon decorative={false} label=\"at\" />",
-    "codeInsertionOffset": 38
+    "codeInsertionOffset": 38,
+    "authored": {
+      "decorative": {
+        "start": 8,
+        "end": 26
+      },
+      "label": {
+        "start": 27,
+        "end": 37
+      }
+    }
   },
   "examples": [
     {
       "title": "at action",
-      "code": "<AtIcon decorative={false} label=\"at\" />"
+      "code": "import { AtIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<AtIcon decorative={false} label=\"at\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "at"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "at"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "at"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "at"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "at"
       }
     }
   ]

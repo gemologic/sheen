@@ -142,7 +142,7 @@ function defaultRegions(): readonly ComposerRegion[] {
     ])],
     "main-grid": [component("dashboard-grid", "Grid", { columns: 2, gap: "lg" }, [
       component("latency-card", "Card", { variant: "raised", padding: "lg", bordered: true }, [
-        component("latency-heading", "Heading", { level: 2, size: "h3", children: "API latency" }, [], "lorem-title"),
+        component("latency-heading", "Heading", { level: 2, size: "h3", children: "Service health" }, [], "lorem-title"),
         component("latency-chart", "TimeSeries", { label: "API latency", summary: "Median latency is steady; one p99 sample is missing.", xLabel: "Time", height: 220, legend: "inline", tooltip: true }, [], "latency-chart"),
       ]),
       component("activity-card", "Card", { variant: "raised", padding: "lg", bordered: true }, [

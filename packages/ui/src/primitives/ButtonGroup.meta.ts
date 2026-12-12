@@ -10,6 +10,6 @@ export default defineMeta<ButtonGroupProps>({
   },
   tokens: ["--sheen-space-inline-xs"],
   a11y: { role: "group", keyboard: ["Tab visits enabled actions in DOM order", "Enter and Space activate native buttons"] },
-  examples: [{ title: "Document actions", code: '<ButtonGroup label="Document actions"><Button>Save</Button><Button>Discard</Button></ButtonGroup>' }],
+  examples: [{ title: "Document actions", code: '<ButtonGroup label="Document actions"><Button variant="solid" tone="accent">Save</Button><Button>Discard</Button></ButtonGroup>' }],
   guidance: { do: ["Give each button its own accessible name, disabled state, and action."], dont: ["Do not use this as a single-selection control.", "Use Toolbar for a toolbar's roving keyboard model."] },
 });

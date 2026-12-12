@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/legal.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "legal"
     },
     "controlsSupported": true,
     "template": "<LegalIcon decorative={false} label=\"legal\" />",
-    "codeInsertionOffset": 44
+    "codeInsertionOffset": 44,
+    "authored": {
+      "decorative": {
+        "start": 11,
+        "end": 29
+      },
+      "label": {
+        "start": 30,
+        "end": 43
+      }
+    }
   },
   "examples": [
     {
       "title": "legal action",
-      "code": "<LegalIcon decorative={false} label=\"legal\" />"
+      "code": "import { LegalIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<LegalIcon decorative={false} label=\"legal\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "legal"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "legal"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "legal"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "legal"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "legal"
       }
     }
   ]

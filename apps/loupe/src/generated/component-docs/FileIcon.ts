@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/file.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "file"
     },
     "controlsSupported": true,
     "template": "<FileIcon decorative={false} label=\"file\" />",
-    "codeInsertionOffset": 42
+    "codeInsertionOffset": 42,
+    "authored": {
+      "decorative": {
+        "start": 10,
+        "end": 28
+      },
+      "label": {
+        "start": 29,
+        "end": 41
+      }
+    }
   },
   "examples": [
     {
       "title": "file action",
-      "code": "<FileIcon decorative={false} label=\"file\" />"
+      "code": "import { FileIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<FileIcon decorative={false} label=\"file\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "file"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "file"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "file"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "file"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "file"
       }
     }
   ]

@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/settings.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "settings"
     },
     "controlsSupported": true,
     "template": "<SettingsIcon decorative={false} label=\"settings\" />",
-    "codeInsertionOffset": 50
+    "codeInsertionOffset": 50,
+    "authored": {
+      "decorative": {
+        "start": 14,
+        "end": 32
+      },
+      "label": {
+        "start": 33,
+        "end": 49
+      }
+    }
   },
   "examples": [
     {
       "title": "settings action",
-      "code": "<SettingsIcon decorative={false} label=\"settings\" />"
+      "code": "import { SettingsIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<SettingsIcon decorative={false} label=\"settings\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "settings"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "settings"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "settings"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "settings"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "settings"
       }
     }
   ]

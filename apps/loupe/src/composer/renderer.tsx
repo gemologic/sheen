@@ -7,9 +7,11 @@ import { PageHeader, StatusBar } from "@gemologic/sheen-patterns";
 import type { RouterAdapter } from "@gemologic/sheen-patterns";
 import { DataTable, QueryBuilder, defineColumns } from "@gemologic/sheen-table";
 import type { FilterNode, QueryBuilderColumn, TablePagination } from "@gemologic/sheen-table";
-import { For, Match, Switch, createMemo, createSignal } from "solid-js";
+import { For, Match, Switch, createEffect, createMemo, createSignal } from "solid-js";
 import type { JSX } from "solid-js";
 import type { ComposerRecordFixture, ComposerFixtureCatalog } from "./fixtures.ts";
+import { findComposerNode } from "./editor.ts";
+import { pairedGridColumns } from "./model.ts";
 import type { ComposerComponentNode, ComposerDocument, ComposerRegionId, ComposerScalar } from "./model.ts";
 import { composerPlacements, composerRegion } from "./model.ts";
 import "@gemologic/sheen-table/styles.css";
@@ -132,7 +134,7 @@ export function ComposerNodeView(props: ComposerNodeViewProps): JSX.Element {
   const select = (): void => props.onSelect?.(props.node.id);
   const component = (): JSX.Element => <Switch fallback={<Text>Unsupported Composer component</Text>}>
     <Match when={props.node.component === "Stack"}><Stack gap={spacingProp(props.node, "gap", "md")} align={alignmentProp(props.node, "stretch")} justify={justificationProp(props.node, "start")}><NodeChildren {...props} /></Stack></Match>
-    <Match when={props.node.component === "Grid"}><Grid columns={columnsProp(props.node)} gap={spacingProp(props.node, "gap", "md")} align={alignmentProp(props.node, "stretch")}><NodeChildren {...props} /></Grid></Match>
+    <Match when={props.node.component === "Grid"}><Grid columns={columnsProp(props.node)} style={{ "grid-template-columns": columnsProp(props.node) === 2 ? pairedGridColumns : undefined }} gap={spacingProp(props.node, "gap", "md")} align={alignmentProp(props.node, "stretch")}><NodeChildren {...props} /></Grid></Match>
     <Match when={props.node.component === "Card"}><Card variant={stringProp(props.node, "variant", "raised") === "base" ? "base" : stringProp(props.node, "variant", "raised") === "subtle" ? "subtle" : stringProp(props.node, "variant", "raised") === "inset" ? "inset" : "raised"}
       padding={spacingProp(props.node, "padding", "lg")} bordered={booleanProp(props.node, "bordered", true)} elevated={booleanProp(props.node, "elevated", false)}><NodeChildren {...props} /></Card></Match>
     <Match when={props.node.component === "Heading"}><Heading level={headingLevel(props.node)} size={headingSize(props.node) ?? "h3"}>{stringProp(props.node, "children", props.fixtures.lorem.title)}</Heading></Match>
@@ -170,7 +172,11 @@ export interface ComposerPreviewProps {
 
 export function ComposerPreview(props: ComposerPreviewProps): JSX.Element {
   const [workspaceId, setWorkspaceId] = createSignal("production");
-  const [detailsOpen, setDetailsOpen] = createSignal(true);
+  const [detailsOpen, setDetailsOpen] = createSignal(false);
+  const selectedRegion = createMemo(() => props.selectedId && findComposerNode(props.document, props.selectedId)?.region);
+  createEffect(() => {
+    if (selectedRegion() === "details-panel") setDetailsOpen(true);
+  });
   const [queryFilter, setQueryFilter] = createSignal<FilterNode>(initialQuery);
   const primaryNavigation: AdminNavigationModel = { id: "primary", label: "Primary navigation", items: [
     { kind: "link", id: "overview", label: "Overview", href: "/composer-preview" },
@@ -202,7 +208,7 @@ export function ComposerPreview(props: ComposerPreviewProps): JSX.Element {
   return <AdminApp label={`${props.document.title} preview`} documentTitle={`${props.document.title} · Composer`} preset={props.document.preset} appearance={props.document.appearance}
     placements={composerPlacements(props.document)} pathname="/composer-preview" {...(props.router === undefined ? {} : { router: props.router })}
     product={{ name: props.document.title, href: "/composer-preview", mark: <span>N</span> }} workspace={workspace()} primaryNavigation={primaryNavigation}
-    currentView={<strong>Accounts</strong>} globalSearch={<SearchInput label="Search application" />} actionGroups={actions} notifications={notifications} account={account}
+    currentView={<strong>Northstar</strong>} globalSearch={<SearchInput label="Search application" placeholder="Search workspace" />} actionGroups={actions} notifications={notifications} account={account}
     commandPalette={{ sources: [{ kind: "static", id: "composer", commands: [{ id: "accounts", label: "Open accounts", group: "Navigation", run: () => undefined }] }] }}
     details={details()} statusBar={<StatusBar connection="connected" tasks={0} counts={[{ label: "Records", value: props.fixtures.records.length }]}>{renderRegion("status-bar")}</StatusBar>}>
     <div class="loupe-composer-preview-content" data-composer-preview-content>

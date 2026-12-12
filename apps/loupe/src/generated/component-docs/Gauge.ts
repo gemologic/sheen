@@ -119,7 +119,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Disk usage",
-      "code": "<Gauge label=\"Disk usage\" value={0.76} min={0} max={1} thresholds={[{ value: 0.7, tone: \"warning\", label: \"High\" }, { value: 0.9, tone: \"danger\", label: \"Critical\" }]} format=\"percent\" />"
+      "code": "import { Gauge } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  return (<Gauge label=\"Disk usage\" value={0.76} min={0} max={1} thresholds={[{ value: 0.7, tone: \"warning\", label: \"High\" }, { value: 0.9, tone: \"danger\", label: \"Critical\" }]} format=\"percent\" />);\n}"
     }
   ],
   "variants": [

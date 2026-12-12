@@ -21,6 +21,7 @@ export default defineMeta<QueryBuilderProps>({
 ] satisfies readonly QueryBuilderColumn[];
 const [filter, setFilter] = createSignal<FilterNode>({ kind: "and", children: [
   { kind: "text", column: "name", operator: "contains", value: "Acme", caseSensitive: false },
+  { kind: "enum", column: "status", operator: "in", values: ["active"] },
 ] });`,
     imports: 'import { createSignal } from "solid-js";\nimport type { FilterNode, QueryBuilderColumn } from "@gemologic/sheen-table/core";',
     code: '<QueryBuilder columns={queryColumns} value={filter()} onChange={setFilter} label="Account query" />',

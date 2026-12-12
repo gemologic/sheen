@@ -25,6 +25,7 @@ export interface ComponentPlayground {
   readonly controlsSupported: boolean;
   readonly template: string;
   readonly codeInsertionOffset: number | null;
+  readonly authored?: Readonly<Record<string, { readonly start: number; readonly end: number }>>;
 }
 export interface ComponentDoc {
   readonly name: string;

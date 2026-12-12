@@ -35,7 +35,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Kbd example",
-      "code": "<Kbd aria-label=\"Control K\">Ctrl K</Kbd>"
+      "code": "import { Kbd } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Kbd aria-label=\"Control K\">Ctrl K</Kbd>);\n}"
     }
   ],
   "variants": []

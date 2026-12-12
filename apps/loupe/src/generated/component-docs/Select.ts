@@ -120,15 +120,23 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/Select.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Cadence"
+    },
     "controlsSupported": true,
     "template": "<Select label=\"Cadence\" name=\"cadence\" options={[{ value: \"live\", label: \"Live\" }, { value: \"manual\", label: \"Manual\" }]} defaultValue=\"live\" />",
-    "codeInsertionOffset": 142
+    "codeInsertionOffset": 142,
+    "authored": {
+      "label": {
+        "start": 8,
+        "end": 23
+      }
+    }
   },
   "examples": [
     {
       "title": "Refresh cadence",
-      "code": "<Select label=\"Cadence\" name=\"cadence\" options={[{ value: \"live\", label: \"Live\" }, { value: \"manual\", label: \"Manual\" }]} defaultValue=\"live\" />"
+      "code": "import { Select } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Select label=\"Cadence\" name=\"cadence\" options={[{ value: \"live\", label: \"Live\" }, { value: \"manual\", label: \"Manual\" }]} defaultValue=\"live\" />);\n}"
     }
   ],
   "variants": []

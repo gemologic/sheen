@@ -14,9 +14,16 @@ html, body, #app { margin: 0; block-size: 100%; overflow: hidden; background: va
 .ops-fill { display: grid; grid-template-rows: minmax(0, 1fr); block-size: 100%; min-block-size: 0; min-inline-size: 0; }
 .ops-fill-headed { grid-template-rows: auto minmax(0, 1fr); }
 .ops-fill-headed > .sheen-page-header { border-block-end: 1px solid var(--sheen-color-border); }
+.ops-page > .sheen-page-header { margin-inline: calc(-1 * var(--sheen-space-section)); margin-block-start: calc(-1 * var(--sheen-space-section)); }
+.ops-queue { display: grid; min-inline-size: 0; border: 1px solid var(--sheen-color-border); border-radius: var(--sheen-surface-radius); background: var(--sheen-color-bg-raised); }
+.ops-queue h2 { margin: 0; padding: var(--sheen-space-block-md) var(--sheen-space-inline-lg); font-size: var(--sheen-text-h4-size); line-height: var(--sheen-text-h4-leading); }
+.ops-queue > a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sheen-space-inline-md); align-items: center; padding: var(--sheen-space-block-sm) var(--sheen-space-inline-lg); border-block-start: 1px solid var(--sheen-color-border-subtle); }
+.ops-queue > a:hover { background: var(--sheen-color-bg-hover); }
+.ops-queue small, .ops-queue > a > span:last-child { display: block; color: var(--sheen-color-fg-muted); font-size: var(--sheen-text-caption-size); }
 .ops-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sheen-space-inline-lg); }
 .ops-chart-card { min-inline-size: 0; padding: var(--sheen-space-block-md) var(--sheen-space-inline-lg); border: 1px solid var(--sheen-color-border); border-radius: var(--sheen-surface-radius); background: var(--sheen-color-bg-raised); box-shadow: var(--sheen-elevation-raised); }
 .ops-meta { display: flex; flex-wrap: wrap; gap: var(--sheen-space-inline-md); color: var(--sheen-color-fg-muted); font-size: var(--sheen-text-caption-size); }
+.sheen-dialog.sheen-drawer.ops-query-drawer { inline-size: min(48rem, 96vi); }
 .ops-account-cell { display: grid; min-inline-size: 0; }
 .ops-account-cell small { color: var(--sheen-color-fg-muted); font-family: var(--sheen-font-mono); font-size: var(--sheen-text-caption-size); }
 .ops-status-cell { display: inline-flex; align-items: center; gap: var(--sheen-space-inline-xs); }
@@ -29,5 +36,8 @@ html, body, #app { margin: 0; block-size: 100%; overflow: hidden; background: va
   .ops-charts { grid-template-columns: minmax(0, 1fr); }
 }
 @media (width < 768px) {
+  .ops-page { padding: var(--sheen-space-inline-md); gap: var(--sheen-space-block-md); }
+  .ops-page > .sheen-page-header { margin-inline: calc(-1 * var(--sheen-space-inline-md)); margin-block-start: calc(-1 * var(--sheen-space-inline-md)); }
+  .ops-queue > a { padding-inline: var(--sheen-space-inline-sm); gap: var(--sheen-space-inline-sm); }
   html, body, #app { block-size: auto; min-block-size: 100%; overflow: auto; }
 }

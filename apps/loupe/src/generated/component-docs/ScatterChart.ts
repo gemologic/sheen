@@ -142,7 +142,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Latency against load",
-      "code": "<ScatterChart label=\"Latency against load\" summary=\"Latency rises with request rate in both regions.\" xLabel=\"Requests per second\" yLabel=\"p95 latency\" series={hostSeries} data={hostData} y={{ format: \"duration\" }} height={260} />"
+      "code": "import { ScatterChart, defineSeries } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  const hostSeries = defineSeries([{ key: 'east', label: 'East', color: 'chart-1' }, { key: 'west', label: 'West', color: 'chart-4' }]);\n  const hostData = { east: { x: new Float64Array([120, 240, 380, 510]), y: new Float64Array([18, 22, 31, 44]) }, west: { x: new Float64Array([90, 210, Number.NaN, 470]), y: new Float64Array([16, 19, 25, 37]) } };\n  return (<ScatterChart label=\"Latency against load\" summary=\"Latency rises with request rate in both regions.\" xLabel=\"Requests per second\" yLabel=\"p95 latency\" series={hostSeries} data={hostData} y={{ format: \"duration\" }} height={260} />);\n}"
     }
   ],
   "variants": []

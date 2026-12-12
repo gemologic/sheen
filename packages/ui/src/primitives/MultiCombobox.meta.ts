@@ -15,6 +15,6 @@ export default defineMeta<MultiComboboxProps>({
   },
   tokens: ["--sheen-color-bg-inset", "--sheen-color-bg-raised", "--sheen-color-border-control", "--sheen-color-focus-ring"],
   a11y: { role: "combobox", keyboard: ["ArrowDown", "ArrowUp", "Home", "End", "Enter", "Escape", "Backspace"] },
-  examples: [{ title: "Multiple owners", code: '<MultiCombobox label="Owners" options={[{ value: "ada", label: "Ada" }]} defaultValue={["ada"]} />' }],
+  examples: [{ title: "Multiple owners", code: '<MultiCombobox label="Owners" options={[{ value: "ada", label: "Ada" }, { value: "grace", label: "Grace" }, { value: "alan", label: "Alan" }]} defaultValue={["ada"]} />' }],
   guidance: { do: ["Keep option values stable so selected tags survive filtered result subsets."], dont: ["Do not replace accepted options with a loading placeholder."] },
 });

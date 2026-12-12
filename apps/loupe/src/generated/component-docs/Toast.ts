@@ -67,7 +67,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Notification card",
-      "code": "<>{notification && <Toast notification={notification} onAction={() => { void notices.runAction(id); }} onDismiss={() => { notices.dismiss(id); }} />}</>"
+      "code": "import { createToaster, Toast } from \"@gemologic/sheen\";\n\nexport function Example() {\n  const notices = createToaster(); const id = notices.show({ title: \"Saved\", duration: null }); const notification = notices.notifications()[0];\n  return (<>{notification && <Toast notification={notification} onAction={() => { void notices.runAction(id); }} onDismiss={() => { notices.dismiss(id); }} />}</>);\n}"
     }
   ],
   "variants": []

@@ -98,16 +98,23 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "columns": 3,
-      "headingLevel": 2
+      "headingLevel": 2,
+      "title": "Built for real applications"
     },
     "controlsSupported": true,
     "template": "<FeatureGrid title=\"Built for real applications\" items={[{ id: \"ssr\", title: \"Server complete\", description: \"Every component renders its full markup on the server.\" }, { id: \"a11y\", title: \"Accessible\", description: \"Keyboard paths and contrast are tested in a real browser.\" }, { id: \"fast\", title: \"Fast\", description: \"Entries stay small so marketing pages do not pay for admin code.\" }]} />",
-    "codeInsertionOffset": 393
+    "codeInsertionOffset": 393,
+    "authored": {
+      "title": {
+        "start": 13,
+        "end": 48
+      }
+    }
   },
   "examples": [
     {
       "title": "Three features",
-      "code": "<FeatureGrid title=\"Built for real applications\" items={[{ id: \"ssr\", title: \"Server complete\", description: \"Every component renders its full markup on the server.\" }, { id: \"a11y\", title: \"Accessible\", description: \"Keyboard paths and contrast are tested in a real browser.\" }, { id: \"fast\", title: \"Fast\", description: \"Entries stay small so marketing pages do not pay for admin code.\" }]} />"
+      "code": "import { FeatureGrid } from \"@gemologic/sheen-patterns/marketing\";\n\nexport function Example() {\n  return (<FeatureGrid title=\"Built for real applications\" items={[{ id: \"ssr\", title: \"Server complete\", description: \"Every component renders its full markup on the server.\" }, { id: \"a11y\", title: \"Accessible\", description: \"Keyboard paths and contrast are tested in a real browser.\" }, { id: \"fast\", title: \"Fast\", description: \"Entries stay small so marketing pages do not pay for admin code.\" }]} />);\n}"
     }
   ],
   "variants": [
@@ -115,49 +122,56 @@ export const componentDoc = Object.freeze({
       "label": "columns: 2",
       "values": {
         "columns": 2,
-        "headingLevel": 2
+        "headingLevel": 2,
+        "title": "Built for real applications"
       }
     },
     {
       "label": "columns: 3",
       "values": {
         "columns": 3,
-        "headingLevel": 2
+        "headingLevel": 2,
+        "title": "Built for real applications"
       }
     },
     {
       "label": "columns: 4",
       "values": {
         "columns": 4,
-        "headingLevel": 2
+        "headingLevel": 2,
+        "title": "Built for real applications"
       }
     },
     {
       "label": "headingLevel: 2",
       "values": {
         "columns": 3,
-        "headingLevel": 2
+        "headingLevel": 2,
+        "title": "Built for real applications"
       }
     },
     {
       "label": "headingLevel: 3",
       "values": {
         "columns": 3,
-        "headingLevel": 3
+        "headingLevel": 3,
+        "title": "Built for real applications"
       }
     },
     {
       "label": "headingLevel: 4",
       "values": {
         "columns": 3,
-        "headingLevel": 4
+        "headingLevel": 4,
+        "title": "Built for real applications"
       }
     },
     {
       "label": "headingLevel: 5",
       "values": {
         "columns": 3,
-        "headingLevel": 5
+        "headingLevel": 5,
+        "title": "Built for real applications"
       }
     }
   ]

@@ -65,7 +65,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Document actions",
-      "code": "<Toolbar label=\"Document actions\" groups={[{ id: \"file\", label: \"File\", items: [{ kind: \"action\", id: \"save\", label: \"Save\", onSelect: () => {} }] }]} />"
+      "code": "import { Toolbar } from \"@gemologic/sheen-patterns\";\n\nexport function Example() {\n  return (<Toolbar label=\"Document actions\" groups={[{ id: \"file\", label: \"File\", items: [{ kind: \"action\", id: \"save\", label: \"Save\", onSelect: () => {} }] }]} />);\n}"
     }
   ],
   "variants": []

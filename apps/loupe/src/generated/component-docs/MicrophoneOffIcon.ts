@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/microphone-off.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "microphoneOff"
     },
     "controlsSupported": true,
     "template": "<MicrophoneOffIcon decorative={false} label=\"microphoneOff\" />",
-    "codeInsertionOffset": 60
+    "codeInsertionOffset": 60,
+    "authored": {
+      "decorative": {
+        "start": 19,
+        "end": 37
+      },
+      "label": {
+        "start": 38,
+        "end": 59
+      }
+    }
   },
   "examples": [
     {
       "title": "microphoneOff action",
-      "code": "<MicrophoneOffIcon decorative={false} label=\"microphoneOff\" />"
+      "code": "import { MicrophoneOffIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<MicrophoneOffIcon decorative={false} label=\"microphoneOff\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "microphoneOff"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "microphoneOff"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "microphoneOff"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "microphoneOff"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "microphoneOff"
       }
     }
   ]

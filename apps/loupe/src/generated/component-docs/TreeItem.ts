@@ -68,7 +68,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Retained branch",
-      "code": "<Tree label=\"Files\"><TreeItem value=\"src\" label=\"Source\"><TreeItem value=\"index\" label=\"index.ts\" /></TreeItem></Tree>"
+      "code": "import { Tree, TreeItem } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Tree label=\"Files\"><TreeItem value=\"src\" label=\"Source\"><TreeItem value=\"index\" label=\"index.ts\" /></TreeItem></Tree>);\n}"
     }
   ],
   "variants": []

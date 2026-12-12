@@ -17,7 +17,8 @@ export function createResponsiveSvgWidth(): ResponsiveSvgWidth {
   const measure = () => {
     frame = undefined;
     if (element === undefined) return;
-    const next = Math.max(1, Math.round(element.getBoundingClientRect().width));
+    const next = Math.round(element.getBoundingClientRect().width);
+    if (next <= 0) return;
     setWidth(previous => previous === next ? previous : next);
   };
 

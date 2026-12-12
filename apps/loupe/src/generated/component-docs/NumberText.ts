@@ -63,7 +63,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Account balance",
-      "code": "<NumberText value={1250} format={{ style: \"currency\", currency: \"USD\", minimumFractionDigits: 2, maximumFractionDigits: 2 }} />"
+      "code": "import { NumberText } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<NumberText value={1250} format={{ style: \"currency\", currency: \"USD\", minimumFractionDigits: 2, maximumFractionDigits: 2 }} />);\n}"
     }
   ],
   "variants": []

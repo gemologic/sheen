@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/truck.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "truck"
     },
     "controlsSupported": true,
     "template": "<TruckIcon decorative={false} label=\"truck\" />",
-    "codeInsertionOffset": 44
+    "codeInsertionOffset": 44,
+    "authored": {
+      "decorative": {
+        "start": 11,
+        "end": 29
+      },
+      "label": {
+        "start": 30,
+        "end": 43
+      }
+    }
   },
   "examples": [
     {
       "title": "truck action",
-      "code": "<TruckIcon decorative={false} label=\"truck\" />"
+      "code": "import { TruckIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<TruckIcon decorative={false} label=\"truck\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "truck"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "truck"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "truck"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "truck"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "truck"
       }
     }
   ]

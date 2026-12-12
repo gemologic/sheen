@@ -175,7 +175,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Source and preview",
-      "code": "<SplitLayout label=\"Editor\" startLabel=\"Source\" endLabel=\"Preview\" handleLabel=\"Resize source and preview\" defaultSizes={[0.4, 0.6]} start={<textarea aria-label=\"Source draft\" />} end={<article>Preview</article>} />"
+      "code": "import { SplitLayout } from \"@gemologic/sheen-patterns\";\n\nexport function Example() {\n  return (<SplitLayout label=\"Editor\" startLabel=\"Source\" endLabel=\"Preview\" handleLabel=\"Resize source and preview\" defaultSizes={[0.4, 0.6]} start={<textarea aria-label=\"Source draft\" />} end={<article>Preview</article>} />);\n}"
     }
   ],
   "variants": [

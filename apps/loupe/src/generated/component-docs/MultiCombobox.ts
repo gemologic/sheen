@@ -171,41 +171,52 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Combobox.tsx",
   "playground": {
     "defaults": {
-      "filter": "contains"
+      "filter": "contains",
+      "label": "Owners"
     },
     "controlsSupported": true,
-    "template": "<MultiCombobox label=\"Owners\" options={[{ value: \"ada\", label: \"Ada\" }]} defaultValue={[\"ada\"]} />",
-    "codeInsertionOffset": 96
+    "template": "<MultiCombobox label=\"Owners\" options={[{ value: \"ada\", label: \"Ada\" }, { value: \"grace\", label: \"Grace\" }, { value: \"alan\", label: \"Alan\" }]} defaultValue={[\"ada\"]} />",
+    "codeInsertionOffset": 166,
+    "authored": {
+      "label": {
+        "start": 15,
+        "end": 29
+      }
+    }
   },
   "examples": [
     {
       "title": "Multiple owners",
-      "code": "<MultiCombobox label=\"Owners\" options={[{ value: \"ada\", label: \"Ada\" }]} defaultValue={[\"ada\"]} />"
+      "code": "import { MultiCombobox } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<MultiCombobox label=\"Owners\" options={[{ value: \"ada\", label: \"Ada\" }, { value: \"grace\", label: \"Grace\" }, { value: \"alan\", label: \"Alan\" }]} defaultValue={[\"ada\"]} />);\n}"
     }
   ],
   "variants": [
     {
       "label": "filter: contains",
       "values": {
-        "filter": "contains"
+        "filter": "contains",
+        "label": "Owners"
       }
     },
     {
       "label": "filter: startsWith",
       "values": {
-        "filter": "startsWith"
+        "filter": "startsWith",
+        "label": "Owners"
       }
     },
     {
       "label": "filter: endsWith",
       "values": {
-        "filter": "endsWith"
+        "filter": "endsWith",
+        "label": "Owners"
       }
     },
     {
       "label": "filter: false",
       "values": {
-        "filter": false
+        "filter": false,
+        "label": "Owners"
       }
     }
   ]

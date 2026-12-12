@@ -54,7 +54,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Upload progress",
-      "code": "<Progress label=\"Upload progress\" value={42} max={100} />"
+      "code": "import { Progress } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Progress label=\"Upload progress\" value={42} max={100} />);\n}"
     }
   ],
   "variants": []

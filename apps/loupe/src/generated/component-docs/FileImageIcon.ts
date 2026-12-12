@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/file-image.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "fileImage"
     },
     "controlsSupported": true,
     "template": "<FileImageIcon decorative={false} label=\"fileImage\" />",
-    "codeInsertionOffset": 52
+    "codeInsertionOffset": 52,
+    "authored": {
+      "decorative": {
+        "start": 15,
+        "end": 33
+      },
+      "label": {
+        "start": 34,
+        "end": 51
+      }
+    }
   },
   "examples": [
     {
       "title": "fileImage action",
-      "code": "<FileImageIcon decorative={false} label=\"fileImage\" />"
+      "code": "import { FileImageIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<FileImageIcon decorative={false} label=\"fileImage\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileImage"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileImage"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileImage"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "fileImage"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "fileImage"
       }
     }
   ]

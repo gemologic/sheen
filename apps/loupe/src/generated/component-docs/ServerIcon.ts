@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/server.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "server"
     },
     "controlsSupported": true,
     "template": "<ServerIcon decorative={false} label=\"server\" />",
-    "codeInsertionOffset": 46
+    "codeInsertionOffset": 46,
+    "authored": {
+      "decorative": {
+        "start": 12,
+        "end": 30
+      },
+      "label": {
+        "start": 31,
+        "end": 45
+      }
+    }
   },
   "examples": [
     {
       "title": "server action",
-      "code": "<ServerIcon decorative={false} label=\"server\" />"
+      "code": "import { ServerIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<ServerIcon decorative={false} label=\"server\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "server"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "server"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "server"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "server"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "server"
       }
     }
   ]

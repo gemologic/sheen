@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/folder-open.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "folderOpen"
     },
     "controlsSupported": true,
     "template": "<FolderOpenIcon decorative={false} label=\"folderOpen\" />",
-    "codeInsertionOffset": 54
+    "codeInsertionOffset": 54,
+    "authored": {
+      "decorative": {
+        "start": 16,
+        "end": 34
+      },
+      "label": {
+        "start": 35,
+        "end": 53
+      }
+    }
   },
   "examples": [
     {
       "title": "folderOpen action",
-      "code": "<FolderOpenIcon decorative={false} label=\"folderOpen\" />"
+      "code": "import { FolderOpenIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<FolderOpenIcon decorative={false} label=\"folderOpen\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "folderOpen"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "folderOpen"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "folderOpen"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "folderOpen"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "folderOpen"
       }
     }
   ]

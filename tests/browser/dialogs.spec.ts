@@ -1,5 +1,25 @@
 import { expect, test } from "@playwright/test";
 
+test("workspace dialog saves a name and discards dismissed changes", async ({ page }) => {
+  await page.goto("/components/Dialog");
+  await expect(page.locator('[data-sheen-portal="root"]')).toHaveAttribute("data-sheen-ready", "true");
+  const preview = page.locator("[data-playground-preview]").first();
+  const open = preview.getByRole("button", { name: "Open settings" });
+  await open.click();
+  const dialog = page.getByRole("dialog", { name: "Rename workspace" });
+  const name = dialog.getByRole("textbox", { name: "Workspace name" });
+  await name.fill("New workspace");
+  await dialog.getByRole("button", { name: "Save changes" }).click();
+  await expect(preview).toContainText("New workspace");
+  await expect(open).toBeFocused();
+  await open.click();
+  await name.fill("Discard");
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(open).toBeFocused();
+  await open.click();
+  await expect(name).toHaveValue("New workspace");
+});
+
 test("Closing a nested dialog releases Escape before its exit animation finishes", async ({ page }) => {
   await page.goto("/dialogs");
   const trigger = page.getByRole("button", { name: "Open settings", exact: true });

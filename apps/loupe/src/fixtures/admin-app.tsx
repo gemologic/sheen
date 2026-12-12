@@ -1,4 +1,4 @@
-import { ActivityTimeline, Badge, Button, Card, EmptyState, Input, Link, Meter, NumberText, Progress, SearchInput, Select, Skeleton, Stack, Switch as ToggleSwitch, Text, useTheme } from "@gemologic/sheen";
+import { ActivityTimeline, Badge, Button, Card, Dialog, EmptyState, Input, Link, Meter, NumberText, Progress, SearchInput, Select, Skeleton, Stack, Switch as ToggleSwitch, Text, useTheme } from "@gemologic/sheen";
 import type { ActivityTimelineItem, ThemeOverrides, ThemeState } from "@gemologic/sheen";
 import type { ChartData } from "@gemologic/sheen-charts/core";
 import { Sparkline, StatGroup } from "@gemologic/sheen-charts/svg";
@@ -14,7 +14,7 @@ import type { RouterAdapter } from "@gemologic/sheen-patterns";
 import { useSolidRouterAdapter } from "@gemologic/sheen-patterns/solid-router";
 import { DataTable, defineColumns } from "@gemologic/sheen-table";
 import type { TablePagination } from "@gemologic/sheen-table";
-import { For, Match, Show, Switch, batch, createEffect, createMemo, createSignal, on, onCleanup } from "solid-js";
+import { For, Match, Show, Switch, batch, createEffect, createMemo, createSignal, on, onCleanup, onMount } from "solid-js";
 import { capacityTargetUsed, createAdminWorkload, refreshAdminWorkload, regionCapacity, trafficSeries } from "./admin-app-data.ts";
 import type { AdminAccountRow, AdminWorkload, AdminWorkloadSnapshot, AdminWorkloadSummary } from "./admin-app-data.ts";
 import { AdminPolicies } from "./admin-policies.tsx";
@@ -25,7 +25,7 @@ import "@gemologic/sheen-patterns/admin/styles.css";
 const columns = defineColumns<AdminAccountRow>([
   { id: "name", header: "Account", accessor: row => row.name, search: true, filter: { type: "text" }, sort: "text", width: "fill", cellDependencies: ["id"], cell: (value, row) => <span class="loupe-admin-account-cell"><strong>{String(value)}</strong><small>{row.id}</small></span> },
   { id: "owner", header: "Owner", accessor: row => row.owner, search: true, filter: { type: "text" }, sort: "text", width: 180 },
-  { id: "status", header: "Status", accessor: row => row.status, filter: { type: "enum", options: ["Active", "Review", "Paused"], faceted: true }, sort: "text", width: 120, cellDependencies: [], cell: value => <Badge tone={value === "Active" ? "success" : value === "Review" ? "warning" : "neutral"}>{value === "Active" ? <CheckIcon /> : value === "Review" ? <InfoIcon /> : <RemoveIcon />}{String(value)}</Badge> },
+  { id: "status", header: "Status", accessor: row => row.status, filter: { type: "enum", options: ["Active", "Review", "Paused"], faceted: true }, sort: "text", width: 120, cellDependencies: [], cell: value => <Badge tone={value === "Review" ? "warning" : "neutral"}>{value === "Active" ? <CheckIcon /> : value === "Review" ? <InfoIcon /> : <RemoveIcon />}{String(value)}</Badge> },
   { id: "plan", header: "Plan", accessor: row => row.plan, search: true, filter: { type: "enum", options: ["Enterprise", "Growth", "Core"], faceted: true }, sort: "text", width: 120 },
   { id: "region", header: "Region", accessor: row => row.region, search: true, filter: { type: "enum", options: ["US East", "US West", "EU Central", "Asia Pacific"], faceted: true }, sort: "text", width: 130 },
   { id: "balance", header: "Balance (USD)", accessor: row => row.balance, filter: { type: "number" }, sort: "number", numeric: true, width: 140, cellDependencies: [], cell: value => <NumberText value={Number(value)} format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }} /> },
@@ -292,8 +292,13 @@ export function AdminAppFixture(props: AdminAppFixtureProps) {
     for (const key of ["theme", "mode", "accent", "direction", "preset", "chrome", "navigation", "actions", ...placementControls.map(control => control.key)]) next.delete(key);
     router.navigate(`?${next.toString()}`, { replace: true, scroll: false });
   };
-  const routeHref = (pathname: string): string => {
-    const search = parameters().toString();
+  const routeHref = (pathname: string, lookup = "", review = false): string => {
+    const next = new URLSearchParams(parameters());
+    next.delete("lookup");
+    next.delete("review");
+    if (lookup) next.set("lookup", lookup);
+    if (review) next.set("review", "1");
+    const search = next.toString();
     return search ? `${pathname}?${search}` : pathname;
   };
   const setSidebarCollapsed = (collapsed: boolean): void => router.navigate(configurationHref("sidebar", collapsed ? "collapsed" : "inherit"), { replace: true, scroll: false });
@@ -315,6 +320,11 @@ export function AdminAppFixture(props: AdminAppFixtureProps) {
   const longContent = createMemo(() => parameters().get("content") === "long");
   const displayedRows = createMemo(() => longContent() ? snapshot().rows.map((row, index) => index === 0 ? { ...row, name: "Northstar International Research and Reliability Operations, Enterprise Production Account" } : row) : snapshot().rows);
   const [applicationSearch, setApplicationSearch] = createSignal("");
+  // Pages prerenders a single unfiltered accounts table for every query string.
+  const [filtersReady, setFiltersReady] = createSignal(import.meta.env.VITE_SHEEN_PUBLIC_SITE !== "1");
+  onMount(() => setFiltersReady(true));
+  const accountLookup = createMemo(() => filtersReady() ? parameters().get("lookup")?.trim() ?? "" : "");
+  const reviewOnly = createMemo(() => filtersReady() && parameters().get("review") === "1");
   const overviewIcon = <HomeIcon decorative />;
   const accountsIcon = <UsersIcon decorative />;
   const inboxIcon = <InboxIcon decorative />;
@@ -325,7 +335,7 @@ export function AdminAppFixture(props: AdminAppFixtureProps) {
   const accountsBadge = <Badge>{(state() === "empty" ? 0 : rowCount()).toLocaleString("en-US")}</Badge>;
   const inboxBadge = <Badge tone="accent">{inboxUnread()}</Badge>;
   const productMark = <span>N</span>;
-  const navigation = createMemo<AdminNavigationModel>(() => ({ id: "primary", label: "Primary navigation", items: [
+  const navigation = createMemo<AdminNavigationModel>(() => ({ id: "primary", label: "Workspace pages", items: [
     { kind: "link", id: "overview", label: "Overview", get href() { return routeHref("/admin"); }, icon: overviewIcon, actions: { label: "Overview actions", items: [
       { kind: "action", id: "refresh-overview", label: "Refresh dashboard", get disabled() { return refreshing(); }, onSelect: () => { void refresh(); } },
     ] } },
@@ -340,7 +350,7 @@ export function AdminAppFixture(props: AdminAppFixtureProps) {
       { kind: "link", id: "settings", label: "Settings", get href() { return routeHref("/admin/settings"); }, match: "prefix", icon: settingsIcon },
     ] },
   ] }));
-  const secondaryNavigation = createMemo<AdminNavigationModel>(() => ({ id: "secondary", label: "Secondary navigation", items: [
+  const secondaryNavigation = createMemo<AdminNavigationModel>(() => ({ id: "secondary", label: "Operations", items: [
     { kind: "link", id: "audit", label: "Audit log", get href() { return routeHref("/admin/audit"); }, match: "prefix", icon: auditIcon },
     { kind: "link", id: "service-status", label: "Service status", get href() { return routeHref("/admin/status"); }, match: "prefix", icon: serviceStatusIcon },
   ] }));
@@ -407,7 +417,7 @@ export function AdminAppFixture(props: AdminAppFixtureProps) {
   } : undefined);
   const notifications = createMemo<AdminNotificationModel | undefined>(() => authorized() ? { items: [
     { kind: "link", id: "deploy", title: longContent() ? "International production deployment completed after multi-region verification" : "Deploy completed", description: "Production is serving revision 1842.", timeLabel: "4 minutes ago", href: "/admin" },
-    { kind: "action", id: "review", title: "Account review", description: `${state() === "empty" ? 0 : snapshot().summary.review} accounts need review.`, timeLabel: "18 minutes ago", onSelect: () => router.navigate("/admin/accounts") },
+    { kind: "action", id: "review", title: "Account review", description: `${state() === "empty" ? 0 : snapshot().summary.review} accounts need review.`, timeLabel: "18 minutes ago", onSelect: () => router.navigate(routeHref("/admin/accounts", "", true)) },
     { kind: "link", id: "policy", title: "Policy synchronized", description: "No permission changes detected.", timeLabel: "Yesterday", read: true, href: "/admin/settings" },
   ] } : undefined);
   async function refresh(): Promise<void> {
@@ -444,32 +454,69 @@ export function AdminAppFixture(props: AdminAppFixtureProps) {
       }
     }
   }
+  const [phone, setPhone] = createSignal(false);
+  const [lookupOpen, setLookupOpen] = createSignal(false);
+  const [commandsOpen, setCommandsOpen] = createSignal(false);
+  onMount(() => {
+    const media = window.matchMedia("(width < 48rem)");
+    const update = () => setPhone(media.matches);
+    update();
+    media.addEventListener("change", update);
+    onCleanup(() => media.removeEventListener("change", update));
+  });
+  const compactHeader = () => phone() && view() === "accounts" && parameters().get("configure") !== "1" && placements().length === 0;
+  const chromePlacements = createMemo<readonly AdminPlacementOverride[]>(() => compactHeader() ? [{ zone: "workspace", target: "topbar-start" }] : placements());
+  const lookupForm = () => <form class="loupe-account-lookup" role="search" onSubmit={event => {
+    event.preventDefault();
+    if (!authorized()) return;
+    setLookupOpen(false);
+    router.navigate(routeHref("/admin/accounts", applicationSearch().trim()));
+  }}>
+    <SearchInput name="lookup" label="Search application" placeholder={`Find account in ${workspaceId()}`} enterkeyhint="search" value={applicationSearch()} onValueChange={setApplicationSearch} />
+    <Show when={compactHeader()}><Button type="submit" variant="solid" tone="accent">Find account</Button></Show>
+  </form>;
+  const showCreate = createMemo(() => parameters().has("place-primary-actions") || parameters().get("configure") === "1");
   const actions = createMemo<readonly AdminActionGroup[]>(() => {
     if (!authorized()) return [];
-    return [{ id: "create", label: "Create", role: "primary", items: props.view === "policies" || props.view === "settings" ? [] : [
-      { kind: "link", id: "create-policy", label: "Create policy", icon: <AddIcon decorative />, get href() { return routeHref("/admin/policies") + "#create-policy"; } },
-    ] }, { id: "operations", label: "Operations", role: "utility", items: [
-      { kind: "action", id: "refresh", label: "Refresh", icon: <RefreshIcon decorative />, get disabled() { return refreshing(); }, onSelect: () => { void refresh(); } },
-    ] }, { id: "help", label: "More", role: "help", presentation: "overflow", items: [
+    const createPolicy: AdminActionGroup["items"][number] = {
+      kind: "link", id: "create-policy", label: "Create policy",
+      icon: showCreate() ? <AddIcon decorative /> : () => <AddIcon decorative />,
+      get href() { return routeHref("/admin/policies") + "#create-policy"; },
+    };
+    const refreshAction: AdminActionGroup["items"][number] = { kind: "action", id: "refresh", label: "Refresh", icon: () => <RefreshIcon decorative />, get disabled() { return refreshing(); }, onSelect: () => { void refresh(); } };
+    const mobileActions: AdminActionGroup["items"] = compactHeader() ? [
+      { kind: "action", id: "lookup", label: "Find account", onSelect: () => setLookupOpen(true) },
+      { kind: "action", id: "commands", label: "Commands", onSelect: () => setCommandsOpen(true) },
+      refreshAction,
+    ] : [];
+    return [{ id: "create", label: "Create", role: "primary", items: !showCreate() || props.view === "policies" || props.view === "settings" ? [] : [createPolicy] }, { id: "operations", label: "Operations", role: "utility", items: compactHeader() ? [] : [refreshAction] }, { id: "help", label: "More", role: "help", presentation: "overflow", items: [
+      ...mobileActions,
+      ...(!showCreate() && props.view !== "policies" ? [createPolicy] : []),
       { kind: "link", id: "component-docs", label: "Docs", icon: () => <ExternalLinkIcon decorative />, href: "/components" },
       { kind: "link", id: "preferences", label: "Workspace settings", icon: () => <SettingsIcon decorative />, href: "/admin/settings" },
       { kind: "link", id: "style-lab", label: "Design lab", href: "/lab" },
     ] }];
   });
   onCleanup(() => refreshRequest?.abort());
-  return <AdminApp label="Northstar operations" documentTitle="Admin starter · Sheen" preset={preset()} placements={placements()} appearance={appearance()} theme={scopedTheme()}
+  return <AdminApp class={compactHeader() ? "loupe-compact-accounts" : ""} label="Northstar operations" documentTitle={`${adminViewLabel(view())} · Northstar`} preset={preset()} placements={chromePlacements()} appearance={appearance()} theme={scopedTheme()}
     pathname={pathname()} router={shellRouter} product={product()} workspace={workspace()} contentReady={state() !== "loading"}
     defaultSidebarCollapsed={parameters().get("sidebar") === "collapsed"}
     onSidebarCollapsedChange={setSidebarCollapsed}
     primaryNavigation={navigation()} secondaryNavigation={secondaryNavigation()}
     currentView={parameters().has("place-current-view") ? <strong>{adminViewLabel(view())}</strong> : undefined}
-    globalSearch={<SearchInput label="Search application" placeholder={`Search ${workspaceName().toLocaleLowerCase("en-US")}`} value={applicationSearch()} onValueChange={setApplicationSearch} />}
-    actionGroups={actions()} notifications={notifications()} account={account()} commandPalette={authorized() ? { sources: [{ kind: "static", id: "admin", commands: [
-      { id: "accounts", label: "Open accounts", group: "Navigation", run: () => router.navigate("/admin/accounts") },
+    globalSearch={compactHeader() ? undefined : lookupForm()}
+    actionGroups={actions()} notifications={notifications()} account={account()} commandPalette={authorized() ? { label: "Commands", open: commandsOpen(), onOpenChange: setCommandsOpen, sources: [{ kind: "static", id: "admin", commands: [
+      { id: "accounts", label: "Open accounts", group: "Navigation", run: () => router.navigate(routeHref("/admin/accounts")) },
+      { id: "review", label: "Review flagged accounts", group: "Navigation", run: () => router.navigate(routeHref("/admin/accounts", "", true)) },
+      { id: "policies", label: "Access policies", group: "Navigation", run: () => router.navigate(routeHref("/admin/policies")) },
+      { id: "settings", label: "Workspace settings", group: "Navigation", run: () => router.navigate(routeHref("/admin/settings")) },
       { id: "refresh", label: "Refresh workspace", group: "Operations", run: refresh },
     ] }] } : undefined} details={details()} refreshing={refreshing()} authorizationKey={authorized() ? "operator" : "revoked"}
-    statusBar={<StatusBar connection={authorized() ? "connected" : "disconnected"} tasks={refreshing() ? 1 : 0} counts={[{ label: "Accounts", value: authorized() && state() !== "empty" ? rowCount() : 0 }, { label: "Needs review", value: authorized() && state() !== "empty" ? snapshot().summary.review : 0 }]}><span>{workspaceName()} workspace</span><Show when={parameters().get("configure") === "1"}><span>Revision {revision()} · {chartPoints()} chart samples</span></Show></StatusBar>}>
-    <AdminStarterPage configure={parameters().get("configure") === "1"} view={view()} rows={state() === "empty" ? [] : displayedRows()} summary={state() === "empty" ? emptyWorkloadSummary : snapshot().summary} traffic={snapshot().traffic} workload={workload()} chartPoints={chartPoints()}
+    statusBar={<StatusBar connection={authorized() ? "connected" : "disconnected"} tasks={refreshing() ? 1 : 0} counts={[{ label: "Accounts", value: authorized() && state() !== "empty" ? rowCount() : 0 }, { label: "Needs review", value: authorized() && state() !== "empty" ? snapshot().summary.review : 0 }]}><span>{workspaceName()} workspace</span><Show when={authorized() && state() !== "empty" && !reviewOnly()}><Link href={routeHref("/admin/accounts", "", true)}>Review flagged accounts</Link></Show><Show when={parameters().get("configure") === "1"}><span>Revision {revision()} · {chartPoints()} chart samples</span></Show></StatusBar>}>
+    <Show when={compactHeader() && authorized()}>
+      <Dialog title="Find account" open={lookupOpen()} onOpenChange={setLookupOpen}>{lookupForm()}</Dialog>
+    </Show>
+    <AdminStarterPage lookup={accountLookup()} reviewOnly={reviewOnly()} reviewHref={routeHref("/admin/accounts", "", true)} accountsHref={routeHref("/admin/accounts")} configure={parameters().get("configure") === "1"} view={view()} rows={state() === "empty" ? [] : displayedRows()} summary={state() === "empty" ? emptyWorkloadSummary : snapshot().summary} traffic={snapshot().traffic} workload={workload()} chartPoints={chartPoints()}
       pagination={pagination()} state={state()} refreshing={refreshing()} revision={revision()} preset={preset()}
       appearance={resolvedAppearance()} theme={parameters().get("theme") ?? "studio"} mode={parameters().get("mode") ?? "dark"}
       accent={parameters().get("accent") ?? "indigo"} direction={parameters().get("direction") ?? "inherit"} table={parameters().get("table") === "continuous" ? "continuous" : "paged"}
@@ -495,6 +542,7 @@ function AccountDetails(props: { readonly row: () => AdminAccountRow | undefined
       <div><Text tone="muted">Owner</Text><strong>{props.row()?.owner}</strong></div>
       <div><Text tone="muted">Managed balance (USD)</Text><strong><NumberText value={props.row()?.balance ?? 0} format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }} /></strong></div>
       <div><Text tone="muted">Monthly requests</Text><strong><NumberText value={props.row()?.requests ?? 0} format={{ maximumFractionDigits: 0 }} /></strong></div>
+      <div><Text tone="muted">Utilization</Text><strong><NumberText value={(props.row()?.utilization ?? 0) / 100} format={{ style: "percent", minimumFractionDigits: 1 }} /></strong></div>
       <div><Text tone="muted">Last updated</Text><strong>{props.row()?.updated}</strong></div>
     </div></Card>
     <Card><Stack gap="sm"><div class="loupe-admin-service-heading"><strong>Capacity</strong><NumberText value={(props.row()?.utilization ?? 0) / 100} format={{ style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }} /></div><Meter label="Account capacity utilization" value={props.row()?.utilization ?? 0} min={0} max={100} low={45} high={82} optimum={55} /><Progress label="Quarterly review completion" value={72} max={100} /></Stack></Card>
@@ -503,6 +551,10 @@ function AccountDetails(props: { readonly row: () => AdminAccountRow | undefined
 }
 
 interface AdminStarterPageProps {
+  readonly lookup: string;
+  readonly reviewOnly: boolean;
+  readonly reviewHref: string;
+  readonly accountsHref: string;
   readonly configure: boolean;
   readonly view: AdminView;
   readonly rows: readonly AdminAccountRow[];
@@ -556,7 +608,7 @@ function StarterConfiguration(props: Pick<AdminStarterPageProps, "preset" | "app
     </div></details>;
 }
 
-function OverviewContent(props: Pick<AdminStarterPageProps, "rows" | "summary" | "traffic" | "chartPoints" | "workload" | "pagination" | "refreshing" | "onOpenDetails">) {
+function OverviewContent(props: Pick<AdminStarterPageProps, "reviewHref" | "rows" | "summary" | "traffic" | "chartPoints" | "workload" | "pagination" | "refreshing" | "onOpenDetails">) {
   const theme = useTheme();
   const locale = createMemo(() => theme.state().locale);
   const trafficFormatter = createMemo(() => new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }));
@@ -570,7 +622,7 @@ function OverviewContent(props: Pick<AdminStarterPageProps, "rows" | "summary" |
   const stats: readonly StatProps[] = [
     { label: "Accounts", get value() { return props.rows.length; }, format: { maximumFractionDigits: 0 } },
     { label: "Active", get value() { return props.summary.active; }, format: { maximumFractionDigits: 0 } },
-    { label: "Needs review", get value() { return props.summary.review; }, format: { maximumFractionDigits: 0 } },
+    { label: "Needs review", get value() { return props.summary.review; }, format: { maximumFractionDigits: 0 }, visual: <Link href={props.reviewHref}>Review accounts</Link> },
     { label: "Managed balance (USD)", get value() { return props.summary.balance; }, format: { notation: "compact", style: "currency", currency: "USD", maximumFractionDigits: 1 } },
     { label: "Monthly requests", get value() { return props.summary.requests; }, format: { notation: "compact", maximumFractionDigits: 1 } },
     { label: "Mean utilization", get value() { return props.summary.utilization / 100; }, format: { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }, visual: utilizationVisual },
@@ -584,7 +636,7 @@ function OverviewContent(props: Pick<AdminStarterPageProps, "rows" | "summary" |
           x={{ type: "time", tz: "UTC" }} y={{ format: { maximumFractionDigits: 0 }, zero: false }} height={440} loading={props.refreshing} table={{ pageSize: 12, viewLabel: "View traffic samples" }} />
       </div>
       <div class="loupe-admin-content-card loupe-admin-service-panel"><header><div><h2>Service health</h2><Text tone="muted">{services.filter(service => service.status === "Operational").length} healthy · {services.filter(service => service.status !== "Operational").length} need attention<br />Median response latency</Text></div><Link href="/admin/status">Open status</Link></header>
-        <ul><For each={services}>{service => <li data-service-id={service.id}><div><strong>{service.name}</strong><small>{service.region}</small></div><NumberText value={service.latency} format={{ style: "unit", unit: "millisecond", maximumFractionDigits: 0 }} /><Badge tone={service.status === "Operational" ? "success" : "warning"}><span aria-hidden="true">{service.status === "Operational" ? "✓" : "!"}</span> {service.status}</Badge></li>}</For></ul>
+        <ul><For each={services.toSorted((left, right) => Number(left.status === "Operational") - Number(right.status === "Operational"))}>{service => <li data-service-id={service.id}><div><strong>{service.name}</strong><small>{service.region}</small></div><NumberText value={service.latency} format={{ style: "unit", unit: "millisecond", maximumFractionDigits: 0 }} /><Badge tone={service.status === "Operational" ? "success" : "warning"}><span aria-hidden="true">{service.status === "Operational" ? "✓" : "!"}</span> {service.status}</Badge></li>}</For></ul>
       </div>
     </section>
     <section class="loupe-admin-operations-grid" aria-label="Live operations">
@@ -667,7 +719,21 @@ function AdminStarterPage(props: AdminStarterPageProps) {
       services.toasts.show({ title: "Starter appearance reset", tone: "neutral" });
     }
   }
+  const [compact, setCompact] = createSignal(true);
+  const accounts = createMemo(() => {
+    const query = props.lookup.toLocaleLowerCase("en-US");
+    if (!query && !props.reviewOnly) return props.rows;
+    return props.rows.filter(row => (!props.reviewOnly || row.status === "Review")
+      && [row.id, row.name, row.owner].some(value => value.toLocaleLowerCase("en-US").includes(query)));
+  });
   const pageActions = () => <div class="loupe-admin-page-actions">
+    <Show when={props.view === "accounts"}>
+      <Show when={props.lookup || props.reviewOnly}>
+        <Link href={props.accountsHref}>{props.reviewOnly ? "Needs review" : props.lookup} · Clear</Link>
+      </Show>
+      <span class="loupe-account-count">{accounts().length}</span>
+      <Button class="loupe-card-toggle" size="sm" variant="outline" aria-label={compact() ? "Summary, switch to Full cards" : "Full cards, switch to Summary"} onClick={() => setCompact(value => !value)}>{compact() ? "Summary" : "Full cards"} <span aria-hidden="true">⇄</span></Button>
+    </Show>
     {props.workload === "heavy" ? <Badge tone="warning">Heavy workload</Badge> : undefined}
     <Show when={props.configure}><StarterConfiguration preset={props.preset} appearance={props.appearance} theme={props.theme} mode={props.mode} accent={props.accent} direction={props.direction}
       table={props.table} workload={props.workload} placementOverrides={props.placementOverrides} onConfigure={props.onConfigure} />
@@ -679,14 +745,14 @@ function AdminStarterPage(props: AdminStarterPageProps) {
     <Match when={props.state === "error"}><ErrorState kind="server" description="Accounts could not be loaded. Try again." onRetry={() => props.onStateChange("ready")} /></Match>
     <Match when={props.state === "loading"}><LoadingState label="Northstar accounts" phase="cold" fallback={<Skeleton shape="rectangle" style={{ height: "28rem", width: "100%" }} />} /></Match>
     <Match when={true}>
-    <div class="loupe-admin-page" data-admin-starter-content data-admin-view={props.view} data-admin-workspace-id={props.workspaceId} data-admin-workload={props.workload} data-admin-row-count={props.rows.length} data-admin-chart-points={props.chartPoints}>
+    <div class="loupe-admin-page" data-admin-starter-content data-compact-cards={compact() && props.view === "accounts" || undefined} data-admin-view={props.view} data-admin-workspace-id={props.workspaceId} data-admin-workload={props.workload} data-admin-row-count={props.rows.length} data-admin-chart-points={props.chartPoints}>
       <Show when={props.view !== "accounts"}><PageHeader title={adminViewLabel(props.view)} actions={pageActions()} /></Show>
       <Show when={props.refreshError}><div class="loupe-admin-refresh-error" role="alert"><Text>Could not refresh workspace data. Your current data and drafts are kept.</Text><Button variant="outline" onClick={() => { void props.onRefresh(); }}>Retry refresh</Button></div></Show>
       <Switch>
-        <Match when={props.view === "overview"}><OverviewContent rows={props.rows} summary={props.summary} traffic={props.traffic} chartPoints={props.chartPoints} workload={props.workload} pagination={props.pagination} refreshing={props.refreshing} onOpenDetails={props.onOpenDetails} /></Match>
+        <Match when={props.view === "overview"}><OverviewContent reviewHref={props.reviewHref} rows={props.rows} summary={props.summary} traffic={props.traffic} chartPoints={props.chartPoints} workload={props.workload} pagination={props.pagination} refreshing={props.refreshing} onOpenDetails={props.onOpenDetails} /></Match>
         <Match when={props.view === "accounts"}><DataTablePage title="Accounts" toolbarLabel="Account actions" headerActions={pageActions()}
           loadingPhase={props.refreshing ? "refresh" : "idle"} loadingFallback={<Skeleton shape="rectangle" style={{ height: "100%" }} />}>
-          <AccountsTable rows={props.rows} pagination={props.pagination} onOpenDetails={props.onOpenDetails} />
+          <AccountsTable rows={accounts()} pagination={props.pagination} onOpenDetails={props.onOpenDetails} />
         </DataTablePage></Match>
         <Match when={props.view === "inbox"}><div class="loupe-admin-content"><InboxContent unread={props.inboxUnread} /></div></Match>
         <Match when={props.view === "settings"}><div class="loupe-admin-content"><SettingsContent /></div></Match>

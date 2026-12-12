@@ -34,13 +34,13 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {},
     "controlsSupported": false,
-    "template": "<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody></Table>",
-    "codeInsertionOffset": null
+    "template": "<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody><TableFoot><TableRow><TableHeaderCell scope=\"row\">Total</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableFoot></Table>",
+    "codeInsertionOffset": 317
   },
   "examples": [
     {
       "title": "Small order table",
-      "code": "<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody></Table>"
+      "code": "import { Table, TableCaption, TableHead, TableBody, TableFoot, TableRow, TableHeaderCell, TableCell } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody><TableFoot><TableRow><TableHeaderCell scope=\"row\">Total</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableFoot></Table>);\n}"
     }
   ],
   "variants": []

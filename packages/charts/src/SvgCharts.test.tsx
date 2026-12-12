@@ -26,6 +26,7 @@ describe("SVG charts", () => {
     expect(html).toContain("sheen-line-chart");
     expect(html).toContain('data-series="secondary"');
     expect(html.match(/data-series="secondary"[\s\S]*?class="sheen-chart-series-line"[^>]*d="[^"]*M[^"]*M/u)).toHaveLength(1);
+    expect(html.match(/class="sheen-chart-isolated"/gu)).toHaveLength(1);
     expect(html).toContain("Deploy");
     expect(html).toContain("sheen-chart-legend");
     expect(html).toContain("sheen-chart-data");

@@ -59,6 +59,7 @@
   .sheen-admin-topbar-end { justify-content: flex-end; }
   .sheen-admin-app .sheen-shell-header { container: admin-header / inline-size; }
   .sheen-admin-topbar :is(.sheen-button, .sheen-link[data-link-variant="button"], .sheen-input) { min-block-size: 1.875rem; }
+  .sheen-admin-topbar-center:has([data-admin-zone="global-search"]) [data-admin-zone="command-trigger"] .sheen-admin-command-trigger { inline-size: auto; background: transparent; }
   .sheen-admin-topbar [data-admin-zone="global-search"] { flex: 1 1 16rem; max-inline-size: 28rem; }
   .sheen-admin-topbar [data-admin-zone="command-trigger"] { flex: 0 1 auto; min-inline-size: 0; }
   .sheen-admin-topbar [data-admin-zone="global-search"] .sheen-field { inline-size: 100%; }
@@ -71,7 +72,7 @@
   .sheen-admin-scope:not([data-sheen-theme="contrast"]) .sheen-admin-product-mark { background: linear-gradient(145deg, color-mix(in oklab, var(--sheen-color-accent) 88%, white), color-mix(in oklab, var(--sheen-color-accent) 78%, black)); }
   .sheen-admin-workspace-mark { color: var(--sheen-color-fg-muted); background: var(--sheen-color-bg-subtle); border: 1px solid var(--sheen-color-border-control); }
   .sheen-admin-product-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sheen-admin-top-nav { min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  .sheen-admin-top-nav { min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; scrollbar-width: thin; }
   .sheen-admin-top-nav > ul { display: flex; align-items: center; inline-size: max-content; min-inline-size: 100%; gap: 2px; padding: 2px; margin: 0; list-style: none; }
   .sheen-admin-top-nav-link { display: flex; align-items: center; gap: var(--sheen-space-inline-xs); min-block-size: var(--sheen-control-h-sm); box-sizing: border-box; padding-inline: var(--sheen-space-inline-sm); border-radius: var(--sheen-control-radius); color: var(--sheen-color-fg-muted); text-decoration: none; white-space: nowrap; outline: none; }
   .sheen-admin-top-nav-link:hover { color: var(--sheen-color-fg); background: var(--sheen-admin-color-nav-hover); }
@@ -216,11 +217,13 @@
     .sheen-admin-app[data-admin-preset="horizontal"] .sheen-admin-topbar-start [data-admin-zone="current-view"] { display: none; }
     .sheen-admin-topbar-end { flex-wrap: nowrap; gap: 2px; min-inline-size: 0; overflow: hidden; }
     .sheen-admin-topbar-center { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sheen-space-inline-xs); min-inline-size: 0; }
+    .sheen-admin-topbar [data-admin-zone="global-search"] .sheen-input { min-block-size: var(--sheen-control-h-sm); }
     .sheen-admin-topbar-center [data-admin-zone="global-search"] { inline-size: 100%; max-inline-size: none; }
     .sheen-admin-topbar-center [data-admin-zone="command-trigger"] { justify-self: end; }
+    .sheen-admin-command-trigger .sheen-kbd { display: none; }
     .sheen-admin-command-trigger > span:first-child,
-    .sheen-admin-actions:not([data-action-role="primary"]) > :is(button, a):has(.sheen-admin-action-icon) .sheen-admin-action-label { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .sheen-admin-actions:not([data-action-role="primary"]) > :is(button, a):has(.sheen-admin-action-icon) { inline-size: 1.875rem; min-inline-size: 1.875rem; padding-inline: 0; }
+    .sheen-admin-actions[data-action-presentation="inline"]:not([data-action-role="primary"]) > :is(button, a):has(.sheen-admin-action-icon) .sheen-admin-action-label { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .sheen-admin-actions[data-action-presentation="inline"]:not([data-action-role="primary"]) > :is(button, a):has(.sheen-admin-action-icon) { inline-size: 1.875rem; min-inline-size: 1.875rem; padding-inline: 0; }
     .sheen-admin-account-copy, .sheen-admin-account .sheen-admin-menu-chevron, .sheen-admin-notification-trigger > span:nth-child(2) { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .sheen-admin-account > [data-sheen-menu-trigger], .sheen-admin-notifications > [data-sheen-popover-trigger] { min-inline-size: 1.875rem; padding-inline: var(--sheen-space-inline-xs); border-color: transparent; }
     .sheen-shell-drawer .sheen-sidebar-nav[data-collapsed="true"] { inline-size: auto; }

@@ -7,7 +7,12 @@ test("form controls render labels, errors, addons, search, and textareas across 
   for (const name of ["dark", "light", "compact", "contrast", "rtl"]) {
     const sample = page.locator(`[data-form-sample="${name}"]`);
     await sample.scrollIntoViewIfNeeded();
-    await sample.getByLabel(`${name} invalid account`, { exact: true }).focus();
+    const invalid = sample.getByLabel(`${name} invalid account`, { exact: true });
+    const valid = sample.locator("input.sheen-input:not([aria-invalid=true])").first();
+    await valid.focus();
+    const focusColor = await valid.evaluate(element => getComputedStyle(element).outlineColor);
+    await invalid.focus();
+    await expect(invalid).toHaveCSS("outline-color", focusColor);
     await expect(sample.getByRole("heading", { name, exact: true })).toBeInViewport({ ratio: 1 });
     await expect(sample.locator("[data-final-form-action]")).toBeInViewport({ ratio: 1 });
     const placeholders = await sample.locator("input[placeholder]").evaluateAll(elements => {

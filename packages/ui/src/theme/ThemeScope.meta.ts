@@ -17,6 +17,6 @@ export default defineMeta<ThemeScopeProps>({
     messages: { description: "Partial translations layered over the parent scope's messages." },
   },
   tokens: [], a11y: { role: "themed region", keyboard: [] },
-  examples: [{ title: "Light comparison pane", code: '<ThemeScope theme="paper" mode="light" accent="indigo"><Input label="Preview name" /></ThemeScope>' }],
+  examples: [{ title: "Light comparison pane", code: '<ThemeScope theme="paper" mode="light" accent="indigo"><Surface padding="lg"><Input label="Preview name" /></Surface></ThemeScope>' }],
   guidance: { do: ["Use independent iframes for full-layout comparisons."], dont: ["Do not expect scopes to persist preferences."] },
 });

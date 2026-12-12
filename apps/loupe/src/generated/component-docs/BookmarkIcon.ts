@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/bookmark.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "bookmark"
     },
     "controlsSupported": true,
     "template": "<BookmarkIcon decorative={false} label=\"bookmark\" />",
-    "codeInsertionOffset": 50
+    "codeInsertionOffset": 50,
+    "authored": {
+      "decorative": {
+        "start": 14,
+        "end": 32
+      },
+      "label": {
+        "start": 33,
+        "end": 49
+      }
+    }
   },
   "examples": [
     {
       "title": "bookmark action",
-      "code": "<BookmarkIcon decorative={false} label=\"bookmark\" />"
+      "code": "import { BookmarkIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<BookmarkIcon decorative={false} label=\"bookmark\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "bookmark"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "bookmark"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "bookmark"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "bookmark"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "bookmark"
       }
     }
   ]

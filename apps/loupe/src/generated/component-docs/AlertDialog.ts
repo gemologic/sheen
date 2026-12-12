@@ -123,15 +123,28 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/AlertDialog.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "title": "Remove workspace?",
+      "trigger": "Review removal"
+    },
     "controlsSupported": true,
     "template": "<AlertDialog title=\"Remove workspace?\" description=\"This removes the workspace and its saved views.\" trigger=\"Review removal\" closeLabel=\"Keep workspace\" />",
-    "codeInsertionOffset": 154
+    "codeInsertionOffset": 154,
+    "authored": {
+      "title": {
+        "start": 13,
+        "end": 38
+      },
+      "trigger": {
+        "start": 101,
+        "end": 125
+      }
+    }
   },
   "examples": [
     {
       "title": "Review a destructive operation",
-      "code": "<AlertDialog title=\"Remove workspace?\" description=\"This removes the workspace and its saved views.\" trigger=\"Review removal\" closeLabel=\"Keep workspace\" />"
+      "code": "import { AlertDialog } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<AlertDialog title=\"Remove workspace?\" description=\"This removes the workspace and its saved views.\" trigger=\"Review removal\" closeLabel=\"Keep workspace\" />);\n}"
     }
   ],
   "variants": []

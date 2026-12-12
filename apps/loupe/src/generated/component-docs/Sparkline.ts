@@ -71,7 +71,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Latency trend with a gap",
-      "code": "<Sparkline values={latency} label=\"Latency over five samples\" color=\"chart-3\" />"
+      "code": "import { Sparkline } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  const latency = new Float64Array([18, 16, Number.NaN, 15, 12]);\n  return (<Sparkline values={latency} label=\"Latency over five samples\" color=\"chart-3\" />);\n}"
     }
   ],
   "variants": []

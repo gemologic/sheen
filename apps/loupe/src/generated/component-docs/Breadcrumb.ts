@@ -54,7 +54,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Workspace path",
-      "code": "<Breadcrumb items={[{ id: \"workspace\", label: \"Workspace\", href: \"/\" }, { id: \"settings\", label: \"Settings\" }]} />"
+      "code": "import { Breadcrumb } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Breadcrumb items={[{ id: \"workspace\", label: \"Workspace\", href: \"/\" }, { id: \"settings\", label: \"Settings\" }]} />);\n}"
     }
   ],
   "variants": []

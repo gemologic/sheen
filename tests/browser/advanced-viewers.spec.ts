@@ -34,6 +34,20 @@ test("large log, diff, and JSON snapshots stay virtualized, searchable, and copy
   await expect(diff.getByRole("listitem")).toHaveAttribute("data-kind", "added");
   await expect(diff.getByRole("listitem")).toContainText("+");
 
+  await diff.getByRole("button", { name: "Side by side" }).click();
+  const before = diff.getByRole("list", { name: "before.conf lines" });
+  const after = diff.getByRole("list", { name: "after.conf lines" });
+  await expect(before.getByRole("listitem")).toContainText("setting.1337 = 1337");
+  await expect(after.getByRole("listitem")).toContainText("setting.1337 = changed");
+  await diff.getByRole("textbox").clear();
+  await expect(diff.getByRole("status")).toHaveText("2000 of 2000 lines");
+  await after.evaluate(element => { element.scrollTop = 880; });
+  await expect.poll(() => before.evaluate(element => element.scrollTop)).toBe(880);
+  await diff.getByRole("button", { name: "Top / bottom" }).click();
+  await expect.poll(async () => (await after.boundingBox())?.y).toBeGreaterThan((await before.boundingBox())?.y ?? 0);
+  await diff.getByRole("button", { name: "Copy Configuration diff" }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("-setting.1337 = 1337\n+setting.1337 = changed");
+
   const json = page.getByRole("region", { name: "API response", exact: true });
   await json.getByRole("textbox", { name: "Search API response", exact: true }).fill("record-1199");
   await expect(json.getByRole("status")).toHaveText(/1 of \d+ lines/u);

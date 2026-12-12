@@ -128,15 +128,28 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/ShortcutSheet.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "title": "Keyboard shortcuts",
+      "trigger": "Keyboard shortcuts"
+    },
     "controlsSupported": true,
     "template": "<ShortcutProvider platform=\"other\" development={true}><ShortcutSheet title=\"Keyboard shortcuts\" trigger=\"Keyboard shortcuts\" /></ShortcutProvider>",
-    "codeInsertionOffset": 125
+    "codeInsertionOffset": 125,
+    "authored": {
+      "title": {
+        "start": 69,
+        "end": 95
+      },
+      "trigger": {
+        "start": 96,
+        "end": 124
+      }
+    }
   },
   "examples": [
     {
       "title": "Discoverable keyboard help",
-      "code": "<ShortcutProvider platform=\"other\" development={true}><ShortcutSheet title=\"Keyboard shortcuts\" trigger=\"Keyboard shortcuts\" /></ShortcutProvider>"
+      "code": "import { ShortcutProvider, ShortcutSheet } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ShortcutProvider platform=\"other\" development={true}><ShortcutSheet title=\"Keyboard shortcuts\" trigger=\"Keyboard shortcuts\" /></ShortcutProvider>);\n}"
     }
   ],
   "variants": []

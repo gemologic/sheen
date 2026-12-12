@@ -142,11 +142,23 @@
 .sheen-text-viewer-search { inline-size: 100%; min-block-size: var(--sheen-control-h-sm); block-size: var(--sheen-control-h-sm); }
 .sheen-text-viewer-status { color: var(--sheen-color-fg-muted); font-size: var(--sheen-text-ui-sm-size); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+.sheen-diff-layout { display: flex; flex-wrap: wrap; padding: var(--sheen-space-block-xs); gap: var(--sheen-space-inline-xs); border-radius: var(--sheen-control-radius); background: var(--sheen-color-bg-inset); }
+.sheen-diff-layout [aria-pressed="true"] { background: var(--sheen-color-bg-selected); color: var(--sheen-color-fg); }
+.sheen-viewer-panes { display: grid; block-size: var(--sheen-viewer-height); grid-auto-rows: minmax(0, 1fr); min-inline-size: 0; }
+.sheen-viewer-panes[data-layout="side-by-side"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sheen-viewer-pane { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; }
+.sheen-viewer-panes[data-layout="side-by-side"] .sheen-viewer-pane + .sheen-viewer-pane { border-inline-start: 1px solid var(--sheen-color-border); }
+.sheen-viewer-panes[data-layout="top-bottom"] .sheen-viewer-pane + .sheen-viewer-pane { border-block-start: 1px solid var(--sheen-color-border); }
+.sheen-diff-label { flex: none; padding: var(--sheen-space-block-xs) var(--sheen-space-inline-md); color: var(--sheen-color-fg-muted); background: var(--sheen-color-bg-inset); font-size: var(--sheen-text-ui-sm-size); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheen-diff-label + .sheen-text-viewer-viewport { overflow-x: scroll; }
+.sheen-diff-label + .sheen-text-viewer-viewport .sheen-text-viewer-line-numbers { grid-template-columns: minmax(4ch, auto); }
+.sheen-text-viewer-row[data-kind="gap"] { background: var(--sheen-color-bg-inset); }
 .sheen-text-viewer-viewport {
-  block-size: var(--sheen-viewer-height);
+  flex: 1;
+  min-block-size: 0;
   min-inline-size: 0;
   overflow: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
   font-family: var(--sheen-font-mono);
   font-size: var(--sheen-text-code-size);
   line-height: var(--sheen-viewer-row-height);

@@ -157,19 +157,27 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/Switch.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Live updates"
+    },
     "controlsSupported": true,
     "template": "<Switch label=\"Live updates\" defaultChecked description=\"Refresh this view automatically.\" />",
-    "codeInsertionOffset": 91
+    "codeInsertionOffset": 91,
+    "authored": {
+      "label": {
+        "start": 8,
+        "end": 28
+      }
+    }
   },
   "examples": [
     {
       "title": "Live updates",
-      "code": "<Switch label=\"Live updates\" defaultChecked description=\"Refresh this view automatically.\" />"
+      "code": "import { Switch } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Switch label=\"Live updates\" defaultChecked description=\"Refresh this view automatically.\" />);\n}"
     },
     {
       "title": "Row setting",
-      "code": "<Switch aria-label=\"Enable alerts for Production\" defaultChecked />"
+      "code": "import { Switch } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Switch aria-label=\"Enable alerts for Production\" defaultChecked />);\n}"
     }
   ],
   "variants": []

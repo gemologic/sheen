@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/chevrons-up-down.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "chevronsUpDown"
     },
     "controlsSupported": true,
     "template": "<ChevronsUpDownIcon decorative={false} label=\"chevronsUpDown\" />",
-    "codeInsertionOffset": 62
+    "codeInsertionOffset": 62,
+    "authored": {
+      "decorative": {
+        "start": 20,
+        "end": 38
+      },
+      "label": {
+        "start": 39,
+        "end": 61
+      }
+    }
   },
   "examples": [
     {
       "title": "chevronsUpDown action",
-      "code": "<ChevronsUpDownIcon decorative={false} label=\"chevronsUpDown\" />"
+      "code": "import { ChevronsUpDownIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<ChevronsUpDownIcon decorative={false} label=\"chevronsUpDown\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronsUpDown"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronsUpDown"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronsUpDown"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronsUpDown"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "chevronsUpDown"
       }
     }
   ]

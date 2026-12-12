@@ -77,7 +77,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Workspace routes",
-      "code": "<SidebarNav pathname=\"/orders\" sections={[{ id: \"workspace\", label: \"Workspace\", items: [{ kind: \"link\", id: \"orders\", label: \"Orders\", href: \"/orders\", match: \"prefix\" }] }]} />"
+      "code": "import { SidebarNav } from \"@gemologic/sheen-patterns\";\n\nexport function Example() {\n  return (<SidebarNav pathname=\"/orders\" sections={[{ id: \"workspace\", label: \"Workspace\", items: [{ kind: \"link\", id: \"orders\", label: \"Orders\", href: \"/orders\", match: \"prefix\" }] }]} />);\n}"
     }
   ],
   "variants": []

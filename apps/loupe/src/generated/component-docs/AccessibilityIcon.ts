@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/accessibility.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "accessibility"
     },
     "controlsSupported": true,
     "template": "<AccessibilityIcon decorative={false} label=\"accessibility\" />",
-    "codeInsertionOffset": 60
+    "codeInsertionOffset": 60,
+    "authored": {
+      "decorative": {
+        "start": 19,
+        "end": 37
+      },
+      "label": {
+        "start": 38,
+        "end": 59
+      }
+    }
   },
   "examples": [
     {
       "title": "accessibility action",
-      "code": "<AccessibilityIcon decorative={false} label=\"accessibility\" />"
+      "code": "import { AccessibilityIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<AccessibilityIcon decorative={false} label=\"accessibility\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "accessibility"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "accessibility"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "accessibility"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "accessibility"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "accessibility"
       }
     }
   ]

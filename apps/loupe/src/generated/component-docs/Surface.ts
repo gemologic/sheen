@@ -82,110 +82,120 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Surface.tsx",
   "playground": {
     "defaults": {
-      "variant": "base",
-      "padding": "none",
       "bordered": false,
-      "elevated": false
+      "elevated": false,
+      "variant": "raised",
+      "padding": "md"
     },
     "controlsSupported": true,
     "template": "<Surface variant=\"raised\" padding=\"md\"><Input label=\"Name\" /></Surface>",
-    "codeInsertionOffset": 38
+    "codeInsertionOffset": 38,
+    "authored": {
+      "variant": {
+        "start": 9,
+        "end": 25
+      },
+      "padding": {
+        "start": 26,
+        "end": 38
+      }
+    }
   },
   "examples": [
     {
       "title": "Surface composition",
-      "code": "<Surface variant=\"raised\" padding=\"md\"><Input label=\"Name\" /></Surface>"
+      "code": "import { Input, Surface } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Surface variant=\"raised\" padding=\"md\"><Input label=\"Name\" /></Surface>);\n}"
     }
   ],
   "variants": [
     {
       "label": "variant: base",
       "values": {
-        "variant": "base",
-        "padding": "none",
         "bordered": false,
-        "elevated": false
+        "elevated": false,
+        "variant": "base",
+        "padding": "md"
       }
     },
     {
       "label": "variant: subtle",
       "values": {
-        "variant": "subtle",
-        "padding": "none",
         "bordered": false,
-        "elevated": false
+        "elevated": false,
+        "variant": "subtle",
+        "padding": "md"
       }
     },
     {
       "label": "variant: raised",
       "values": {
-        "variant": "raised",
-        "padding": "none",
         "bordered": false,
-        "elevated": false
+        "elevated": false,
+        "variant": "raised",
+        "padding": "md"
       }
     },
     {
       "label": "variant: inset",
       "values": {
-        "variant": "inset",
-        "padding": "none",
         "bordered": false,
-        "elevated": false
+        "elevated": false,
+        "variant": "inset",
+        "padding": "md"
       }
     },
     {
       "label": "padding: none",
       "values": {
-        "variant": "base",
-        "padding": "none",
         "bordered": false,
-        "elevated": false
+        "elevated": false,
+        "variant": "raised",
+        "padding": "none"
       }
     },
     {
       "label": "padding: xs",
       "values": {
-        "variant": "base",
-        "padding": "xs",
         "bordered": false,
-        "elevated": false
+        "elevated": false,
+        "variant": "raised",
+        "padding": "xs"
       }
     },
     {
       "label": "padding: sm",
       "values": {
-        "variant": "base",
-        "padding": "sm",
         "bordered": false,
-        "elevated": false
+        "elevated": false,
+        "variant": "raised",
+        "padding": "sm"
       }
     },
     {
       "label": "padding: md",
       "values": {
-        "variant": "base",
-        "padding": "md",
         "bordered": false,
-        "elevated": false
+        "elevated": false,
+        "variant": "raised",
+        "padding": "md"
       }
     },
     {
       "label": "padding: lg",
       "values": {
-        "variant": "base",
-        "padding": "lg",
         "bordered": false,
-        "elevated": false
+        "elevated": false,
+        "variant": "raised",
+        "padding": "lg"
       }
     },
     {
       "label": "padding: xl",
       "values": {
-        "variant": "base",
-        "padding": "xl",
         "bordered": false,
-        "elevated": false
+        "elevated": false,
+        "variant": "raised",
+        "padding": "xl"
       }
     }
   ]

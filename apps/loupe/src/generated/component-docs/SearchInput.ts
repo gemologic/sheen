@@ -99,15 +99,28 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/SearchInput.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Search orders",
+      "defaultValue": "BTC"
+    },
     "controlsSupported": true,
     "template": "<SearchInput label=\"Search orders\" defaultValue=\"BTC\" />",
-    "codeInsertionOffset": 54
+    "codeInsertionOffset": 54,
+    "authored": {
+      "label": {
+        "start": 13,
+        "end": 34
+      },
+      "defaultValue": {
+        "start": 35,
+        "end": 53
+      }
+    }
   },
   "examples": [
     {
       "title": "Search orders",
-      "code": "<SearchInput label=\"Search orders\" defaultValue=\"BTC\" />"
+      "code": "import { SearchInput } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<SearchInput label=\"Search orders\" defaultValue=\"BTC\" />);\n}"
     }
   ],
   "variants": []

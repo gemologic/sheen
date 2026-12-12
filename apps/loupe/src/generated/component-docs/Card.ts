@@ -94,7 +94,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Card composition",
-      "code": "<Card><Heading level={2} size=\"h3\">Workspace</Heading><Text>Project details</Text></Card>"
+      "code": "import { Text, Heading, Card } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Card><Heading level={2} size=\"h3\">Workspace</Heading><Text>Project details</Text></Card>);\n}"
     }
   ],
   "variants": [

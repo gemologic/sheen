@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/align-center.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "alignCenter"
     },
     "controlsSupported": true,
     "template": "<AlignCenterIcon decorative={false} label=\"alignCenter\" />",
-    "codeInsertionOffset": 56
+    "codeInsertionOffset": 56,
+    "authored": {
+      "decorative": {
+        "start": 17,
+        "end": 35
+      },
+      "label": {
+        "start": 36,
+        "end": 55
+      }
+    }
   },
   "examples": [
     {
       "title": "alignCenter action",
-      "code": "<AlignCenterIcon decorative={false} label=\"alignCenter\" />"
+      "code": "import { AlignCenterIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<AlignCenterIcon decorative={false} label=\"alignCenter\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "alignCenter"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "alignCenter"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "alignCenter"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "alignCenter"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "alignCenter"
       }
     }
   ]

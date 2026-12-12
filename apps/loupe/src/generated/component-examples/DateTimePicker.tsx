@@ -23,14 +23,14 @@ function Playground(props: { readonly values: Readonly<Record<string, Playground
         ...(controlled2 === undefined ? {} : { "hourCycle": controlled2 }),
         ...(controlled3 === undefined ? {} : { "granularity": controlled3 })
     } satisfies Partial<ComponentProps<typeof DateTimePicker>>;
-    return (<DateTimePicker label="Maintenance start" name="startsAt" timeZoneOptions={[{ id: "UTC", label: "UTC" }, { id: "America/New_York", label: "New York" }]} defaultValue={createDateTime(1788897600000, createTimeZone("UTC"))}  {...controlledProps}/>);
+    return (<DateTimePicker label="Maintenance start" name="startsAt" defaultValue={createDateTime(1788897600000, createTimeZone("UTC"))}  {...controlledProps}/>);
   }}</Show>;
 }
 
 const examples = [
   function Example0() {
     
-    return (<DateTimePicker label="Maintenance start" name="startsAt" timeZoneOptions={[{ id: "UTC", label: "UTC" }, { id: "America/New_York", label: "New York" }]} defaultValue={createDateTime(1788897600000, createTimeZone("UTC"))} />);
+    return (<DateTimePicker label="Maintenance start" name="startsAt" defaultValue={createDateTime(1788897600000, createTimeZone("UTC"))} />);
   }
 ];
 

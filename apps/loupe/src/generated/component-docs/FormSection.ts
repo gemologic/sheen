@@ -44,15 +44,23 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/Form.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "title": "Profile"
+    },
     "controlsSupported": true,
     "template": "<FormSection title=\"Profile\" description=\"Shown to teammates.\"><Input label=\"Display name\" name=\"name\" /></FormSection>",
-    "codeInsertionOffset": 62
+    "codeInsertionOffset": 62,
+    "authored": {
+      "title": {
+        "start": 13,
+        "end": 28
+      }
+    }
   },
   "examples": [
     {
       "title": "Profile section",
-      "code": "<FormSection title=\"Profile\" description=\"Shown to teammates.\"><Input label=\"Display name\" name=\"name\" /></FormSection>"
+      "code": "import { Input, FormSection } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<FormSection title=\"Profile\" description=\"Shown to teammates.\"><Input label=\"Display name\" name=\"name\" /></FormSection>);\n}"
     }
   ],
   "variants": []

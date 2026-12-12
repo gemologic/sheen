@@ -145,7 +145,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Storage by tier",
-      "code": "<DonutChart label=\"Storage by tier\" summary=\"Hot storage holds almost half of all data.\" categoryLabel=\"Tier\" valueLabel=\"Terabytes\" series={tierSeries} values={tierValues} height={240} />"
+      "code": "import { DonutChart, defineSeries } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  const tierSeries = defineSeries([{ key: 'hot', label: 'Hot', color: 'chart-1' }, { key: 'warm', label: 'Warm', color: 'chart-2' }, { key: 'cold', label: 'Cold', color: 'chart-3' }]);\n  const tierValues = new Float64Array([42, 31, 18]);\n  return (<DonutChart label=\"Storage by tier\" summary=\"Hot storage holds almost half of all data.\" categoryLabel=\"Tier\" valueLabel=\"Terabytes\" series={tierSeries} values={tierValues} height={240} />);\n}"
     }
   ],
   "variants": []

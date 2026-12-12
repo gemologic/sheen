@@ -142,7 +142,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "End-side drawer",
-      "code": "<Drawer title=\"Filters\" trigger=\"Open filters\"><Input label=\"Query\" /></Drawer>"
+      "code": "import { Input, Drawer } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Drawer title=\"Filters\" trigger=\"Open filters\"><Input label=\"Query\" /></Drawer>);\n}"
     }
   ],
   "variants": [

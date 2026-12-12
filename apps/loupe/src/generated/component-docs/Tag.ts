@@ -117,18 +117,29 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "disabled": false,
-      "tone": "neutral",
       "variant": "soft",
-      "size": "sm"
+      "size": "sm",
+      "label": "In review",
+      "tone": "info"
     },
     "controlsSupported": true,
     "template": "<Tag label=\"In review\" tone=\"info\" />",
-    "codeInsertionOffset": 35
+    "codeInsertionOffset": 35,
+    "authored": {
+      "label": {
+        "start": 5,
+        "end": 22
+      },
+      "tone": {
+        "start": 23,
+        "end": 34
+      }
+    }
   },
   "examples": [
     {
       "title": "Tag example",
-      "code": "<Tag label=\"In review\" tone=\"info\" />"
+      "code": "import { Tag } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Tag label=\"In review\" tone=\"info\" />);\n}"
     }
   ],
   "variants": [
@@ -136,126 +147,140 @@ export const componentDoc = Object.freeze({
       "label": "tone: neutral",
       "values": {
         "disabled": false,
-        "tone": "neutral",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "neutral"
       }
     },
     {
       "label": "tone: accent",
       "values": {
         "disabled": false,
-        "tone": "accent",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "accent"
       }
     },
     {
       "label": "tone: info",
       "values": {
         "disabled": false,
-        "tone": "info",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "info"
       }
     },
     {
       "label": "tone: success",
       "values": {
         "disabled": false,
-        "tone": "success",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "success"
       }
     },
     {
       "label": "tone: warning",
       "values": {
         "disabled": false,
-        "tone": "warning",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "warning"
       }
     },
     {
       "label": "tone: danger",
       "values": {
         "disabled": false,
-        "tone": "danger",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "danger"
       }
     },
     {
       "label": "tone: market-up",
       "values": {
         "disabled": false,
-        "tone": "market-up",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "market-up"
       }
     },
     {
       "label": "tone: market-down",
       "values": {
         "disabled": false,
-        "tone": "market-down",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "market-down"
       }
     },
     {
       "label": "tone: market-flat",
       "values": {
         "disabled": false,
-        "tone": "market-flat",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "market-flat"
       }
     },
     {
       "label": "variant: soft",
       "values": {
         "disabled": false,
-        "tone": "neutral",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "info"
       }
     },
     {
       "label": "variant: solid",
       "values": {
         "disabled": false,
-        "tone": "neutral",
         "variant": "solid",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "info"
       }
     },
     {
       "label": "variant: outline",
       "values": {
         "disabled": false,
-        "tone": "neutral",
         "variant": "outline",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "info"
       }
     },
     {
       "label": "size: sm",
       "values": {
         "disabled": false,
-        "tone": "neutral",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "label": "In review",
+        "tone": "info"
       }
     },
     {
       "label": "size: md",
       "values": {
         "disabled": false,
-        "tone": "neutral",
         "variant": "soft",
-        "size": "md"
+        "size": "md",
+        "label": "In review",
+        "tone": "info"
       }
     }
   ]

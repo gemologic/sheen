@@ -96,11 +96,11 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Improving error rate",
-      "code": "<Stat label=\"Error rate\" value=\"0.18%\" trend=\"down\" valence=\"positive\" trendLabel=\"0.04 points lower\" />"
+      "code": "import { Stat } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  return (<Stat label=\"Error rate\" value=\"0.18%\" trend=\"down\" valence=\"positive\" trendLabel=\"0.04 points lower\" />);\n}"
     },
     {
       "title": "Utilization with a track",
-      "code": "<Stat label=\"Utilization\" value={0.65} format={{ style: \"percent\" }} visual={utilizationVisual} />"
+      "code": "import { Stat } from \"@gemologic/sheen-charts\";\nimport { Meter } from \"@gemologic/sheen\";\n\nexport function Example() {\n  const utilizationVisual = <Meter label=\"Used capacity\" value={65} min={0} max={100} />;\n  return (<Stat label=\"Utilization\" value={0.65} format={{ style: \"percent\" }} visual={utilizationVisual} />);\n}"
     }
   ],
   "variants": []

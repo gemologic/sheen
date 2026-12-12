@@ -13,7 +13,7 @@ export default defineMeta<ContextMenuProps>({
   },
   tokens: ["--sheen-color-bg-raised", "--sheen-color-focus-ring", "--sheen-elevation-overlay"],
   a11y: { role: "menu and native trigger semantics", keyboard: ["Shift+F10", "ContextMenu", "ArrowUp", "ArrowDown", "Home", "End", "Enter", "Space", "Escape"] },
-  examples: [{ title: "Row actions", code: '<ContextMenu as="div" items={[{ kind: "action", id: "open", label: "Open", onSelect: () => {} }]}>Account A</ContextMenu>' }],
+  examples: [{ title: "Row actions", imports: 'import { createSignal } from "solid-js";', setup: 'const [opened, setOpened] = createSignal(false);', code: '<ContextMenu as="div" items={[{ kind: "action", id: "open", label: "Open", onSelect: () => setOpened(true) }]}><Surface bordered padding="md"><Button onClick={() => setOpened(true)}>Open account A</Button><p role="status">{opened() ? "Account A opened" : "Right-click or press Shift+F10 for actions."}</p></Surface></ContextMenu>' }],
   guidance: {
     do: ["Use the same action source as the visible overflow or selection controls.", "Disable or omit empty replacements so the native browser menu remains available."],
     dont: ["Do not suppress contextmenu without opening an equivalent accessible menu.", "Do not make right-click the only way to reach an action."],

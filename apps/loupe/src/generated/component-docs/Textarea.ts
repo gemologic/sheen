@@ -72,16 +72,32 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Textarea.tsx",
   "playground": {
     "defaults": {
-      "autoResize": false
+      "label": "Notes",
+      "autoResize": true,
+      "description": "Shared with the team."
     },
     "controlsSupported": true,
     "template": "<Textarea label=\"Notes\" rows={3} autoResize description=\"Shared with the team.\" />",
-    "codeInsertionOffset": 80
+    "codeInsertionOffset": 80,
+    "authored": {
+      "label": {
+        "start": 10,
+        "end": 23
+      },
+      "autoResize": {
+        "start": 33,
+        "end": 43
+      },
+      "description": {
+        "start": 44,
+        "end": 79
+      }
+    }
   },
   "examples": [
     {
       "title": "Growing notes",
-      "code": "<Textarea label=\"Notes\" rows={3} autoResize description=\"Shared with the team.\" />"
+      "code": "import { Textarea } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Textarea label=\"Notes\" rows={3} autoResize description=\"Shared with the team.\" />);\n}"
     }
   ],
   "variants": []

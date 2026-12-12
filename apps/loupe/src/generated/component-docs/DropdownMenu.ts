@@ -117,7 +117,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Workspace actions",
-      "code": "<DropdownMenu trigger=\"Workspace actions\" matchTriggerWidth items={[{ kind: \"action\", id: \"refresh\", label: \"Refresh\", icon: () => <span aria-hidden=\"true\">↻</span>, onSelect: () => {} }]} />"
+      "code": "import { DropdownMenu } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<DropdownMenu trigger=\"Workspace actions\" matchTriggerWidth items={[{ kind: \"action\", id: \"refresh\", label: \"Refresh\", icon: () => <span aria-hidden=\"true\">↻</span>, onSelect: () => {} }]} />);\n}"
     }
   ],
   "variants": []

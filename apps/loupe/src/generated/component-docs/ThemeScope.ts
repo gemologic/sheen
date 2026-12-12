@@ -137,16 +137,23 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/theme/ThemeProvider.tsx",
   "playground": {
     "defaults": {
-      "controllable": false
+      "controllable": false,
+      "mode": "light"
     },
     "controlsSupported": true,
-    "template": "<ThemeScope theme=\"paper\" mode=\"light\" accent=\"indigo\"><Input label=\"Preview name\" /></ThemeScope>",
-    "codeInsertionOffset": 54
+    "template": "<ThemeScope theme=\"paper\" mode=\"light\" accent=\"indigo\"><Surface padding=\"lg\"><Input label=\"Preview name\" /></Surface></ThemeScope>",
+    "codeInsertionOffset": 54,
+    "authored": {
+      "mode": {
+        "start": 26,
+        "end": 38
+      }
+    }
   },
   "examples": [
     {
       "title": "Light comparison pane",
-      "code": "<ThemeScope theme=\"paper\" mode=\"light\" accent=\"indigo\"><Input label=\"Preview name\" /></ThemeScope>"
+      "code": "import { ThemeScope, Input, Surface } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ThemeScope theme=\"paper\" mode=\"light\" accent=\"indigo\"><Surface padding=\"lg\"><Input label=\"Preview name\" /></Surface></ThemeScope>);\n}"
     }
   ],
   "variants": [
@@ -182,6 +189,7 @@ export const componentDoc = Object.freeze({
       "label": "density: compact",
       "values": {
         "controllable": false,
+        "mode": "light",
         "density": "compact"
       }
     },
@@ -189,6 +197,7 @@ export const componentDoc = Object.freeze({
       "label": "density: comfortable",
       "values": {
         "controllable": false,
+        "mode": "light",
         "density": "comfortable"
       }
     },
@@ -196,6 +205,7 @@ export const componentDoc = Object.freeze({
       "label": "density: spacious",
       "values": {
         "controllable": false,
+        "mode": "light",
         "density": "spacious"
       }
     },
@@ -203,6 +213,7 @@ export const componentDoc = Object.freeze({
       "label": "density: null",
       "values": {
         "controllable": false,
+        "mode": "light",
         "density": null
       }
     },
@@ -210,6 +221,7 @@ export const componentDoc = Object.freeze({
       "label": "radius: sharp",
       "values": {
         "controllable": false,
+        "mode": "light",
         "radius": "sharp"
       }
     },
@@ -217,6 +229,7 @@ export const componentDoc = Object.freeze({
       "label": "radius: soft",
       "values": {
         "controllable": false,
+        "mode": "light",
         "radius": "soft"
       }
     },
@@ -224,6 +237,7 @@ export const componentDoc = Object.freeze({
       "label": "radius: round",
       "values": {
         "controllable": false,
+        "mode": "light",
         "radius": "round"
       }
     },
@@ -231,6 +245,7 @@ export const componentDoc = Object.freeze({
       "label": "radius: null",
       "values": {
         "controllable": false,
+        "mode": "light",
         "radius": null
       }
     },
@@ -238,6 +253,7 @@ export const componentDoc = Object.freeze({
       "label": "motion: full",
       "values": {
         "controllable": false,
+        "mode": "light",
         "motion": "full"
       }
     },
@@ -245,6 +261,7 @@ export const componentDoc = Object.freeze({
       "label": "motion: reduced",
       "values": {
         "controllable": false,
+        "mode": "light",
         "motion": "reduced"
       }
     },
@@ -252,6 +269,7 @@ export const componentDoc = Object.freeze({
       "label": "motion: null",
       "values": {
         "controllable": false,
+        "mode": "light",
         "motion": null
       }
     },
@@ -259,6 +277,7 @@ export const componentDoc = Object.freeze({
       "label": "direction: ltr",
       "values": {
         "controllable": false,
+        "mode": "light",
         "direction": "ltr"
       }
     },
@@ -266,6 +285,7 @@ export const componentDoc = Object.freeze({
       "label": "direction: rtl",
       "values": {
         "controllable": false,
+        "mode": "light",
         "direction": "rtl"
       }
     },
@@ -273,6 +293,7 @@ export const componentDoc = Object.freeze({
       "label": "direction: null",
       "values": {
         "controllable": false,
+        "mode": "light",
         "direction": null
       }
     }

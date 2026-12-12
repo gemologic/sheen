@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/indent.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "indent"
     },
     "controlsSupported": true,
     "template": "<IndentIcon decorative={false} label=\"indent\" />",
-    "codeInsertionOffset": 46
+    "codeInsertionOffset": 46,
+    "authored": {
+      "decorative": {
+        "start": 12,
+        "end": 30
+      },
+      "label": {
+        "start": 31,
+        "end": 45
+      }
+    }
   },
   "examples": [
     {
       "title": "indent action",
-      "code": "<IndentIcon decorative={false} label=\"indent\" />"
+      "code": "import { IndentIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<IndentIcon decorative={false} label=\"indent\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "indent"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "indent"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "indent"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "indent"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "indent"
       }
     }
   ]

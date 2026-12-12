@@ -70,7 +70,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Page actions",
-      "code": "<PageHeader title=\"Orders\" actions={<Button>Export orders</Button>} />"
+      "code": "import { PageHeader } from \"@gemologic/sheen-patterns\";\nimport { Button } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<PageHeader title=\"Orders\" actions={<Button>Export orders</Button>} />);\n}"
     }
   ],
   "variants": []

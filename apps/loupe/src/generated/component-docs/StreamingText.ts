@@ -60,16 +60,27 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/StreamingText.tsx",
   "playground": {
     "defaults": {
-      "streaming": false
+      "text": "Checking the deploy log\n\nThe billing worker",
+      "streaming": true
     },
     "controlsSupported": true,
     "template": "<StreamingText text={\"Checking the deploy log\\n\\nThe billing worker\"} streaming />",
-    "codeInsertionOffset": 80
+    "codeInsertionOffset": 80,
+    "authored": {
+      "text": {
+        "start": 15,
+        "end": 69
+      },
+      "streaming": {
+        "start": 70,
+        "end": 79
+      }
+    }
   },
   "examples": [
     {
       "title": "Streaming reply",
-      "code": "<StreamingText text={\"Checking the deploy log\\n\\nThe billing worker\"} streaming />"
+      "code": "import { StreamingText } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<StreamingText text={\"Checking the deploy log\\n\\nThe billing worker\"} streaming />);\n}"
     }
   ],
   "variants": []

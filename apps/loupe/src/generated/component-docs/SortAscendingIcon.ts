@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/sort-ascending.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "sortAscending"
     },
     "controlsSupported": true,
     "template": "<SortAscendingIcon decorative={false} label=\"sortAscending\" />",
-    "codeInsertionOffset": 60
+    "codeInsertionOffset": 60,
+    "authored": {
+      "decorative": {
+        "start": 19,
+        "end": 37
+      },
+      "label": {
+        "start": 38,
+        "end": 59
+      }
+    }
   },
   "examples": [
     {
       "title": "sortAscending action",
-      "code": "<SortAscendingIcon decorative={false} label=\"sortAscending\" />"
+      "code": "import { SortAscendingIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<SortAscendingIcon decorative={false} label=\"sortAscending\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sortAscending"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sortAscending"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sortAscending"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sortAscending"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "sortAscending"
       }
     }
   ]

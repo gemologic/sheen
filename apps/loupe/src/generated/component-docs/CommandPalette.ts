@@ -93,17 +93,17 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {},
     "controlsSupported": false,
-    "template": "<ShortcutProvider development><CommandPalette sources={sources} /></ShortcutProvider>",
-    "codeInsertionOffset": 64
+    "template": "<ShortcutProvider development><Stack><strong>{destination()}</strong><Button onClick={() => setOpen(true)}>Open commands</Button></Stack><CommandPalette shortcutScope=\"example\" sources={sources} open={open()} onOpenChange={setOpen} /></ShortcutProvider>",
+    "codeInsertionOffset": 232
   },
   "examples": [
     {
       "title": "Application commands",
-      "code": "<ShortcutProvider development><CommandPalette sources={sources} /></ShortcutProvider>"
+      "code": "import { Button, ShortcutProvider, CommandPalette, Stack, Glyph } from \"@gemologic/sheen\";\nimport { createSignal } from \"solid-js\";\nimport type { CommandPaletteSource } from \"@gemologic/sheen\";\n\nexport function Example() {\n  const [open, setOpen] = createSignal(false);\n  const [destination, setDestination] = createSignal(\"Overview\");\n  const sources: readonly CommandPaletteSource[] = [{ kind: \"static\", id: \"app\", commands: [\n    { id: \"home\", label: \"Go to overview\", group: \"Navigation\", icon: () => <Glyph name=\"chevron-right\" />, run: () => { setDestination(\"Overview\"); } },\n    { id: \"accounts\", label: \"Search accounts\", group: \"Navigation\", icon: () => <Glyph name=\"search\" />, run: () => { setDestination(\"Account search\"); } },\n    { id: \"settings\", label: \"Open settings\", group: \"Workspace\", icon: () => <Glyph name=\"more\" />, run: () => { setDestination(\"Settings\"); } },\n    { id: \"invite\", label: \"Invite teammate\", group: \"Workspace\", icon: () => <Glyph name=\"plus\" />, run: () => { setDestination(\"Invite teammate\"); } },\n  ] }];\n  return (<ShortcutProvider development><Stack><strong>{destination()}</strong><Button onClick={() => setOpen(true)}>Open commands</Button></Stack><CommandPalette shortcutScope=\"example\" sources={sources} open={open()} onOpenChange={setOpen} /></ShortcutProvider>);\n}"
     },
     {
       "title": "Icons and trailing hints",
-      "code": "<ShortcutProvider development><CommandPalette sources={sources} /></ShortcutProvider>"
+      "code": "import { Button, ShortcutProvider, CommandPalette, Kbd, Glyph, Badge } from \"@gemologic/sheen\";\nimport { createSignal } from \"solid-js\";\nimport type { CommandPaletteSource } from \"@gemologic/sheen\";\n\nexport function Example() {\n  const [open, setOpen] = createSignal(false);\n  const sources: readonly CommandPaletteSource[] = [{ kind: \"static\", id: \"app\", commands: [{ id: \"new-project\", label: \"Create project\", group: \"Actions\", icon: () => <Glyph name=\"plus\" />, trailing: () => <Badge>New</Badge>, run: () => {} }, { id: \"search\", label: \"Search records\", group: \"Navigation\", icon: () => <Glyph name=\"search\" />, trailing: () => <Kbd>/</Kbd>, run: () => {} }] }];\n  return (<ShortcutProvider development><Button onClick={() => setOpen(true)}>Open commands</Button><CommandPalette shortcutScope=\"example\" sources={sources} open={open()} onOpenChange={setOpen} /></ShortcutProvider>);\n}"
     }
   ],
   "variants": []

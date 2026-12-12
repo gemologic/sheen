@@ -84,16 +84,23 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "tone": "info",
-      "dismissLabel": "Dismiss"
+      "dismissLabel": "Dismiss",
+      "heading": "Retention policy"
     },
     "controlsSupported": true,
     "template": "<Callout heading=\"Retention policy\">History is retained for 30 days.</Callout>",
-    "codeInsertionOffset": 35
+    "codeInsertionOffset": 35,
+    "authored": {
+      "heading": {
+        "start": 9,
+        "end": 35
+      }
+    }
   },
   "examples": [
     {
       "title": "Callout composition",
-      "code": "<Callout heading=\"Retention policy\">History is retained for 30 days.</Callout>"
+      "code": "import { Callout } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Callout heading=\"Retention policy\">History is retained for 30 days.</Callout>);\n}"
     }
   ],
   "variants": [
@@ -101,28 +108,32 @@ export const componentDoc = Object.freeze({
       "label": "tone: info",
       "values": {
         "tone": "info",
-        "dismissLabel": "Dismiss"
+        "dismissLabel": "Dismiss",
+        "heading": "Retention policy"
       }
     },
     {
       "label": "tone: success",
       "values": {
         "tone": "success",
-        "dismissLabel": "Dismiss"
+        "dismissLabel": "Dismiss",
+        "heading": "Retention policy"
       }
     },
     {
       "label": "tone: warning",
       "values": {
         "tone": "warning",
-        "dismissLabel": "Dismiss"
+        "dismissLabel": "Dismiss",
+        "heading": "Retention policy"
       }
     },
     {
       "label": "tone: danger",
       "values": {
         "tone": "danger",
-        "dismissLabel": "Dismiss"
+        "dismissLabel": "Dismiss",
+        "heading": "Retention policy"
       }
     }
   ]

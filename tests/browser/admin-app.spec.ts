@@ -82,10 +82,29 @@ for (const preset of presets) {
     await expect(page.locator('[data-admin-zone="current-view"]')).toHaveCount(0);
     await expect(page.locator(".sheen-admin-account")).toHaveAttribute("data-admin-account-target", preset.account);
     await expect(page.locator(".sheen-shell-sidebar")).toHaveCount(preset.sidebar ? 1 : 0);
-    await expect(page.getByRole("navigation", { name: "Primary navigation", exact: true })).toHaveCount(1);
+    await expect(page.getByRole("navigation", { name: "Workspace pages", exact: true })).toHaveCount(1);
     expect(errors).toEqual([]);
   });
 }
+
+test("settings scroll above the save bar and the status shortcut supports history", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 680 });
+  await page.goto("/admin/settings");
+  await ready(page);
+  await page.getByRole("button", { name: "Security", exact: true }).click();
+  const body = page.locator(".sheen-settings-layout-body");
+  const footer = page.locator(".sheen-settings-save-bar");
+  const bounds = await body.boundingBox();
+  const bar = await footer.boundingBox();
+  if (!bounds || !bar) throw new Error("Settings layout missing");
+  expect(bounds.y + bounds.height).toBeLessThanOrEqual(bar.y + 1);
+  expect(await body.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => [document.documentElement, document.body, document.querySelector("#app"), document.querySelector(".sheen-shell-content")].map(element => element && getComputedStyle(element).overscrollBehaviorX))).toEqual(["auto", "auto", "auto", "auto"]);
+  await page.getByRole("link", { name: "Review flagged accounts" }).click();
+  await expect(page).toHaveURL(/accounts\?review=1/);
+  await page.goBack();
+  await expect(page).toHaveURL(/admin\/settings/);
+});
 
 test("navigation renders route-specific main content and active state", async ({ page }) => {
   await page.goto("/admin");
@@ -121,7 +140,7 @@ test("standard phone chrome compacts into a two-row app bar without hiding prima
   expect(box?.height ?? Infinity).toBeLessThanOrEqual(88);
   await expect(page.locator(".sheen-sidebar-toggle-mobile")).toBeVisible();
   await expect(page.getByRole("searchbox", { name: "Search application", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Create policy", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "More", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Refresh", exact: true })).toBeVisible();
   await page.locator(".sheen-sidebar-toggle-mobile").click();
   await expect(page.getByRole("dialog", { name: "Sidebar", exact: true }).getByRole("button", { name: "Open Ada Lovelace account menu", exact: true })).toBeVisible();
@@ -155,11 +174,13 @@ test("search, help, workspace, and sidebar row actions behave as application con
   await expect(sidebarToggle).toHaveCSS("display", "flex");
   await expect(sidebarToggle).toHaveCSS("align-items", "center");
   await expect(sidebarToggle).toHaveCSS("justify-content", "center");
+  await page.getByRole("button", { name: "More", exact: true }).click();
   const newAccount = page.getByRole("link", { name: "Create policy", exact: true });
   await expect(newAccount.locator(".sheen-admin-action-icon .sheen-icon")).toHaveCSS("color", await newAccount.evaluate(element => getComputedStyle(element).color));
   expect(await newAccount.locator(".sheen-icon").evaluate(element => [...element.querySelectorAll(":scope > svg")]
     .filter(svg => getComputedStyle(svg).display !== "none")
     .map(svg => svg.getAttribute("data-sheen-icon-set-value")))).toEqual(["phosphor"]);
+  await page.keyboard.press("Escape");
   await help.click();
   const shortcutDialog = page.getByRole("dialog", { name: "Keyboard shortcuts", exact: true });
   await expect(shortcutDialog).toBeVisible();
@@ -185,7 +206,7 @@ test("search, help, workspace, and sidebar row actions behave as application con
   await expect(page.locator("[data-admin-starter-content]")).toHaveAttribute("data-admin-workspace-id", "staging");
   await expect(page.getByText("Staging workspace", { exact: true }).first()).toBeVisible();
   await expect(search).toHaveValue("");
-  await expect(search).toHaveAttribute("placeholder", "Search staging");
+  await expect(search).toHaveAttribute("placeholder", "Find account in staging");
 
   const accountRow = page.locator(".sheen-nav-item-row").filter({ has: page.getByRole("link", { name: "Accounts 240", exact: true }) });
   await accountRow.hover();
@@ -245,7 +266,7 @@ for (const placement of placements) {
     await page.goto(`/admin?place-${placement.zone}=${placement.target}`);
     await ready(page);
     const zone = placement.target === "sidebar-navigation"
-      ? page.getByRole("navigation", { name: placement.zone === "primary-navigation" ? "Primary navigation" : "Secondary navigation", exact: true })
+      ? page.getByRole("navigation", { name: placement.zone === "primary-navigation" ? "Workspace pages" : "Operations", exact: true })
       : page.locator(`[data-admin-zone="${placement.zone}"]`);
     await expect(zone).toHaveCount(1);
     await expect(zone).not.toBeEmpty();
@@ -271,7 +292,7 @@ test("complete server shell, native draft, and component identities survive dela
     const app = page.locator(".sheen-admin-app");
     const sidebarOwner = page.locator(".sheen-sidebar-nav");
     const navigationSection = page.locator(".sheen-sidebar-navigation > section").first();
-    const navigation = page.getByRole("navigation", { name: "Primary navigation", exact: true });
+    const navigation = page.getByRole("navigation", { name: "Workspace pages", exact: true });
     const row = page.locator('tbody tr[data-row-id="account-0001"]');
     const search = page.getByRole("searchbox", { name: "Search application", exact: true });
     await app.evaluate(element => element.setAttribute("data-server-identity", "app"));
@@ -550,7 +571,7 @@ test("phone RTL layout hands the retained sidebar to a full drawer and keeps con
   await toggle.click();
   const drawer = page.getByRole("dialog", { name: "Sidebar", exact: true });
   await expect(drawer).toBeVisible();
-  await expect(drawer.getByRole("navigation", { name: "Primary navigation", exact: true })).toBeVisible();
+  await expect(drawer.getByRole("navigation", { name: "Workspace pages", exact: true })).toBeVisible();
   const account = drawer.getByRole("button", { name: "Open Ada Lovelace account menu", exact: true });
   await account.click();
   const menu = page.getByRole("menu");
@@ -625,12 +646,12 @@ test("keyboard traversal reaches shell, navigation, table, pagination, and detai
       if (active.matches(".sheen-data-table-sort")) return "table-sort";
       if (active.matches('tbody tr[data-row-id="account-0001"]')) return "table-row";
       if (active.getAttribute("aria-label") === "Next page") return "pagination";
-      if (active.matches("a") && active.textContent?.trim() === "Create policy") return "create-policy";
+      if (active.matches("button") && active.textContent?.trim() === "More") return "more-actions";
       return "other";
     });
     reached.add(marker);
   }
-  expect([...reached]).toEqual(expect.arrayContaining(["sidebar-toggle", "navigation", "application-search", "table-search", "table-sort", "table-row", "pagination", "create-policy"]));
+  expect([...reached]).toEqual(expect.arrayContaining(["sidebar-toggle", "navigation", "application-search", "table-search", "table-sort", "table-row", "pagination", "more-actions"]));
 
   const tableSearch = page.getByRole("searchbox", { name: "Search Northstar accounts", exact: true });
   await tableSearch.focus();
@@ -670,7 +691,7 @@ test("leading apostrophe matches a literal phrase within an account cell", async
 test("horizontal AdminApp navigation follows arrow and boundary keys", async ({ page }) => {
   await page.goto("/admin?preset=horizontal");
   await ready(page);
-  const overview = page.getByRole("navigation", { name: "Primary navigation", exact: true }).getByRole("link", { name: "Overview", exact: true });
+  const overview = page.getByRole("navigation", { name: "Workspace pages", exact: true }).getByRole("link", { name: "Overview", exact: true });
   await overview.focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("link", { name: "Accounts 240", exact: true })).toBeFocused();
@@ -682,7 +703,7 @@ for (const preset of ["workspace", "inspector"] as const) {
   test(`${preset} AdminApp account menu is keyboard operable`, async ({ page }) => {
     await page.goto(`/admin?preset=${preset}`);
     await ready(page);
-    const navigation = page.getByRole("navigation", { name: "Primary navigation", exact: true });
+    const navigation = page.getByRole("navigation", { name: "Workspace pages", exact: true });
     await navigation.getByRole("link", { name: "Overview", exact: true }).focus();
     await expect(navigation.getByRole("link", { name: "Overview", exact: true })).toBeFocused();
     const account = page.getByRole("button", { name: "Open Ada Lovelace account menu", exact: true });

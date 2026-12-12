@@ -150,7 +150,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Invoice date",
-      "code": "<DateField label=\"Invoice date\" name=\"invoiceDate\" defaultValue={createCalendarDate(2026, 9, 8)} />"
+      "code": "import { DateField, createCalendarDate } from \"@gemologic/sheen-date\";\n\nexport function Example() {\n  return (<DateField label=\"Invoice date\" name=\"invoiceDate\" defaultValue={createCalendarDate(2026, 9, 8)} />);\n}"
     }
   ],
   "variants": []

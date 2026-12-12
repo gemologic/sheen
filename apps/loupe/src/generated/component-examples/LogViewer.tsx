@@ -8,14 +8,14 @@ import type { PlaygroundValue } from "../component-docs/index.ts";
 import type { ComponentExampleProps } from "./index.ts";
 
 function Playground() {
-  const entries = [{ id: "one", timestamp: "2026-09-09T12:00:00Z", level: "info", message: "Deployment started" }] satisfies readonly LogEntry[];
-  return (<LogViewer entries={entries} label="Deployment logs" />);
+  const entries = [{ id: "one", timestamp: "2026-09-09T12:00:00Z", level: "info", message: "Deployment started" }, { id: "two", timestamp: "2026-09-09T12:00:03Z", level: "warn", message: "Waiting for worker" }, { id: "three", timestamp: "2026-09-09T12:00:08Z", level: "info", message: "Worker ready" }] satisfies readonly LogEntry[];
+  return (<LogViewer initialHeight={160} entries={entries} label="Deployment logs" />);
 }
 
 const examples = [
   function Example0() {
-    const entries = [{ id: "one", timestamp: "2026-09-09T12:00:00Z", level: "info", message: "Deployment started" }] satisfies readonly LogEntry[];
-    return (<LogViewer entries={entries} label="Deployment logs" />);
+    const entries = [{ id: "one", timestamp: "2026-09-09T12:00:00Z", level: "info", message: "Deployment started" }, { id: "two", timestamp: "2026-09-09T12:00:03Z", level: "warn", message: "Waiting for worker" }, { id: "three", timestamp: "2026-09-09T12:00:08Z", level: "info", message: "Worker ready" }] satisfies readonly LogEntry[];
+    return (<LogViewer initialHeight={160} entries={entries} label="Deployment logs" />);
   }
 ];
 

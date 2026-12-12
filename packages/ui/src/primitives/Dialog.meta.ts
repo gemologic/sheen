@@ -21,6 +21,11 @@ export default defineMeta<DialogProps>({
   },
   tokens: ["--sheen-color-bg-raised", "--sheen-color-bg-overlay", "--sheen-elevation-modal"],
   a11y: { role: "dialog", keyboard: ["Tab", "Shift+Tab", "Escape"] },
-  examples: [{ title: "Scoped modal", code: '<Dialog title="Workspace settings" trigger="Open settings"><Input label="Name" /></Dialog>' }],
+  examples: [{
+    title: "Rename a workspace",
+    imports: 'import { createSignal } from "solid-js";',
+    setup: 'const [open, setOpen] = createSignal(false);\nconst [name, setName] = createSignal("Northstar");\nconst [draft, setDraft] = createSignal(name());',
+    code: '<Stack><strong>{name()}</strong><Dialog title="Rename workspace" description="This name appears in the sidebar for everyone on your team." trigger="Open settings" open={open()} onOpenChange={next => { if (next) setDraft(name()); setOpen(next); }} closeLabel="Cancel" footer={<Button variant="solid" tone="accent" disabled={!draft().trim() || draft().trim() === name()} onClick={() => { setName(draft().trim()); setOpen(false); }}>Save changes</Button>}><Input label="Workspace name" value={draft()} onInput={event => setDraft(event.currentTarget.value)} /></Dialog></Stack>',
+  }],
   guidance: { do: ["Mount inside the theme scope whose colors the overlay should inherit."], dont: ["Do not portal overlays to document.body."] },
 });

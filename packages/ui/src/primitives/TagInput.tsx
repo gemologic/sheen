@@ -3,6 +3,7 @@ import type { JSX } from "solid-js";
 import { useTheme } from "../theme/ThemeProvider.tsx";
 import { cn } from "../utils/cn.ts";
 import { Button } from "./Button.tsx";
+import { Glyph } from "./Glyph.tsx";
 
 export interface TagInputValidationContext {
   readonly values: readonly string[];
@@ -261,7 +262,7 @@ export function TagInput(props: TagInputProps): JSX.Element {
         return <li class="sheen-tag-input-value" data-tag-value={value}>
           <span class="sheen-tag-input-value-label">{value}</span>
           <Button variant="ghost" ref={element => removeButtons.set(value, element)} class="sheen-tag-input-remove" size="xs" disabled={local.disabled} aria-disabled={local.readOnly || undefined} aria-label={`${theme.messages().remove} ${value}`}
-            aria-describedby={`${generatedId}-reorder`} onKeyDown={event => onTagKeyDown(event, value)} onClick={() => remove(value, true)}>{theme.messages().remove}</Button>
+            aria-describedby={`${generatedId}-reorder`} onKeyDown={event => onTagKeyDown(event, value)} onClick={() => remove(value, true)}><Glyph name="close" /></Button>
         </li>;
       }}</For></ul>
       <input id={`${generatedId}-input`} ref={element => { input = element; if (typeof local.inputRef === "function") local.inputRef(element); }} type="text" class="sheen-tag-input-editor"

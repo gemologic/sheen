@@ -90,63 +90,89 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/lazy.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "name": "gitBranch",
+      "decorative": false,
+      "label": "Branch"
     },
     "controlsSupported": true,
     "template": "<LazyIcon name=\"gitBranch\" decorative={false} label=\"Branch\" />",
-    "codeInsertionOffset": 61
+    "codeInsertionOffset": 61,
+    "authored": {
+      "name": {
+        "start": 10,
+        "end": 26
+      },
+      "decorative": {
+        "start": 27,
+        "end": 45
+      },
+      "label": {
+        "start": 46,
+        "end": 60
+      }
+    }
   },
   "examples": [
     {
       "title": "Server-supplied name",
-      "code": "<LazyIcon name=\"gitBranch\" decorative={false} label=\"Branch\" />"
+      "code": "import { LazyIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<LazyIcon name=\"gitBranch\" decorative={false} label=\"Branch\" />);\n}"
     },
     {
       "title": "Lucide migration",
-      "code": "<LazyIcon name={resolveLucideIconName(stored) ?? stored} />"
+      "code": "import { LazyIcon, resolveLucideIconName } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  const stored = \"trash-2\";\n  return (<LazyIcon name={resolveLucideIconName(stored) ?? stored} />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "name": "gitBranch",
+        "decorative": false,
+        "label": "Branch"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "name": "gitBranch",
+        "decorative": false,
+        "label": "Branch"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "name": "gitBranch",
+        "decorative": false,
+        "label": "Branch"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "name": "gitBranch",
+        "decorative": false,
+        "label": "Branch"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "name": "gitBranch",
+        "decorative": false,
+        "label": "Branch"
       }
     }
   ]

@@ -65,6 +65,7 @@ interface StaticPath {
   readonly color: ChartColorToken;
   readonly encoding: ChartSeriesEncoding;
   readonly d: string;
+  readonly markers: string;
   readonly visible: boolean;
 }
 
@@ -124,6 +125,7 @@ function staticPaths(data: ChartData, series: readonly ChartSeries[], visible: r
     const column = data[definition.key];
     if (!column) continue;
     const commands: string[] = [];
+    const markers: string[] = [];
     const stride = Math.max(1, Math.ceil(column.length / 512));
     const analysis = chartColumnAnalysis(column, definition.key);
     for (const [start, end] of analysis.segments) {
@@ -135,6 +137,7 @@ function staticPaths(data: ChartData, series: readonly ChartSeries[], visible: r
         const x = timeRange === 0 ? 50 : ((timestamp - firstTime) / timeRange) * 100;
         const y = valueRange === 0 ? 50 : ((maximum - value) / valueRange) * 100;
         commands.push(`${index === start ? "M" : "L"}${coordinate(x)} ${coordinate(y)}`);
+        if (start === end) markers.push(`M${coordinate(x)} ${coordinate(y)}h0`);
         lastWritten = index;
       }
       if (lastWritten !== end) {
@@ -147,7 +150,7 @@ function staticPaths(data: ChartData, series: readonly ChartSeries[], visible: r
         }
       }
     }
-    paths.push(Object.freeze({ key: definition.key, color: definition.color, encoding: resolveChartSeriesEncoding(definition, seriesIndex), d: commands.join(" "), visible: visible[seriesIndex] ?? false }));
+    paths.push(Object.freeze({ key: definition.key, color: definition.color, encoding: resolveChartSeriesEncoding(definition, seriesIndex), d: commands.join(" "), markers: markers.join(" "), visible: visible[seriesIndex] ?? false }));
   }
   return Object.freeze(paths);
 }
@@ -187,6 +190,17 @@ function areaFill(plot: uPlot, stroke: string, values: ThemeTokenValues): Canvas
   return gradient;
 }
 
+function isolatedPoints(plot: uPlot, series: number): number[] | null {
+  const column = plot.data[series];
+  // Only columns with gaps are converted to nullable arrays by uPlotColumn.
+  if (!column || (column.length > 1 && !Array.isArray(column))) return null;
+  const indices: number[] = [];
+  for (let i = 0; i < column.length; i++) {
+    if (column[i] != null && column[i - 1] == null && column[i + 1] == null) indices.push(i);
+  }
+  return indices.length ? indices : null;
+}
+
 function chartSeries(definitions: readonly ChartSeries[], visible: readonly boolean[], values: () => ThemeTokenValues, area: boolean): uPlot.Series[] {
   return [
     {},
@@ -200,7 +214,7 @@ function chartSeries(definitions: readonly ChartSeries[], visible: readonly bool
         ...(area && index === 0 ? { fill: (plot: uPlot) => areaFill(plot, stroke(), values()) } : {}),
         width: lineWidth(values()),
         dash: seriesDash(resolveChartSeriesEncoding(definition, index)),
-        points: { show: false },
+        points: { show: false, filter: isolatedPoints, size: 6, fill: stroke },
       };
     }),
   ];
@@ -225,7 +239,7 @@ function axes(props: TimeSeriesProps, values: () => ThemeTokenValues, locale: st
       stroke: () => color(values(), "--sheen-chart-axis", "#ffffff"),
       font,
       labelFont: font,
-      space: 64,
+      space: 96,
       size: 28,
       gap: 6,
       values: (_plot, splits, _axisIndex, _foundSpace, increment) => splits.map(value => formatAxis(value, increment)),
@@ -260,6 +274,8 @@ interface TimeSeriesLifecycle {
 
 function options(props: TimeSeriesProps, definitions: readonly ChartSeries[], visible: readonly boolean[], values: () => ThemeTokenValues, locale: string, width: number, height: number, lifecycle: TimeSeriesLifecycle): uPlot.Options {
   return {
+    // Leave room for the half-label beyond the last tick (for example, 12:00:00 AM).
+    padding: [null, 48, null, null],
     ...props.__unsafe_uplot,
     width,
     height,
@@ -731,7 +747,9 @@ export function TimeSeries(props: TimeSeriesProps): JSX.Element {
       onKeyDown={handlePlotKeyDown} onDblClick={event => { event.preventDefault(); resetZoom(); }} style={{ height: `${height()}px` }}>
       <svg class="sheen-time-series-fallback" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <path class="sheen-chart-fallback-grid" d="M0 25H100M0 50H100M0 75H100" vector-effect="non-scaling-stroke" />
-        <Index each={fallback()}>{path => <path class="sheen-chart-fallback-line" data-hidden={!path().visible || undefined} data-color={path().color} data-encoding={path().encoding} data-series={path().key} d={path().d} vector-effect="non-scaling-stroke" />}</Index>
+        <Index each={fallback()}>{path => <><path class="sheen-chart-fallback-line" data-hidden={!path().visible || undefined} data-color={path().color} data-encoding={path().encoding} data-series={path().key} d={path().d} vector-effect="non-scaling-stroke" />
+          <Show when={path().visible && path().markers}>{marks => <path class="sheen-chart-isolated" data-color={path().color} d={marks()} vector-effect="non-scaling-stroke" />}</Show>
+        </>}</Index>
         <g class="sheen-chart-annotations"><Index each={annotations()}>{annotation => <g class="sheen-chart-annotation" data-tone={annotation().tone ?? "neutral"} transform={`translate(${annotationPercent(data(), annotation().x)} 0)`}>
           <line x1="0" x2="0" y1="2" y2="98" vector-effect="non-scaling-stroke" /><text x="1" y="7">{annotation().label}</text>
         </g>}</Index></g>

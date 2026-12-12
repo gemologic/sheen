@@ -86,59 +86,85 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/runtime.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "name": "search",
+      "decorative": false,
+      "label": "Search"
     },
     "controlsSupported": true,
     "template": "<DynamicIcon name=\"search\" decorative={false} label=\"Search\" />",
-    "codeInsertionOffset": 61
+    "codeInsertionOffset": 61,
+    "authored": {
+      "name": {
+        "start": 13,
+        "end": 26
+      },
+      "decorative": {
+        "start": 27,
+        "end": 45
+      },
+      "label": {
+        "start": 46,
+        "end": 60
+      }
+    }
   },
   "examples": [
     {
       "title": "Runtime lookup",
-      "code": "<DynamicIcon name=\"search\" decorative={false} label=\"Search\" />"
+      "code": "import { DynamicIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<DynamicIcon name=\"search\" decorative={false} label=\"Search\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "name": "search",
+        "decorative": false,
+        "label": "Search"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "name": "search",
+        "decorative": false,
+        "label": "Search"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "name": "search",
+        "decorative": false,
+        "label": "Search"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "name": "search",
+        "decorative": false,
+        "label": "Search"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "name": "search",
+        "decorative": false,
+        "label": "Search"
       }
     }
   ]

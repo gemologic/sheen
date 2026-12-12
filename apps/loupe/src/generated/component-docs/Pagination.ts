@@ -81,7 +81,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Controlled pages",
-      "code": "<Pagination pageIndex={0} pageCount={10} onPageChange={index => console.log(index)} />"
+      "code": "import { Pagination } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Pagination pageIndex={0} pageCount={10} onPageChange={index => console.log(index)} />);\n}"
     }
   ],
   "variants": []

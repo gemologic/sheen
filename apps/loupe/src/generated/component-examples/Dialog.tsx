@@ -3,12 +3,15 @@ import { Show } from "solid-js";
 import type { ComponentProps } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { ThemeProvider, ThemeScope, useTheme, defaultThemeState, resolveThemeState, readThemeState, createThemeScript, createKeyboardHydrationScript, Button, buttonVariants, Input, Dialog, Drawer, Sheet, AlertDialog, ConfirmDialog, createConfirm, Tooltip, createShortcutRegistry, ShortcutProvider, useShortcut, useShortcutLabel, usePendingShortcut, useShortcutBindings, useShortcutCommands, formatShortcut, ShortcutSheet, ShortcutPending, ShortcutScope, LinkTooltip, TooltipTrigger, Popover, DropdownMenu, ContextMenu, CommandPalette, commandPaletteFilter, cn, flashChange, useOnlineStatus, useIsWindowFocused, optimistic, createToaster, Toast, Toaster, englishMessages, useNumberFormatter, useDateFormatter, Stack, Row, Cluster, Grid, Container, Center, Spacer, Text, Heading, Code, Kbd, Prose, Glyph, glyphNames, createMediaQuery, useBreakpoint, breakpointNames, breakpointQuery, breakpoints, List, ListItem, NumberText, Badge, Tag, Surface, Card, Separator, Alert, Banner, Callout, DescriptionList, DescriptionTerm, DescriptionDetails, Skeleton, EmptyState, Spinner, Field, InputGroup, Form, FormSection, FormActions, SearchInput, Textarea, EditableTextField, Checkbox, Switch, CheckboxGroup, RadioGroup, SegmentedControl, TagInput, FileDropzone, ActivityTimeline, Stepper, Select, Combobox, MultiCombobox, Table, TableCaption, TableHead, TableBody, TableFoot, TableRow, TableHeaderCell, TableCell, Breadcrumb, Collapsible, Accordion, AccordionItem, Tabs, NavList, NavItem, ScrollArea, ButtonGroup, IconButton, Link, Pagination, Avatar, AvatarGroup, Progress, Meter, NumberField, Slider, RangeSlider, Tree, TreeItem, Resizable, ResizablePanel, ResizableHandle, PromptInput, Message, Conversation, StreamingText } from "@gemologic/sheen";
-
+import { createSignal } from "solid-js";
 import type { PlaygroundValue } from "../component-docs/index.ts";
 import type { ComponentExampleProps } from "./index.ts";
 
 function Playground(props: { readonly values: Readonly<Record<string, PlaygroundValue>> }) {
   return <Show keyed when={props.values}>{currentValues => {
+    const [open, setOpen] = createSignal(false);
+const [name, setName] = createSignal("Northstar");
+const [draft, setDraft] = createSignal(name());
       const value0 = currentValues["title"];
       const controlled0 = typeof value0 === "string" ? value0 : undefined;
       const value1 = currentValues["trigger"];
@@ -20,14 +23,16 @@ function Playground(props: { readonly values: Readonly<Record<string, Playground
         ...(controlled1 === undefined ? {} : { "trigger": controlled1 }),
         ...(controlled2 === undefined ? {} : { "description": controlled2 })
     } satisfies Partial<ComponentProps<typeof Dialog>>;
-    return (<Dialog title="Workspace settings" trigger="Open settings" {...controlledProps}><Input label="Name" /></Dialog>);
+    return (<Stack><strong>{name()}</strong><Dialog title="Rename workspace" description="This name appears in the sidebar for everyone on your team." trigger="Open settings" open={open()} onOpenChange={next => { if (next) setDraft(name()); setOpen(next); }} closeLabel="Cancel" footer={<Button variant="solid" tone="accent" disabled={!draft().trim() || draft().trim() === name()} onClick={() => { setName(draft().trim()); setOpen(false); }}>Save changes</Button>} {...controlledProps}><Input label="Workspace name" value={draft()} onInput={event => setDraft(event.currentTarget.value)} /></Dialog></Stack>);
   }}</Show>;
 }
 
 const examples = [
   function Example0() {
-    
-    return (<Dialog title="Workspace settings" trigger="Open settings"><Input label="Name" /></Dialog>);
+    const [open, setOpen] = createSignal(false);
+const [name, setName] = createSignal("Northstar");
+const [draft, setDraft] = createSignal(name());
+    return (<Stack><strong>{name()}</strong><Dialog title="Rename workspace" description="This name appears in the sidebar for everyone on your team." trigger="Open settings" open={open()} onOpenChange={next => { if (next) setDraft(name()); setOpen(next); }} closeLabel="Cancel" footer={<Button variant="solid" tone="accent" disabled={!draft().trim() || draft().trim() === name()} onClick={() => { setName(draft().trim()); setOpen(false); }}>Save changes</Button>}><Input label="Workspace name" value={draft()} onInput={event => setDraft(event.currentTarget.value)} /></Dialog></Stack>);
   }
 ];
 

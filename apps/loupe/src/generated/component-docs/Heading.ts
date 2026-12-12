@@ -62,87 +62,112 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/Typography.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "level": 2,
+      "size": "h3"
+    },
     "controlsSupported": true,
     "template": "<Heading level={2} size=\"h3\">Workspace settings</Heading>",
-    "codeInsertionOffset": 28
+    "codeInsertionOffset": 28,
+    "authored": {
+      "level": {
+        "start": 9,
+        "end": 18
+      },
+      "size": {
+        "start": 19,
+        "end": 28
+      }
+    }
   },
   "examples": [
     {
       "title": "Heading example",
-      "code": "<Heading level={2} size=\"h3\">Workspace settings</Heading>"
+      "code": "import { Heading } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Heading level={2} size=\"h3\">Workspace settings</Heading>);\n}"
     }
   ],
   "variants": [
     {
       "label": "level: 1",
       "values": {
-        "level": 1
+        "level": 1,
+        "size": "h3"
       }
     },
     {
       "label": "level: 2",
       "values": {
-        "level": 2
+        "level": 2,
+        "size": "h3"
       }
     },
     {
       "label": "level: 3",
       "values": {
-        "level": 3
+        "level": 3,
+        "size": "h3"
       }
     },
     {
       "label": "level: 4",
       "values": {
-        "level": 4
+        "level": 4,
+        "size": "h3"
       }
     },
     {
       "label": "level: 5",
       "values": {
-        "level": 5
+        "level": 5,
+        "size": "h3"
       }
     },
     {
       "label": "level: 6",
       "values": {
-        "level": 6
+        "level": 6,
+        "size": "h3"
       }
     },
     {
       "label": "size: display-1",
       "values": {
+        "level": 2,
         "size": "display-1"
       }
     },
     {
       "label": "size: display-2",
       "values": {
+        "level": 2,
         "size": "display-2"
       }
     },
     {
       "label": "size: h1",
       "values": {
+        "level": 2,
         "size": "h1"
       }
     },
     {
       "label": "size: h2",
       "values": {
+        "level": 2,
         "size": "h2"
       }
     },
     {
       "label": "size: h3",
       "values": {
+        "level": 2,
         "size": "h3"
       }
     },
     {
       "label": "size: h4",
       "values": {
+        "level": 2,
         "size": "h4"
       }
     }

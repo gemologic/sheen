@@ -83,59 +83,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/runtime.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "Search"
     },
     "controlsSupported": true,
     "template": "<Icon name=\"search\" decorative={false} label=\"Search\" />",
-    "codeInsertionOffset": 54
+    "codeInsertionOffset": 54,
+    "authored": {
+      "decorative": {
+        "start": 20,
+        "end": 38
+      },
+      "label": {
+        "start": 39,
+        "end": 53
+      }
+    }
   },
   "examples": [
     {
       "title": "Literal icon",
-      "code": "<Icon name=\"search\" decorative={false} label=\"Search\" />"
+      "code": "import { Icon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<Icon name=\"search\" decorative={false} label=\"Search\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "Search"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "Search"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "Search"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "Search"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "Search"
       }
     }
   ]

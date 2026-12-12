@@ -80,7 +80,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Storage",
-      "code": "<Meter label=\"Storage used\" value={72} min={0} max={100} low={60} high={85} optimum={20} />"
+      "code": "import { Meter } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Meter label=\"Storage used\" value={72} min={0} max={100} low={60} high={85} optimum={20} />);\n}"
     }
   ],
   "variants": []

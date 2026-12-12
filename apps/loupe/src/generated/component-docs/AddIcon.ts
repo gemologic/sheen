@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/add.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "add"
     },
     "controlsSupported": true,
     "template": "<AddIcon decorative={false} label=\"add\" />",
-    "codeInsertionOffset": 40
+    "codeInsertionOffset": 40,
+    "authored": {
+      "decorative": {
+        "start": 9,
+        "end": 27
+      },
+      "label": {
+        "start": 28,
+        "end": 39
+      }
+    }
   },
   "examples": [
     {
       "title": "add action",
-      "code": "<AddIcon decorative={false} label=\"add\" />"
+      "code": "import { AddIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<AddIcon decorative={false} label=\"add\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "add"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "add"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "add"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "add"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "add"
       }
     }
   ]

@@ -54,6 +54,11 @@ test("MultiCombobox selection, Backspace, tags, and native form values agree", a
   await page.goto("/combobox");
   const input = page.getByRole("combobox", { name: "Reviewers", exact: true });
   await expect(page.getByLabel("Selected reviewers")).toHaveText("ada");
+  const tag = page.getByRole("button", { name: "Remove Ada Lovelace", exact: true });
+  const fieldBounds = await input.boundingBox();
+  const tagBounds = await tag.boundingBox();
+  if (!fieldBounds || !tagBounds) throw new Error("Missing reviewer tag or editor");
+  expect(fieldBounds.y).toBeLessThan(tagBounds.y + tagBounds.height);
   await input.fill("Grace");
   await expect(page.getByLabel("Selected reviewers")).toHaveText("ada");
   await expect(page.getByRole("option", { name: "Grace Hopper", exact: true })).toHaveAttribute("aria-selected", "false");

@@ -62,8 +62,13 @@
   .sheen-date-time-picker[data-invalid] { border-color: var(--sheen-color-danger-border); }
 
   .sheen-date-picker-input { flex: 1 1 10rem; min-inline-size: 7rem; background: var(--sheen-color-bg-inset); border-color: var(--sheen-color-border-control); }
-  .sheen-date-range-control { flex-wrap: wrap; gap: var(--sheen-space-inline-xs); }
-  .sheen-date-range-control .sheen-date-picker-input { flex-basis: 8rem; }
+  .sheen-date-range-picker { container: sheen-date-range / inline-size; inline-size: 100%; }
+  .sheen-date-range-control { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto auto; gap: var(--sheen-space-inline-xs); }
+  .sheen-date-range-control .sheen-date-picker-input { min-inline-size: 0; inline-size: 100%; }
+  @container sheen-date-range (width < 23rem) {
+    .sheen-date-range-control { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+    .sheen-date-range-control .sheen-date-picker-clear { grid-column: 3; }
+  }
   .sheen-date-range-separator { align-self: center; }
   .sheen-date-picker-trigger,
   .sheen-date-picker-clear,
@@ -84,7 +89,10 @@
   .sheen-date-picker-trigger,
   .sheen-date-picker-clear { border-inline-start: 0; border-start-start-radius: 0; border-end-start-radius: 0; }
   .sheen-date-picker-trigger { min-inline-size: var(--sheen-control-h-md); padding-inline: var(--sheen-space-inline-sm); }
-  .sheen-date-picker-clear { color: var(--sheen-color-fg-muted); }
+  .sheen-date-picker-clear { flex: none; white-space: nowrap; color: var(--sheen-color-fg-muted); }
+  .sheen-date-range-control :is(.sheen-date-picker-trigger, .sheen-date-picker-clear) { border-inline-start: var(--sheen-control-border-width) solid var(--sheen-color-border-control); border-radius: var(--sheen-control-radius); }
+  .sheen-date-picker-control:not(.sheen-date-range-control) .sheen-date-picker-input { min-inline-size: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
+  .sheen-date-picker-control:not(.sheen-date-range-control) .sheen-date-picker-trigger:has(+ .sheen-date-picker-clear) { border-start-end-radius: 0; border-end-end-radius: 0; }
   .sheen-date-picker-trigger:hover,
   .sheen-date-picker-clear:hover,
   .sheen-calendar-nav:hover,
@@ -164,8 +172,8 @@
   .sheen-date-presets { display: flex; flex-wrap: wrap; gap: var(--sheen-space-inline-xs); border-block-start: 1px solid var(--sheen-color-border); padding-block-start: var(--sheen-space-block-sm); }
   .sheen-date-preset { min-block-size: var(--sheen-control-h-sm); }
 
-  .sheen-date-time-picker { display: grid; gap: var(--sheen-space-block-sm); min-inline-size: 0; margin: 0; padding: var(--sheen-space-block-md); border: 1px solid var(--sheen-color-border); border-radius: var(--sheen-surface-radius); }
-  .sheen-date-time-grid { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(8rem, auto) minmax(12rem, 1fr); align-items: end; gap: var(--sheen-space-block-md) var(--sheen-space-inline-md); }
+  .sheen-date-time-picker { container: sheen-date-time / inline-size; inline-size: 100%; box-sizing: border-box; display: grid; gap: var(--sheen-space-block-sm); min-inline-size: 0; margin: 0; padding: var(--sheen-space-block-md); border: 1px solid var(--sheen-color-border); border-radius: var(--sheen-surface-radius); }
+  .sheen-date-time-grid { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(8rem, auto) minmax(12rem, 1fr); align-items: end; gap: var(--sheen-space-block-md) var(--sheen-space-inline-md); }
   .sheen-native-date-time-field { display: grid; gap: var(--sheen-space-block-xs); min-inline-size: 0; }
   .sheen-native-date-field { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
   .sheen-native-date-field::-webkit-calendar-picker-indicator { color: var(--sheen-color-fg-muted); cursor: pointer; }
@@ -175,10 +183,13 @@
   .sheen-date-time-resolution-actions { display: flex; flex-wrap: wrap; gap: var(--sheen-space-inline-sm); }
   .sheen-date-time-picker[data-stale] { box-shadow: inset 3px 0 0 var(--sheen-color-warning-border); }
 
+  @container sheen-date-time (width < 40rem) {
+    .sheen-date-time-grid { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  }
+
   @media (width < 48rem) {
     .sheen-date-positioner { position: fixed !important; inset: auto 0 0 !important; min-inline-size: 0 !important; max-inline-size: 100vi; inline-size: 100vi !important; transform: none !important; }
     .sheen-date-content { inline-size: 100%; max-block-size: min(80dvh, 40rem); border-end-start-radius: 0; border-end-end-radius: 0; padding-block-end: max(var(--sheen-space-block-md), env(safe-area-inset-bottom)); }
-    .sheen-date-time-grid { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
   }
 
   @media (prefers-reduced-motion: reduce) { .sheen-date-content { animation: none; } }

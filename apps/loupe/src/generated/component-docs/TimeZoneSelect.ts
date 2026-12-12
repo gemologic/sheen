@@ -5,7 +5,7 @@ export const componentDoc = Object.freeze({
   "name": "TimeZoneSelect",
   "package": "@gemologic/sheen-date",
   "category": "date and time",
-  "summary": "An app-bounded IANA timezone combobox with stable SSR and hydration options.",
+  "summary": "A searchable IANA timezone combobox with stable SSR and hydration options.",
   "props": [
     {
       "name": "label",
@@ -15,9 +15,9 @@ export const componentDoc = Object.freeze({
     },
     {
       "name": "options",
-      "description": "Explicit stable IANA IDs and app-localized labels; no host-derived default list.",
+      "description": "Optional IANA IDs and localized labels. Defaults to UTC and a stable searchable catalog.",
       "type": "readonly TimeZoneOption[]",
-      "required": true
+      "required": false
     },
     {
       "name": "value",
@@ -137,13 +137,13 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {},
     "controlsSupported": false,
-    "template": "<TimeZoneSelect label=\"Market timezone\" name=\"timeZone\" options={[{ id: \"UTC\", label: \"UTC\" }, { id: \"America/New_York\", label: \"New York\" }]} defaultValue={createTimeZone(\"UTC\")} />",
-    "codeInsertionOffset": 180
+    "template": "<TimeZoneSelect label=\"Market timezone\" name=\"timeZone\" defaultValue={createTimeZone(\"UTC\")} />",
+    "codeInsertionOffset": 93
   },
   "examples": [
     {
       "title": "Market timezone",
-      "code": "<TimeZoneSelect label=\"Market timezone\" name=\"timeZone\" options={[{ id: \"UTC\", label: \"UTC\" }, { id: \"America/New_York\", label: \"New York\" }]} defaultValue={createTimeZone(\"UTC\")} />"
+      "code": "import { TimeZoneSelect, createTimeZone } from \"@gemologic/sheen-date\";\n\nexport function Example() {\n  return (<TimeZoneSelect label=\"Market timezone\" name=\"timeZone\" defaultValue={createTimeZone(\"UTC\")} />);\n}"
     }
   ],
   "variants": []

@@ -71,7 +71,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Topbar account",
-      "code": "<ThemeProvider><AccountMenu account={{ id: \"ada\", name: \"Ada Lovelace\", items: [{ kind: \"action\", id: \"sign-out\", label: \"Sign out\", onSelect: () => {} }] }} /></ThemeProvider>"
+      "code": "import { AccountMenu } from \"@gemologic/sheen-patterns/admin\";\nimport { ThemeProvider } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ThemeProvider><AccountMenu account={{ id: \"ada\", name: \"Ada Lovelace\", items: [{ kind: \"action\", id: \"sign-out\", label: \"Sign out\", onSelect: () => {} }] }} /></ThemeProvider>);\n}"
     }
   ],
   "variants": [

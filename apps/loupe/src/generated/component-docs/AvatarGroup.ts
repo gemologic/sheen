@@ -71,7 +71,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Reviewers",
-      "code": "<AvatarGroup label=\"Reviewers\" avatars={reviewers} />"
+      "code": "import { AvatarGroup } from \"@gemologic/sheen\";\n\nexport function Example() {\n  const reviewers = [{ id: \"ada\", label: \"Ada Lovelace\" }, { id: \"grace\", label: \"Grace Hopper\" }];\n  return (<AvatarGroup label=\"Reviewers\" avatars={reviewers} />);\n}"
     }
   ],
   "variants": [

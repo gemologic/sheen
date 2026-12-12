@@ -12,7 +12,7 @@ Aliases: s=string, b=boolean, n=number, v=void, ro=readonly, node=JSX.Element, P
 - DonutChart(label:s,summary:s,categoryLabel:s,valueLabel:s,series:ro ChartSeries[],values:Float64Array<ArrayBufferLike>,height:n,+9 optional): Renders up to eight parts of one whole as a responsive SVG donut or pie with a visible center total, legend, and native table; See full example.
 - Gauge(label:s,value:n,min:n,max:n,+7 optional): Shows one bounded value as a radial meter with exact visible text, threshold bands, and a labeled status band; See full example.
 - Heatmap(label:s,summary:s,xLabel:s,yLabel:s,valueLabel:s,data:ChartMatrixData,height:n,+9 optional): Shows a bounded categorical x by y matrix with a five-step single-hue sequential scale, a visible scale key, and a native matrix table; See full example.
-- Histogram(label:s,summary:s,valueLabel:s,countLabel:s,values:Float64Array<ArrayBufferLike>,height:n,+8 optional): Bins raw numeric values deterministically and renders the counts as adjacent responsive SVG bars with the BarChart inspection and table contract; See full example.
+- Histogram(label:s,summary:s,valueLabel:s,countLabel:s,values:Float64Array<ArrayBufferLike>,height:n,+8 optional): Show how often values fall within each range. Use it to spot clusters, gaps and outliers; See full example.
 - LineChart(label:s,summary:s,xLabel:s,series:ro ChartSeries[],data:ChartData,x:ChartTimeAxis|ChartNumberAxis,height:n,+9 optional): Renders a responsive token-themed SVG line chart for bounded time or numeric data with explicit gaps; See full example.
 - ScatterChart(label:s,summary:s,xLabel:s,yLabel:s,series:ro ChartSeries[],data:Readonly<Record<s,ChartScatterColumns>>,height:n,+9 optional): Plots bounded numeric x/y points per series in responsive SVG with distinct point shapes and an optional area-proportional size channel; See full example.
 - Sparkline(values:Float64Array<ArrayBufferLike>,label:s,color?:ChartColorToken,width?:n,height?:n): Renders a dependency-free inline trend path while preserving NaN gaps; <Sparkline values={latency} label="Latency over five samples" color="chart-3"/>
@@ -22,22 +22,22 @@ Aliases: s=string, b=boolean, n=number, v=void, ro=readonly, node=JSX.Element, P
 
 ## @gemologic/sheen-code
 - CodeBlock(code:s,language:s,+12 optional): Renders accessible source with an optional file header, copy and wrap actions, line emphasis, and serializable Shiki tokens; See full example.
-- DiffViewer(oldText:s,newText:s,label:s,oldLabel?:s,newLabel?:s,searchable?:b,copyable?:b,initialHeight?:n,lineHeight?:n,onCopyError?:(error:unknown)=>v): Shows a searchable, copyable unified line diff with bounded computation and virtualized large-content DOM; See full example.
+- DiffViewer(oldText:s,newText:s,label:s,+10 optional): Compares revisions in unified, side-by-side or top/bottom views with bounded computation and virtualized large-content DOM; See full example.
 - JSONViewer(value:unknown,label:s,indent?:2|4,sortKeys?:b,maxDepth?:n,searchable?:b,copyable?:b,initialHeight?:n,lineHeight?:n,onCopyError?:(error:unknown)=>v): Validates and deterministically formats JSON into a searchable, copyable, virtualized line view; <JSONViewer value={response} label="API response"/>
-- LogViewer(entries:ro LogEntry[],label:s,searchable?:b,copyable?:b,initialHeight?:n,lineHeight?:n,onCopyError?:(error:unknown)=>v): Renders structured logs as a searchable, copyable, virtualized line stream with non-color level labels; <LogViewer entries={entries} label="Deployment logs"/>
+- LogViewer(entries:ro LogEntry[],label:s,searchable?:b,copyable?:b,initialHeight?:n,lineHeight?:n,onCopyError?:(error:unknown)=>v): Renders structured logs as a searchable, copyable, virtualized line stream with non-color level labels; <LogViewer initialHeight={160} entries={entries} label="Deployment logs"/>
 
 ## @gemologic/sheen-date
 - Calendar(label:s,+14 optional): An always-visible locale-aware calendar with Ark-backed grid keyboard interaction; See full example.
 - DateField(label:s,+16 optional): A locale-ordered segmented date editor with an ISO form projection; See full example.
 - DatePicker(label:s,+18 optional): A typed date input with a responsive calendar mounted in the nearest theme portal; See full example.
 - DateRangePicker(label:s,+19 optional): A two-ended date picker that keeps its incomplete range draft while accepted state refreshes; See full example.
-- DateTimePicker(label:s,timeZoneOptions:ro TimeZoneOption[],+26 optional): A date, wall-time, and IANA-zone editor that resolves instants without hiding DST ambiguity; See full example.
+- DateTimePicker(label:s,+27 optional): A date, wall-time, and IANA-zone editor that resolves instants without hiding DST ambiguity; See full example.
 - NativeDateField(label:s,value?:T|null,defaultValue?:T|null,onValueChange?:(value:T|null)=>v,minValue?:T,maxValue?:T,name?:s,form?:s,description?:s,error?:s,required?:b,disabled?:b,readOnly?:b): A lightweight Sheen-styled native date input with a CalendarDate value and an ISO form projection; See full example.
 - NativeDateTimeField(timeZone:TimeZone,label:s,+16 optional): A lightweight native datetime-local input that enters wall time in an explicit IANA zone and commits a DateTime instant; See full example.
 - NativeTimeField(label:s,+13 optional): A lightweight Sheen-styled native time input with a wall-clock Time value and an ISO form projection; See full example.
 - TimeField(label:s,+16 optional): A locale-ordered segmented wall-clock editor with a timezone-free ISO projection; <TimeField label="Cutoff time" name="cutoff" defaultValue={createTime(16,30)}/>
 - TimePicker(label:s,+15 optional): A contextual list of Sheen wall-clock values with deterministic interval generation; See full example.
-- TimeZoneSelect(label:s,options:ro TimeZoneOption[],+14 optional): An app-bounded IANA timezone combobox with stable SSR and hydration options; See full example.
+- TimeZoneSelect(label:s,+15 optional): A searchable IANA timezone combobox with stable SSR and hydration options; See full example.
 
 ## @gemologic/sheen-icons
 - <Name>Icon(decorative?:b,label?:s,size?:size,tone?:mute): One statically importable component per Icon name, PascalCase plus Icon (add → AddIcon, chevronDown → ChevronDownIcon), 257 in total; <AddIcon decorative={false} label="Add"/>
@@ -96,7 +96,7 @@ Aliases: s=string, b=boolean, n=number, v=void, ro=readonly, node=JSX.Element, P
 - Banner(tone?:NoticeTone,heading?:s,icon?:node,actions?:node,onDismiss?:(()=>v),dismissLabel?:s): A full-width announcement at the top of a page or app shell, such as maintenance, billing, or environment state. A named region; dismissal is owned by the app; See full example.
 - Board(columns:ro Column[],children:(card:Accessor<BoardCardOf<Column>>,column:Accessor<Column>)=>node,onMove:(move:BoardMove)=>v,label:s,+6 optional): A controlled Kanban board: cards move within and between columns by pointer or keyboard, columns optionally reorder, and empty columns stay drop zones. Import it from @gemologic/sheen/sortable with @gemologic/sheen/styles/sortable.css; See full example.
 - Breadcrumb(items:ro BreadcrumbEntry[],label?:s): A labeled hierarchy of native ancestor links ending in the current page; See full example.
-- Button(,+5 optional): Triggers an action. Use a link for navigation; <Button>Cancel</Button>
+- Button(,+5 optional): Triggers an action. Use a link for navigation; See full example.
 - ButtonGroup(label:s,orientation?:"horizontal"|"vertical"): A labeled group of related native actions with horizontal or vertical layout; See full example.
 - Callout(tone?:NoticeTone,heading?:s,icon?:node,actions?:node,onDismiss?:(()=>v),dismissLabel?:s): Static contextual information, not an urgent live-region announcement; <Callout heading="Retention policy">History is retained for 30 days.</Callout>
 - Card(variant?:"base"|"subtle"|"raised"|"inset",padding?:Spacing,bordered?:b,elevated?:b): A bordered raised surface, without a shadow unless explicitly requested; See full example.
@@ -161,7 +161,7 @@ Aliases: s=string, b=boolean, n=number, v=void, ro=readonly, node=JSX.Element, P
 - Separator(orientation?:"horizontal"|"vertical",decorative?:b): A structural divider with native separator semantics and an explicit decorative mode; <Stack><Text>First section</Text><Separator/><Text>Second section</Text></Stack>
 - Sheet(title:s,+14 optional): Provides the Drawer contract under the common Sheet name for task and detail panels; See full example.
 - ShortcutPending(label?:s): Persistent single-line live status for pending shortcut sequences; See full example.
-- ShortcutProvider(children?:node,platform?:"mac"|"other",development:b,activeScopes?:ro s[],characterShortcuts?:b,onError?:(error:unknown)=>v): Owner-scoped chord and sequence dispatcher with usePendingShortcut feedback; <ShortcutProvider development={true}><p>Workspace</p></ShortcutProvider>
+- ShortcutProvider(children?:node,platform?:"mac"|"other",development:b,activeScopes?:ro s[],characterShortcuts?:b,onError?:(error:unknown)=>v): Owner-scoped chord and sequence dispatcher with usePendingShortcut feedback; See full example.
 - ShortcutScope(scope:s): DOM-bound view or pane scope activated by keyboard focus in its descendants; See full example.
 - ShortcutSheet(title:s,+13 optional): Generated modal inventory of registered shortcuts, grouped by their application labels; See full example.
 - Skeleton(shape?:"text"|"rectangle"|"circle"): A static decorative placeholder for a region's genuine first load; <Skeleton shape="rectangle" style={{"block-size":"var(--sheen-control-h-lg)"}}/>

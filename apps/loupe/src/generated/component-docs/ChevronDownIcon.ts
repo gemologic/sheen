@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/chevron-down.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "chevronDown"
     },
     "controlsSupported": true,
     "template": "<ChevronDownIcon decorative={false} label=\"chevronDown\" />",
-    "codeInsertionOffset": 56
+    "codeInsertionOffset": 56,
+    "authored": {
+      "decorative": {
+        "start": 17,
+        "end": 35
+      },
+      "label": {
+        "start": 36,
+        "end": 55
+      }
+    }
   },
   "examples": [
     {
       "title": "chevronDown action",
-      "code": "<ChevronDownIcon decorative={false} label=\"chevronDown\" />"
+      "code": "import { ChevronDownIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<ChevronDownIcon decorative={false} label=\"chevronDown\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronDown"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronDown"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronDown"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "chevronDown"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "chevronDown"
       }
     }
   ]

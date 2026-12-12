@@ -83,7 +83,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Project name",
-      "code": "<EditableTextField value={name()} label=\"Project name\" onCommit={value => { setName(value); }} />"
+      "code": "import { EditableTextField } from \"@gemologic/sheen\";\nimport { createSignal } from \"solid-js\";\n\nexport function Example() {\n  const [name, setName] = createSignal(\"North star\");\n  return (<EditableTextField value={name()} label=\"Project name\" onCommit={value => { setName(value); }} />);\n}"
     }
   ],
   "variants": []

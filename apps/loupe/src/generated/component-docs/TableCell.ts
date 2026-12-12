@@ -44,16 +44,22 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Table.tsx",
   "playground": {
     "defaults": {
-      "numeric": false
+      "numeric": true
     },
     "controlsSupported": true,
     "template": "<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody></Table>",
-    "codeInsertionOffset": 267
+    "codeInsertionOffset": 267,
+    "authored": {
+      "numeric": {
+        "start": 260,
+        "end": 267
+      }
+    }
   },
   "examples": [
     {
       "title": "Small order table",
-      "code": "<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody></Table>"
+      "code": "import { Table, TableCaption, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody></Table>);\n}"
     }
   ],
   "variants": []

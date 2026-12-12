@@ -72,7 +72,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Sidebar workspace",
-      "code": "<ThemeProvider><WorkspaceSwitcher workspace={{ label: \"Workspace\", currentId: \"alpha\", items: [{ id: \"alpha\", label: \"Alpha\" }], onChange: () => {} }} /></ThemeProvider>"
+      "code": "import { WorkspaceSwitcher } from \"@gemologic/sheen-patterns/admin\";\nimport { ThemeProvider } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ThemeProvider><WorkspaceSwitcher workspace={{ label: \"Workspace\", currentId: \"alpha\", items: [{ id: \"alpha\", label: \"Alpha\" }], onChange: () => {} }} /></ThemeProvider>);\n}"
     }
   ],
   "variants": [

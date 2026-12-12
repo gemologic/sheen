@@ -170,16 +170,23 @@ export const componentDoc = Object.freeze({
       "tone": "neutral",
       "size": "md",
       "loading": false,
-      "placement": "top"
+      "placement": "top",
+      "label": "More actions"
     },
     "controlsSupported": true,
     "template": "<IconButton label=\"More actions\"><span>⋯</span></IconButton>",
-    "codeInsertionOffset": 32
+    "codeInsertionOffset": 32,
+    "authored": {
+      "label": {
+        "start": 12,
+        "end": 32
+      }
+    }
   },
   "examples": [
     {
       "title": "More actions",
-      "code": "<IconButton label=\"More actions\"><span>⋯</span></IconButton>"
+      "code": "import { IconButton } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<IconButton label=\"More actions\"><span>⋯</span></IconButton>);\n}"
     }
   ],
   "variants": [
@@ -191,7 +198,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -202,7 +210,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -213,7 +222,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -224,7 +234,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -235,7 +246,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -246,7 +258,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -257,7 +270,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -268,7 +282,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -279,7 +294,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -290,7 +306,8 @@ export const componentDoc = Object.freeze({
         "tone": "accent",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -301,7 +318,8 @@ export const componentDoc = Object.freeze({
         "tone": "danger",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -312,7 +330,8 @@ export const componentDoc = Object.freeze({
         "tone": "success",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -323,7 +342,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "xs",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -334,7 +354,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "sm",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -345,7 +366,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -356,7 +378,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "lg",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -367,7 +390,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "top"
+        "placement": "top",
+        "label": "More actions"
       }
     },
     {
@@ -378,7 +402,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "bottom"
+        "placement": "bottom",
+        "label": "More actions"
       }
     },
     {
@@ -389,7 +414,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "left"
+        "placement": "left",
+        "label": "More actions"
       }
     },
     {
@@ -400,7 +426,8 @@ export const componentDoc = Object.freeze({
         "tone": "neutral",
         "size": "md",
         "loading": false,
-        "placement": "right"
+        "placement": "right",
+        "label": "More actions"
       }
     }
   ]

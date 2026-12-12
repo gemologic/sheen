@@ -125,29 +125,38 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/RadioGroup.tsx",
   "playground": {
     "defaults": {
-      "orientation": "vertical"
+      "orientation": "vertical",
+      "label": "Refresh cadence"
     },
     "controlsSupported": true,
     "template": "<RadioGroup label=\"Refresh cadence\" name=\"cadence\" options={[{ value: \"live\", label: \"Live\" }, { value: \"manual\", label: \"Manual\" }]} defaultValue=\"live\" />",
-    "codeInsertionOffset": 154
+    "codeInsertionOffset": 154,
+    "authored": {
+      "label": {
+        "start": 12,
+        "end": 35
+      }
+    }
   },
   "examples": [
     {
       "title": "Refresh cadence",
-      "code": "<RadioGroup label=\"Refresh cadence\" name=\"cadence\" options={[{ value: \"live\", label: \"Live\" }, { value: \"manual\", label: \"Manual\" }]} defaultValue=\"live\" />"
+      "code": "import { RadioGroup } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<RadioGroup label=\"Refresh cadence\" name=\"cadence\" options={[{ value: \"live\", label: \"Live\" }, { value: \"manual\", label: \"Manual\" }]} defaultValue=\"live\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "orientation: vertical",
       "values": {
-        "orientation": "vertical"
+        "orientation": "vertical",
+        "label": "Refresh cadence"
       }
     },
     {
       "label": "orientation: horizontal",
       "values": {
-        "orientation": "horizontal"
+        "orientation": "horizontal",
+        "label": "Refresh cadence"
       }
     }
   ]

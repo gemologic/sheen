@@ -10,7 +10,10 @@
 * { box-sizing: border-box; }
 html, body, #app { margin: 0; block-size: 100%; overflow: hidden; background: var(--sheen-color-bg); }
 
-.md-header { flex: 1 1 auto; min-inline-size: 0; padding-inline: var(--sheen-space-inline-md); }
+.md-symbol-picker.sheen-combobox { display: none; }
+.md-watchlist tr:has(a[aria-current="page"]) > td { background: var(--sheen-color-bg-selected); }
+.md-watchlist a[aria-current="page"] { color: var(--sheen-color-accent-fg); font-weight: var(--sheen-text-h4-weight); }
+.md-header { min-block-size: var(--sheen-control-h-lg); flex: 1 1 auto; min-inline-size: 0; padding-inline: var(--sheen-space-inline-md); }
 .md-zone, .md-mode { min-inline-size: 14rem; }
 .md-views { display: flex; gap: 2px; padding: 2px; border: 1px solid var(--sheen-color-border); border-radius: var(--sheen-control-radius); background: var(--sheen-color-bg-inset); }
 .md-views a { padding: var(--sheen-space-block-xs) var(--sheen-space-inline-md); border-radius: max(0px, calc(var(--sheen-control-radius) - 2px)); color: var(--sheen-color-fg-muted); font-size: var(--sheen-text-ui-sm-size); }
@@ -30,11 +33,11 @@ html, body, #app { margin: 0; block-size: 100%; overflow: hidden; background: va
 .md-panel h2, .md-panel h3 { margin: 0; font-size: var(--sheen-text-h4-size); line-height: var(--sheen-text-h4-leading); }
 .md-watchlist { grid-area: watch; }
 .md-detail { grid-area: detail; }
-.md-detail-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem); gap: var(--sheen-space-inline-md); align-items: start; min-block-size: 0; overflow: auto; }
+.md-detail-body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(20rem, 24vw, 26rem); gap: var(--sheen-space-inline-md); align-items: start; min-block-size: 0; overflow: auto; }
 .md-blotter { grid-area: blotter; }
 .md-status { grid-area: status; }
 .md-quote { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sheen-space-inline-md); font-variant-numeric: tabular-nums; color: var(--sheen-color-fg-muted); }
-.md-last { color: var(--sheen-color-fg); font-size: var(--sheen-text-h2-size); line-height: var(--sheen-text-h2-leading); font-weight: var(--sheen-text-h2-weight); letter-spacing: var(--sheen-text-stat-tracking); }
+.md-last { min-inline-size: 6ch; text-align: end; color: var(--sheen-color-fg); font-size: var(--sheen-text-h2-size); line-height: var(--sheen-text-h2-leading); font-weight: var(--sheen-text-h2-weight); letter-spacing: var(--sheen-text-stat-tracking); }
 .md-last .sheen-number-text { padding-inline: 2px; border-radius: 3px; }
 .md-book { display: grid; gap: var(--sheen-space-block-xs); min-block-size: 0; }
 .md-status-cell { display: inline-flex; align-items: center; gap: var(--sheen-space-inline-xs); }
@@ -57,6 +60,8 @@ html, body, #app { margin: 0; block-size: 100%; overflow: hidden; background: va
 .md-analysis-body { position: relative; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--sheen-space-inline-md); min-block-size: 0; }
 .md-psp-region { display: grid; grid-template-rows: auto minmax(24rem, 1fr); gap: var(--sheen-space-block-xs); margin: 0; min-inline-size: 0; min-block-size: 0; }
 .md-psp-region figcaption { font-size: var(--sheen-text-caption-size); line-height: var(--sheen-text-caption-leading); color: var(--sheen-color-fg-muted); }
+.md-analysis-body[data-state="ready"] .md-psp-region { grid-template-rows: minmax(24rem, 1fr); }
+.md-analysis-body[data-state="ready"] figcaption { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 .md-psp-slot { position: relative; min-block-size: 0; border: 1px solid var(--sheen-color-border); border-radius: var(--sheen-control-radius); background: var(--sheen-color-bg-inset); overflow: hidden; }
 .md-psp-slot > perspective-viewer { position: absolute; inset: 0; }
 .md-psp-placeholder { position: absolute; inset-block-start: 50%; inset-inline: 0; margin: 0; text-align: center; color: var(--sheen-color-fg-muted); pointer-events: none; }
@@ -141,10 +146,18 @@ perspective-viewer[theme="Sheen"], perspective-viewer [theme="Sheen"] {
   html, body, #app { block-size: auto; min-block-size: 100%; overflow: auto; }
   .md-desk { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "detail" "watch" "blotter" "status"; block-size: auto; }
   .md-watchlist, .md-blotter { min-block-size: 24rem; }
+  .md-symbol-picker.sheen-combobox { display: grid; flex: 1 1 16rem; }
+  .md-instrument h2 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .md-quote { flex-basis: 100%; }
+  .md-last { text-align: start; }
+  .md-quote > button { margin-inline-start: auto; }
   .md-analysis { block-size: auto; }
   .md-analysis-body { grid-template-columns: minmax(0, 1fr); }
   .md-analysis-body:not([data-state="ready"]) .md-psp-placeholder { position: static; order: -1; text-align: start; }
 }
 @media (width < 48rem) {
+  .md-quote { display: grid; grid-template-columns: 1fr auto auto; align-items: center; }
+  .md-quote > .md-change { grid-column: 1 / 3; }
+  .md-quote > button { grid-column: 3; }
   .md-header { row-gap: var(--sheen-space-block-xs); padding-block: var(--sheen-space-block-xs); }
 }

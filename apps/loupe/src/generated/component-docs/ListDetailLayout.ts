@@ -110,7 +110,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "URL-selected detail",
-      "code": "<AppShell label=\"Inbox\" router={router}><ListDetailLayout router={router} items={[{ id: \"one\", label: \"First\", href: \"/inbox/one\" }]} listLabel=\"Messages\" detailLabel=\"Message\" listHref=\"/inbox\" backLabel=\"Back to messages\" detail={<article>First message</article>} /></AppShell>"
+      "code": "import { AppShell, ListDetailLayout } from \"@gemologic/sheen-patterns\";\n\nexport function Example() {\n  const router = { location: () => ({ pathname: \"/inbox/one\", search: \"\", hash: \"\" }), navigate: () => {}, block: () => () => {} };\n  return (<AppShell label=\"Inbox\" router={router}><ListDetailLayout router={router} items={[{ id: \"one\", label: \"First\", href: \"/inbox/one\" }]} listLabel=\"Messages\" detailLabel=\"Message\" listHref=\"/inbox\" backLabel=\"Back to messages\" detail={<article>First message</article>} /></AppShell>);\n}"
     }
   ],
   "variants": []

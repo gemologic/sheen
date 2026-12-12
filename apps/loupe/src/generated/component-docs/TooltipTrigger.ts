@@ -103,15 +103,15 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Existing button",
-      "code": "<TooltipTrigger content=\"Archive the selected rows\">{trigger => <Button {...trigger} variant=\"outline\">Archive</Button>}</TooltipTrigger>"
+      "code": "import { Button, TooltipTrigger } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<TooltipTrigger content=\"Archive the selected rows\">{trigger => <Button {...trigger} variant=\"outline\">Archive</Button>}</TooltipTrigger>);\n}"
     },
     {
       "title": "Native element",
-      "code": "<TooltipTrigger content=\"Copied values stay local\" shortcut=\"mod+c\">{trigger => <button type=\"button\" {...trigger}>Copy</button>}</TooltipTrigger>"
+      "code": "import { TooltipTrigger } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<TooltipTrigger content=\"Copied values stay local\" shortcut=\"mod+c\">{trigger => <button type=\"button\" {...trigger}>Copy</button>}</TooltipTrigger>);\n}"
     },
     {
       "title": "Switch or checkbox",
-      "code": "<TooltipTrigger content=\"Allows destructive actions for this session\">{trigger => <Switch label=\"Danger mode\" inputRef={trigger.ref} aria-describedby={trigger[\"aria-describedby\"]} />}</TooltipTrigger>"
+      "code": "import { TooltipTrigger, Switch } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<TooltipTrigger content=\"Allows destructive actions for this session\">{trigger => <Switch label=\"Danger mode\" inputRef={trigger.ref} aria-describedby={trigger[\"aria-describedby\"]} />}</TooltipTrigger>);\n}"
     }
   ],
   "variants": [

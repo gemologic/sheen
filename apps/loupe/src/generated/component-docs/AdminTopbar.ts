@@ -63,7 +63,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Application controls",
-      "code": "<AdminTopbar start={<strong>Northstar</strong>} center={<span>Orders</span>} end={<button type=\"button\">Create</button>} />"
+      "code": "import { AdminTopbar } from \"@gemologic/sheen-patterns/admin\";\n\nexport function Example() {\n  return (<AdminTopbar start={<strong>Northstar</strong>} center={<span>Orders</span>} end={<button type=\"button\">Create</button>} />);\n}"
     }
   ],
   "variants": []

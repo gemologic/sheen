@@ -60,7 +60,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Constrained activity pane",
-      "code": "<ScrollArea label=\"Activity\" style={{ height: \"12rem\" }}><p>Activity content</p></ScrollArea>"
+      "code": "import { ScrollArea } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ScrollArea label=\"Activity\" style={{ height: \"12rem\" }}><p>Activity content</p></ScrollArea>);\n}"
     }
   ],
   "variants": []

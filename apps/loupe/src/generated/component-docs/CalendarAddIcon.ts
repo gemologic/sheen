@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/calendar-add.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "calendarAdd"
     },
     "controlsSupported": true,
     "template": "<CalendarAddIcon decorative={false} label=\"calendarAdd\" />",
-    "codeInsertionOffset": 56
+    "codeInsertionOffset": 56,
+    "authored": {
+      "decorative": {
+        "start": 17,
+        "end": 35
+      },
+      "label": {
+        "start": 36,
+        "end": 55
+      }
+    }
   },
   "examples": [
     {
       "title": "calendarAdd action",
-      "code": "<CalendarAddIcon decorative={false} label=\"calendarAdd\" />"
+      "code": "import { CalendarAddIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<CalendarAddIcon decorative={false} label=\"calendarAdd\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendarAdd"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendarAdd"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendarAdd"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendarAdd"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "calendarAdd"
       }
     }
   ]

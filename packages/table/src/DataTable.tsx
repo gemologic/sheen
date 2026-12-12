@@ -516,6 +516,8 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
   const searchableDefinitionById = new Map(searchableDefinitions.map(column => [column.id, column]));
   const searchOptions = resolveSearchOptions(props.search, searchableDefinitions.length);
   const mobileLayout = resolveMobileLayout(props.mobileLayout);
+  const mobileQuery = Boolean(mobileLayout && searchOptions?.exactMatch && props.filterBar);
+  const [filtersOpen, setFiltersOpen] = createSignal(false);
   if (mobileLayout?.titleColumn && !definitions.some(column => column.id === mobileLayout.titleColumn)) throw new Error(`Unknown mobileLayout title column: ${mobileLayout.titleColumn}`);
   const initialState = initialTableState(props);
   const cursorMode = cursorPagination(initialState.pagination);
@@ -634,6 +636,7 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
   const busy = (): boolean => searchScheduled() || (serverSnapshot()?.pending ?? false);
   const pending = (): boolean => busy() || searchDraft() !== acceptedState().search || Boolean(acceptedAvailable() && serverSnapshot()?.requested);
   const previous = (): boolean => pending() && acceptedAvailable();
+  const showPrevious = (): boolean => previous() && (Boolean(server) || refreshVisible());
   const error = (): unknown => serverSnapshot()?.error;
 
   onMount(() => {
@@ -1624,7 +1627,15 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
     focusRow(next);
   }
   function handleRowClick(event: MouseEvent, row: DisplayRow<Row>): void {
-    if (!selection || pending() || row.kind !== "data" || !(event.target instanceof Element) || event.target.closest("button, input, select, textarea, a, [data-sheen-selection-control]")) return;
+    if (pending() || row.kind !== "data" || !(event.target instanceof Element) || event.target.closest("button, input, select, textarea, a, [data-sheen-selection-control]")) return;
+    if (!selection) {
+      if (event.currentTarget instanceof HTMLElement && event.currentTarget.hasAttribute("data-mobile-row-key")
+        && props.onRowActivate && !event.target.closest("[data-editable], [contenteditable], [role=button], label")) {
+        event.currentTarget.focus({ preventScroll: true });
+        props.onRowActivate(row.row.value());
+      }
+      return;
+    }
     if (event.shiftKey) changeRowSelection(row.row.id, true, true);
     else if (event.ctrlKey || event.metaKey) changeRowSelection(row.row.id, !rowSelected(row.row.id), false);
     else {
@@ -1904,13 +1915,17 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
       </dl></Show>
     </>;
   }
-  return <section ref={root} class={className()} data-variant={variant()} data-sheen-density={density()} data-mobile-layout={mobileLayout ? "" : undefined} data-variable-height={props.variableRowHeight ? "" : undefined} data-selection={selection ? "multiple" : undefined} data-pending={busy() ? "" : undefined} data-previous-results={previous() ? "" : undefined} aria-busy={busy() || undefined} style={{ "--sheen-data-table-initial-viewport-height": `${initialViewportHeight}px`, ...(props.rowHeight === undefined ? {} : { "--sheen-table-row-h": props.rowHeight }) }}>
+  return <section ref={root} class={className()} data-variant={variant()} data-sheen-density={density()} data-mobile-layout={mobileLayout ? "" : undefined} data-mobile-query={mobileQuery ? filtersOpen() ? "open" : "closed" : undefined} data-variable-height={props.variableRowHeight ? "" : undefined} data-selection={selection ? "multiple" : undefined} data-pending={busy() ? "" : undefined} data-previous-results={previous() ? "" : undefined} data-show-previous={showPrevious() ? "" : undefined} aria-busy={busy() || undefined} style={{ "--sheen-data-table-initial-viewport-height": `${initialViewportHeight}px`, ...(props.rowHeight === undefined ? {} : { "--sheen-table-row-h": props.rowHeight }) }}>
     <Show when={acceptedAvailable() ? error() : null}>{value => <div class="sheen-data-table-error" role="alert"><span>{errorMessage(value())}</span><Button onClick={retry}>{messages().retry}</Button></div>}</Show>
     <Show when={exportError()}><div class="sheen-data-table-error" role="alert"><span>{messages().exportFailed}</span><Show when={serverExports}><Button onClick={retryExport}>{messages().retryExport}</Button></Show></div></Show>
-    <DataTableToolbar label={messages().tableControls.replace("{caption}", props.caption)} result={resultCount()} resultPrevious={previous() ? messages().previousResults : undefined} actions={toolbarActions()}
+    <DataTableToolbar label={messages().tableControls.replace("{caption}", props.caption)} result={resultCount()} resultPrevious={showPrevious() ? messages().previousResults : undefined} actions={toolbarActions()}
       query={searchOptions || queryExtensions.some(query => query.visible()) || columnSummaries().length > 0 ? <>
         <Show when={searchOptions}><div class="sheen-data-table-search-field" data-search-mode={searchMode()}><SearchInput class="sheen-data-table-search" label={searchLabel()} placeholder={searchPlaceholder()} value={searchDraft()} shortcut={searchShortcut()} aria-busy={busy() || undefined}
           onValueChange={updateSearchDraft} onCompositionStart={startSearchComposition} onCompositionEnd={event => finishSearchComposition(event.currentTarget.value)} />
+          <Show when={mobileQuery}><div class="sheen-data-table-query-tools">
+            <Button size="sm" aria-expanded={filtersOpen()} onClick={() => setFiltersOpen(value => !value)}>{messages().filters}</Button>
+            <Show when={mobileSortItems().length > 0}><DropdownMenu trigger={messages().sort} items={mobileSortItems()} disabled={pending()} /></Show>
+          </div></Show>
           <Show when={searchOptions?.exactMatch}><DropdownMenu class="sheen-data-table-search-mode-menu" trigger={<span>{searchMode() === "exact" ? messages().searchExact : messages().searchRanked}</span>}
             triggerLabel={`${messages().searchMatchMode}: ${searchMode() === "exact" ? messages().searchExact : messages().searchRanked}`} items={searchModeItems()} disabled={pending()} /></Show>
         </div></Show>
@@ -2070,12 +2085,12 @@ export function renderDataTable<Row extends object>(props: DataTableInternalProp
           <Show when={bodyState() === "no-results"}><EmptyState kind="no-results"><Button onClick={clearQuery}>{clearQueryLabel()}</Button></EmptyState></Show>
           <Show when={bodyState() === "empty"}><EmptyState kind="empty" /></Show>
         </div>}>
-          <Show when={Boolean(selection || mobileSortItems().length)}><div class="sheen-data-table-mobile-controls">
+          <Show when={Boolean(selection || (!mobileQuery && mobileSortItems().length))}><div class="sheen-data-table-mobile-controls">
             <Show when={selection}><Checkbox data-sheen-selection-control="" class="sheen-data-table-selection-control" label={messages().selectPage}
               checked={mobileDataRows().length > 0 && mobileSelectedCount() === mobileDataRows().length}
               indeterminate={mobileSelectedCount() > 0 && mobileSelectedCount() < mobileDataRows().length}
               disabled={pending() || mobileDataRows().length === 0} onCheckedChange={selectMobileRows} /></Show>
-            <Show when={mobileSortItems().length > 0}><DropdownMenu trigger={messages().sort} items={mobileSortItems()} disabled={pending()} /></Show>
+            <Show when={!mobileQuery && mobileSortItems().length > 0}><DropdownMenu trigger={messages().sort} items={mobileSortItems()} disabled={pending()} /></Show>
           </div></Show>
           <div class="sheen-data-table-mobile-list" role="list" aria-label={messages().cardView.replaceAll("{caption}", props.caption)}>
             <Index each={mobileRows()}>{row => {

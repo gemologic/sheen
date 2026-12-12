@@ -40,7 +40,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Small order table",
-      "code": "<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody></Table>"
+      "code": "import { Table, TableCaption, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Table><TableCaption>Orders</TableCaption><TableHead><TableRow><TableHeaderCell>Symbol</TableHeaderCell><TableHeaderCell numeric>Quantity</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableHeaderCell scope=\"row\">BTC</TableHeaderCell><TableCell numeric>1.25</TableCell></TableRow></TableBody></Table>);\n}"
     }
   ],
   "variants": []

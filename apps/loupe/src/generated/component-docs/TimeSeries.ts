@@ -180,7 +180,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "API latency",
-      "code": "<TimeSeries label=\"API latency\" summary=\"Latency declined; one p99 sample is missing.\" xLabel=\"Time\" series={latencySeries} data={latencyData} x={{ type: \"time\", tz: \"UTC\" }} y={{ format: \"duration\" }} height={220} legend=\"inline\" />"
+      "code": "import { TimeSeries, defineSeries } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  const latencySeries = defineSeries([{ key: 'p50', label: 'p50', color: 'chart-1' }, { key: 'p99', label: 'p99', color: 'chart-3' }]);\n  const latencyData = { t: new Float64Array([1704067200000, 1704067260000, 1704067320000]), p50: new Float64Array([18, 16, 15]), p99: new Float64Array([42, Number.NaN, 34]) };\n  return (<TimeSeries label=\"API latency\" summary=\"Latency declined; one p99 sample is missing.\" xLabel=\"Time\" series={latencySeries} data={latencyData} x={{ type: \"time\", tz: \"UTC\" }} y={{ format: \"duration\" }} height={220} legend=\"inline\" />);\n}"
     }
   ],
   "variants": []

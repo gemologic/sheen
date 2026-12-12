@@ -102,16 +102,28 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "headingLevel": 1,
-      "align": "start"
+      "align": "start",
+      "eyebrow": "Now in beta",
+      "title": "Ship calm, dense interfaces faster"
     },
     "controlsSupported": true,
     "template": "<Hero eyebrow=\"Now in beta\" title=\"Ship calm, dense interfaces faster\" lead={<p>Accessible SolidJS components with server-complete markup.</p>} actions={<><Link href=\"/start\" variant=\"button\">Get started</Link><Link href=\"/docs\">Read the docs</Link></>} />",
-    "codeInsertionOffset": 254
+    "codeInsertionOffset": 254,
+    "authored": {
+      "eyebrow": {
+        "start": 6,
+        "end": 27
+      },
+      "title": {
+        "start": 28,
+        "end": 70
+      }
+    }
   },
   "examples": [
     {
       "title": "Product hero",
-      "code": "<Hero eyebrow=\"Now in beta\" title=\"Ship calm, dense interfaces faster\" lead={<p>Accessible SolidJS components with server-complete markup.</p>} actions={<><Link href=\"/start\" variant=\"button\">Get started</Link><Link href=\"/docs\">Read the docs</Link></>} />"
+      "code": "import { Hero } from \"@gemologic/sheen-patterns/marketing\";\nimport { Link } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Hero eyebrow=\"Now in beta\" title=\"Ship calm, dense interfaces faster\" lead={<p>Accessible SolidJS components with server-complete markup.</p>} actions={<><Link href=\"/start\" variant=\"button\">Get started</Link><Link href=\"/docs\">Read the docs</Link></>} />);\n}"
     }
   ],
   "variants": [
@@ -119,28 +131,36 @@ export const componentDoc = Object.freeze({
       "label": "headingLevel: 1",
       "values": {
         "headingLevel": 1,
-        "align": "start"
+        "align": "start",
+        "eyebrow": "Now in beta",
+        "title": "Ship calm, dense interfaces faster"
       }
     },
     {
       "label": "headingLevel: 2",
       "values": {
         "headingLevel": 2,
-        "align": "start"
+        "align": "start",
+        "eyebrow": "Now in beta",
+        "title": "Ship calm, dense interfaces faster"
       }
     },
     {
       "label": "align: start",
       "values": {
         "headingLevel": 1,
-        "align": "start"
+        "align": "start",
+        "eyebrow": "Now in beta",
+        "title": "Ship calm, dense interfaces faster"
       }
     },
     {
       "label": "align: center",
       "values": {
         "headingLevel": 1,
-        "align": "center"
+        "align": "center",
+        "eyebrow": "Now in beta",
+        "title": "Ship calm, dense interfaces faster"
       }
     }
   ]

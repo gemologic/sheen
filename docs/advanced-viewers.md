@@ -13,6 +13,8 @@ All three render complete deterministic headers during SSR and only the first vi
 
 Search is a 100 ms line filter. It keeps the accepted source untouched, resets the viewport to the first match, and announces matching versus total lines. Copy always uses the complete accepted snapshot, not only the realized or filtered window. Clipboard failures are exposed through `onCopyError`; raw error text is never rendered.
 
+The view switcher defaults to `unified`. Set `defaultLayout="side-by-side"` or `defaultLayout="top-bottom"` for two aligned panes. Vertical scrolling follows both revisions, horizontal scrolling stays local, and search retains a pair when either side matches. Copy always exports the complete unified diff. Use `layout` with `onLayoutChange` to control the choice, or `layout` alone to lock it.
+
 `DiffViewer` uses an exact LCS line diff for ordinary files. Pathological inputs switch to a linear positional diff once the comparison would exceed 250,000 matrix cells, avoiding quadratic memory growth. Added and removed lines have `+`/`-` prefixes and explicit accessible labels, so color is supplementary.
 
 `LogViewer` accepts structured entries with stable IDs, app-owned timestamp strings, explicit levels, messages, and optional details. It does no transport, redaction, or persistence. Applications must remove secrets and sensitive command lines before values reach the browser.

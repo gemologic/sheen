@@ -73,13 +73,13 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {},
     "controlsSupported": false,
-    "template": "<ContextMenu as=\"div\" items={[{ kind: \"action\", id: \"open\", label: \"Open\", onSelect: () => {} }]}>Account A</ContextMenu>",
-    "codeInsertionOffset": 97
+    "template": "<ContextMenu as=\"div\" items={[{ kind: \"action\", id: \"open\", label: \"Open\", onSelect: () => setOpened(true) }]}><Surface bordered padding=\"md\"><Button onClick={() => setOpened(true)}>Open account A</Button><p role=\"status\">{opened() ? \"Account A opened\" : \"Right-click or press Shift+F10 for actions.\"}</p></Surface></ContextMenu>",
+    "codeInsertionOffset": 110
   },
   "examples": [
     {
       "title": "Row actions",
-      "code": "<ContextMenu as=\"div\" items={[{ kind: \"action\", id: \"open\", label: \"Open\", onSelect: () => {} }]}>Account A</ContextMenu>"
+      "code": "import { Button, ContextMenu, Surface } from \"@gemologic/sheen\";\nimport { createSignal } from \"solid-js\";\n\nexport function Example() {\n  const [opened, setOpened] = createSignal(false);\n  return (<ContextMenu as=\"div\" items={[{ kind: \"action\", id: \"open\", label: \"Open\", onSelect: () => setOpened(true) }]}><Surface bordered padding=\"md\"><Button onClick={() => setOpened(true)}>Open account A</Button><p role=\"status\">{opened() ? \"Account A opened\" : \"Right-click or press Shift+F10 for actions.\"}</p></Surface></ContextMenu>);\n}"
     }
   ],
   "variants": []

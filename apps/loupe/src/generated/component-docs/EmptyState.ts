@@ -65,29 +65,42 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/EmptyState.tsx",
   "playground": {
     "defaults": {
-      "kind": "empty"
+      "kind": "no-results",
+      "description": "Try a different symbol."
     },
     "controlsSupported": true,
     "template": "<EmptyState kind=\"no-results\" description=\"Try a different symbol.\"><Button onClick={() => {}}>Clear filters</Button></EmptyState>",
-    "codeInsertionOffset": 67
+    "codeInsertionOffset": 67,
+    "authored": {
+      "kind": {
+        "start": 12,
+        "end": 29
+      },
+      "description": {
+        "start": 30,
+        "end": 67
+      }
+    }
   },
   "examples": [
     {
       "title": "No filter matches",
-      "code": "<EmptyState kind=\"no-results\" description=\"Try a different symbol.\"><Button onClick={() => {}}>Clear filters</Button></EmptyState>"
+      "code": "import { Button, EmptyState } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<EmptyState kind=\"no-results\" description=\"Try a different symbol.\"><Button onClick={() => {}}>Clear filters</Button></EmptyState>);\n}"
     }
   ],
   "variants": [
     {
       "label": "kind: empty",
       "values": {
-        "kind": "empty"
+        "kind": "empty",
+        "description": "Try a different symbol."
       }
     },
     {
       "label": "kind: no-results",
       "values": {
-        "kind": "no-results"
+        "kind": "no-results",
+        "description": "Try a different symbol."
       }
     }
   ]

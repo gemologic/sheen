@@ -5,8 +5,27 @@ export const componentDoc = Object.freeze({
   "name": "DiffViewer",
   "package": "@gemologic/sheen-code",
   "category": "content",
-  "summary": "Shows a searchable, copyable unified line diff with bounded computation and virtualized large-content DOM.",
+  "summary": "Compares revisions in unified, side-by-side or top/bottom views with bounded computation and virtualized large-content DOM.",
   "props": [
+    {
+      "name": "layout",
+      "description": "Controlled layout. Omit onLayoutChange to lock this view.",
+      "type": "DiffLayout",
+      "required": false
+    },
+    {
+      "name": "defaultLayout",
+      "description": "Initial layout for the built-in view switcher.",
+      "type": "DiffLayout",
+      "required": false,
+      "default": "unified"
+    },
+    {
+      "name": "onLayoutChange",
+      "description": "Receives unified, side-by-side or top-bottom layout selections.",
+      "type": "(layout: DiffLayout) => void",
+      "required": false
+    },
     {
       "name": "oldText",
       "description": "Complete accepted source before the change.",
@@ -27,14 +46,14 @@ export const componentDoc = Object.freeze({
     },
     {
       "name": "oldLabel",
-      "description": "Label used by the copied unified diff header.",
+      "description": "Before pane and unified diff header.",
       "type": "string",
       "required": false,
       "default": "Before"
     },
     {
       "name": "newLabel",
-      "description": "Label used by the copied unified diff header.",
+      "description": "After pane and unified diff header.",
       "type": "string",
       "required": false,
       "default": "After"
@@ -113,7 +132,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Configuration change",
-      "code": "<DiffViewer oldText={before} newText={after} label=\"Configuration changes\" oldLabel=\"before.toml\" newLabel=\"after.toml\" />"
+      "code": "import { DiffViewer } from \"@gemologic/sheen-code\";\n\nexport function Example() {\n  const before = \"[server]\\nport = 80\\nhost = localhost\";\n  const after = \"[server]\\nport = 443\\ntls = true\\nhost = localhost\";\n  return (<DiffViewer oldText={before} newText={after} label=\"Configuration changes\" oldLabel=\"before.toml\" newLabel=\"after.toml\" />);\n}"
     }
   ],
   "variants": []

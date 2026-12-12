@@ -35,7 +35,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Code example",
-      "code": "<Code>workspace.id</Code>"
+      "code": "import { Code } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Code>workspace.id</Code>);\n}"
     }
   ],
   "variants": []

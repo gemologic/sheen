@@ -60,15 +60,23 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/Glyph.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "name": "close"
+    },
     "controlsSupported": true,
     "template": "<Button variant=\"ghost\" aria-label=\"Close\"><Glyph name=\"close\" /></Button>",
-    "codeInsertionOffset": 63
+    "codeInsertionOffset": 63,
+    "authored": {
+      "name": {
+        "start": 50,
+        "end": 62
+      }
+    }
   },
   "examples": [
     {
       "title": "Icon-only close button",
-      "code": "<Button variant=\"ghost\" aria-label=\"Close\"><Glyph name=\"close\" /></Button>"
+      "code": "import { Button, Glyph } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Button variant=\"ghost\" aria-label=\"Close\"><Glyph name=\"close\" /></Button>);\n}"
     }
   ],
   "variants": [

@@ -25,9 +25,9 @@ Phone paging never changes the data contract.
 
 ## Equivalent interaction
 
-The card view keeps the shared filter and column toolbar and adds a Sort menu for visible sortable columns. A page-level checkbox selects only the displayed card page. Each data card uses the same selection state, field/cell renderer, optional editor controller, Enter activation, and action model as its table row. Actions have a visible per-card overflow button, so a touch-only gesture is never the sole route. Phone cards do not replace the native long-press context menu.
+The card view keeps the shared filter and column toolbar and adds a Sort menu for visible sortable columns. When search supports exact matches and the filter bar is enabled, Filters opens the matching mode and filter controls beside the search field. Applied filters and exact mode remain visible when you close Filters. A page-level checkbox selects only the displayed card page. Each data card uses the same selection state, field/cell renderer, optional editor controller, Enter activation, and action model as its table row. Actions have a visible per-card overflow button, so a touch-only gesture is never the sole route. Phone cards do not replace the native long-press context menu.
 
-Arrow Up/Down plus Home/End move among cards. Space changes selection, Enter activates data rows, and grouped or hierarchical cards preserve their expansion controls. The selection action bar reserves a phone safe area so it cannot cover local Pagination.
+Tapping a non-selectable data card with `onRowActivate` opens the record. Embedded controls and editors keep their own actions. With selection enabled, tapping the card still selects it. Arrow Up/Down plus Home/End move among cards. Space changes selection, Enter activates data rows, and grouped or hierarchical cards preserve their expansion controls. The selection action bar reserves a phone safe area so it cannot cover local Pagination.
 
 ## Hydration and refresh
 

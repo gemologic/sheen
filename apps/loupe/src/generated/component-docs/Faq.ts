@@ -114,16 +114,23 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "multiple": true,
-      "headingLevel": 2
+      "headingLevel": 2,
+      "title": "Questions"
     },
     "controlsSupported": true,
     "template": "<Faq title=\"Questions\" items={[{ id: \"license\", question: \"What license is Sheen under?\", answer: <p>MIT.</p> }, { id: \"ssr\", question: \"Does it render on the server?\", answer: <p>Yes, every component renders complete server markup.</p> }]} />",
-    "codeInsertionOffset": 241
+    "codeInsertionOffset": 241,
+    "authored": {
+      "title": {
+        "start": 5,
+        "end": 22
+      }
+    }
   },
   "examples": [
     {
       "title": "Common questions",
-      "code": "<Faq title=\"Questions\" items={[{ id: \"license\", question: \"What license is Sheen under?\", answer: <p>MIT.</p> }, { id: \"ssr\", question: \"Does it render on the server?\", answer: <p>Yes, every component renders complete server markup.</p> }]} />"
+      "code": "import { Faq } from \"@gemologic/sheen-patterns/marketing\";\n\nexport function Example() {\n  return (<Faq title=\"Questions\" items={[{ id: \"license\", question: \"What license is Sheen under?\", answer: <p>MIT.</p> }, { id: \"ssr\", question: \"Does it render on the server?\", answer: <p>Yes, every component renders complete server markup.</p> }]} />);\n}"
     }
   ],
   "variants": [
@@ -131,28 +138,32 @@ export const componentDoc = Object.freeze({
       "label": "headingLevel: 2",
       "values": {
         "multiple": true,
-        "headingLevel": 2
+        "headingLevel": 2,
+        "title": "Questions"
       }
     },
     {
       "label": "headingLevel: 3",
       "values": {
         "multiple": true,
-        "headingLevel": 3
+        "headingLevel": 3,
+        "title": "Questions"
       }
     },
     {
       "label": "headingLevel: 4",
       "values": {
         "multiple": true,
-        "headingLevel": 4
+        "headingLevel": 4,
+        "title": "Questions"
       }
     },
     {
       "label": "headingLevel: 5",
       "values": {
         "multiple": true,
-        "headingLevel": 5
+        "headingLevel": 5,
+        "title": "Questions"
       }
     }
   ]

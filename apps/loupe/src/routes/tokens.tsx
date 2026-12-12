@@ -1,3 +1,4 @@
+import { Title } from "@solidjs/meta";
 import { For, Show, Switch as MatchSwitch, Match, createMemo, createSignal } from "solid-js";
 import { Badge, Button, Heading, Link, SearchInput, SegmentedControl, Select, Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow, Text, useTheme } from "@gemologic/sheen";
 import type { SelectOption } from "@gemologic/sheen";
@@ -81,6 +82,7 @@ export default function TokenExplorer() {
     setTokenLimit(initialTokenLimit);
   };
   return <main class="loupe-token-explorer">
+    <Title>Token explorer · Sheen</Title>
     <header class="loupe-token-explorer-heading">
       <div><span class="loupe-eyebrow">Theme diagnostics</span><Heading level={1}>Token explorer</Heading><Text tone="muted">Inspect the live design-system contract: resolved values, component consumers, accessibility diagnostics, and chart behavior under the active theme.</Text></div>
       <Link href="/theme-editor" variant="button" class="loupe-token-editor-link">Open theme editor</Link>

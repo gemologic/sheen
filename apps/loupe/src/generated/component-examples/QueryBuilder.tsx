@@ -16,6 +16,7 @@ function Playground(props: { readonly values: Readonly<Record<string, Playground
 ] satisfies readonly QueryBuilderColumn[];
 const [filter, setFilter] = createSignal<FilterNode>({ kind: "and", children: [
   { kind: "text", column: "name", operator: "contains", value: "Acme", caseSensitive: false },
+  { kind: "enum", column: "status", operator: "in", values: ["active"] },
 ] });
       const value0 = currentValues["label"];
       const controlled0 = typeof value0 === "string" ? value0 : undefined;
@@ -37,6 +38,7 @@ const examples = [
 ] satisfies readonly QueryBuilderColumn[];
 const [filter, setFilter] = createSignal<FilterNode>({ kind: "and", children: [
   { kind: "text", column: "name", operator: "contains", value: "Acme", caseSensitive: false },
+  { kind: "enum", column: "status", operator: "in", values: ["active"] },
 ] });
     return (<QueryBuilder columns={queryColumns} value={filter()} onChange={setFilter} label="Account query" />);
   }

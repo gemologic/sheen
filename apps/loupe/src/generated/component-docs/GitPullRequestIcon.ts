@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/git-pull-request.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "gitPullRequest"
     },
     "controlsSupported": true,
     "template": "<GitPullRequestIcon decorative={false} label=\"gitPullRequest\" />",
-    "codeInsertionOffset": 62
+    "codeInsertionOffset": 62,
+    "authored": {
+      "decorative": {
+        "start": 20,
+        "end": 38
+      },
+      "label": {
+        "start": 39,
+        "end": 61
+      }
+    }
   },
   "examples": [
     {
       "title": "gitPullRequest action",
-      "code": "<GitPullRequestIcon decorative={false} label=\"gitPullRequest\" />"
+      "code": "import { GitPullRequestIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<GitPullRequestIcon decorative={false} label=\"gitPullRequest\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "gitPullRequest"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "gitPullRequest"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "gitPullRequest"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "gitPullRequest"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "gitPullRequest"
       }
     }
   ]

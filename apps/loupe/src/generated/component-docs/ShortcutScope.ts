@@ -35,13 +35,13 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {},
     "controlsSupported": false,
-    "template": "<ShortcutProvider development={true}><ShortcutScope scope=\"inspector\"><Button>Inspect</Button></ShortcutScope></ShortcutProvider>",
-    "codeInsertionOffset": 69
+    "template": "<ShortcutProvider platform=\"other\" development><ShortcutScope scope=\"inspector\"><Stack gap=\"sm\"><Button shortcut={{ keys: \"alt+i\", scope: \"inspector\", label: \"Inspect\", group: \"Navigation\" }} onClick={() => setCount(value => value + 1)}>Inspect <Kbd>ALT+I</Kbd></Button><Text>Focus the button and press ALT+I.</Text><output>Activations: {count()}</output></Stack></ShortcutScope></ShortcutProvider>",
+    "codeInsertionOffset": 79
   },
   "examples": [
     {
       "title": "Inspector pane",
-      "code": "<ShortcutProvider development={true}><ShortcutScope scope=\"inspector\"><Button>Inspect</Button></ShortcutScope></ShortcutProvider>"
+      "code": "import { Button, ShortcutProvider, ShortcutScope, Stack, Text, Kbd } from \"@gemologic/sheen\";\nimport { createSignal } from \"solid-js\";\n\nexport function Example() {\n  const [count, setCount] = createSignal(0);\n  return (<ShortcutProvider platform=\"other\" development><ShortcutScope scope=\"inspector\"><Stack gap=\"sm\"><Button shortcut={{ keys: \"alt+i\", scope: \"inspector\", label: \"Inspect\", group: \"Navigation\" }} onClick={() => setCount(value => value + 1)}>Inspect <Kbd>ALT+I</Kbd></Button><Text>Focus the button and press ALT+I.</Text><output>Activations: {count()}</output></Stack></ShortcutScope></ShortcutProvider>);\n}"
     }
   ],
   "variants": []

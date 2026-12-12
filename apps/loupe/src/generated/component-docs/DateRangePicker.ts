@@ -168,7 +168,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Report window",
-      "code": "<DateRangePicker label=\"Report window\" name=\"window\" defaultValue={createDateRange(createCalendarDate(2026, 9, 1), createCalendarDate(2026, 9, 8))} />"
+      "code": "import { DateRangePicker, createCalendarDate, createDateRange } from \"@gemologic/sheen-date\";\n\nexport function Example() {\n  return (<DateRangePicker label=\"Report window\" name=\"window\" defaultValue={createDateRange(createCalendarDate(2026, 9, 1), createCalendarDate(2026, 9, 8))} />);\n}"
     }
   ],
   "variants": []

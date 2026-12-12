@@ -154,12 +154,18 @@ export const componentDoc = Object.freeze({
     },
     "controlsSupported": true,
     "template": "<BarChart label=\"Regional revenue\" summary=\"West leads; South lacks a prior-period value.\" categoryLabel=\"Region\" valueLabel=\"Revenue\" series={revenueSeries} data={revenueData} y={{ format: \"number\" }} height={260} arrangement=\"grouped\" />",
-    "codeInsertionOffset": 237
+    "codeInsertionOffset": 237,
+    "authored": {
+      "arrangement": {
+        "start": 215,
+        "end": 236
+      }
+    }
   },
   "examples": [
     {
       "title": "Revenue by region",
-      "code": "<BarChart label=\"Regional revenue\" summary=\"West leads; South lacks a prior-period value.\" categoryLabel=\"Region\" valueLabel=\"Revenue\" series={revenueSeries} data={revenueData} y={{ format: \"number\" }} height={260} arrangement=\"grouped\" />"
+      "code": "import { BarChart, defineSeries } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  const revenueSeries = defineSeries([{ key: 'current', label: 'Current', color: 'chart-1' }, { key: 'previous', label: 'Previous', color: 'chart-3' }]);\n  const revenueData = { categories: ['North', 'South', 'West'], values: { current: new Float64Array([42, 36, 51]), previous: new Float64Array([38, Number.NaN, 46]) } };\n  return (<BarChart label=\"Regional revenue\" summary=\"West leads; South lacks a prior-period value.\" categoryLabel=\"Region\" valueLabel=\"Revenue\" series={revenueSeries} data={revenueData} y={{ format: \"number\" }} height={260} arrangement=\"grouped\" />);\n}"
     }
   ],
   "variants": [

@@ -144,15 +144,23 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/NumberField.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Budget"
+    },
     "controlsSupported": true,
     "template": "<NumberField label=\"Budget\" defaultValue={1250.5} min={0} step={0.5} formatOptions={{ style: \"currency\", currency: \"USD\" }} name=\"budget\" />",
-    "codeInsertionOffset": 138
+    "codeInsertionOffset": 138,
+    "authored": {
+      "label": {
+        "start": 13,
+        "end": 27
+      }
+    }
   },
   "examples": [
     {
       "title": "Localized amount",
-      "code": "<NumberField label=\"Budget\" defaultValue={1250.5} min={0} step={0.5} formatOptions={{ style: \"currency\", currency: \"USD\" }} name=\"budget\" />"
+      "code": "import { NumberField } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<NumberField label=\"Budget\" defaultValue={1250.5} min={0} step={0.5} formatOptions={{ style: \"currency\", currency: \"USD\" }} name=\"budget\" />);\n}"
     }
   ],
   "variants": []

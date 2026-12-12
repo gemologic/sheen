@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/cloud-upload.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "cloudUpload"
     },
     "controlsSupported": true,
     "template": "<CloudUploadIcon decorative={false} label=\"cloudUpload\" />",
-    "codeInsertionOffset": 56
+    "codeInsertionOffset": 56,
+    "authored": {
+      "decorative": {
+        "start": 17,
+        "end": 35
+      },
+      "label": {
+        "start": 36,
+        "end": 55
+      }
+    }
   },
   "examples": [
     {
       "title": "cloudUpload action",
-      "code": "<CloudUploadIcon decorative={false} label=\"cloudUpload\" />"
+      "code": "import { CloudUploadIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<CloudUploadIcon decorative={false} label=\"cloudUpload\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "cloudUpload"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "cloudUpload"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "cloudUpload"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "cloudUpload"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "cloudUpload"
       }
     }
   ]

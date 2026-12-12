@@ -100,15 +100,28 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/List.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "title": "Checkout latency",
+      "href": "/incidents/42"
+    },
     "controlsSupported": true,
     "template": "<List label=\"Incidents\"><ListItem title=\"Checkout latency\" description=\"Opened 12 minutes ago\" href=\"/incidents/42\" /></List>",
-    "codeInsertionOffset": 116
+    "codeInsertionOffset": 116,
+    "authored": {
+      "title": {
+        "start": 34,
+        "end": 58
+      },
+      "href": {
+        "start": 95,
+        "end": 115
+      }
+    }
   },
   "examples": [
     {
       "title": "Linked row",
-      "code": "<List label=\"Incidents\"><ListItem title=\"Checkout latency\" description=\"Opened 12 minutes ago\" href=\"/incidents/42\" /></List>"
+      "code": "import { List, ListItem } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<List label=\"Incidents\"><ListItem title=\"Checkout latency\" description=\"Opened 12 minutes ago\" href=\"/incidents/42\" /></List>);\n}"
     }
   ],
   "variants": []

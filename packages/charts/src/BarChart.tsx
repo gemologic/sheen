@@ -119,14 +119,14 @@ function model(props: BarChartInput, variant: BarChartVariant, locale: string, c
   const layout = props.layout ?? "vertical";
   const arrangement = props.arrangement ?? "grouped";
   const left = layout === "horizontal" ? 120 : 52;
-  const right = chartWidth - 16;
+  const right = Math.max(left + 1, chartWidth - 16);
   const top = 12;
   const bottom = props.height - 56;
   const domain = extent(data, definitions, arrangement, visibleState);
   const valueScale = scaleLinear().domain(domain).nice(4).range(layout === "horizontal" ? [left, right] : [bottom, top]);
   const categoryScale = scaleBand<string>().domain(data.categories).range(layout === "horizontal" ? [top, bottom] : [left, right]).padding(variant.padding);
   const visible = definitions.filter((_definition, index) => visibleState[index]);
-  const groupScale = scaleBand<string>().domain(visible.map(definition => definition.key)).range([0, categoryScale.bandwidth()]).padding(0.08);
+  const groupScale = scaleBand<string>().domain(visible.map(definition => definition.key)).range([0, categoryScale.bandwidth()]).padding(variant.component === "Histogram" ? 0 : 0.08);
   const positive = new Map<string, number>();
   const negative = new Map<string, number>();
   const marks: BarMark[] = [];
@@ -178,7 +178,7 @@ function model(props: BarChartInput, variant: BarChartVariant, locale: string, c
     }
   }
   const formatter = createChartTableFormatters(locale, { type: "number" }, props.y).value;
-  const valueTicks = Object.freeze(valueScale.ticks(4).map(value => Object.freeze({ position: valueScale(value), label: formatter(value) })));
+  const valueTicks = Object.freeze(valueScale.ticks(4).filter(value => variant.component !== "Histogram" || Number.isInteger(value)).map(value => Object.freeze({ position: valueScale(value), label: formatter(value) })));
   const step = Math.max(1, Math.ceil(data.categories.length / 10));
   const categoryTicks = Object.freeze(data.categories.flatMap((category, index): readonly CategoryTick[] => {
     if (index % step !== 0 && index !== data.categories.length - 1) return [];
@@ -201,6 +201,30 @@ export function renderBarChart(props: BarChartInput, variant: BarChartVariant): 
   const definitions = createMemo(() => defineSeries(props.series));
   const visibility = createSeriesVisibility(definitions);
   const resolved = createMemo(() => model(props, variant, locale(), viewport.width(), visibility.values()));
+  let axis: SVGGElement | undefined;
+  createEffect(() => {
+    const chart = resolved();
+    // Solid updates tick positions during the same render pass.
+    queueMicrotask(() => {
+      if (axis?.isConnected && resolved() === chart) fitLabels(axis, chart);
+    });
+  });
+  function fitLabels(axis: SVGGElement, chart: BarModel): void {
+    // Read the rendered typeface in SVG units. Hidden ticks still participate in measurement on resize.
+    const labels = Array.from(axis.querySelectorAll<SVGTextElement>(".sheen-chart-axis-x"));
+    const bounds = labels.map(label => label.getBBox());
+    const last = bounds.at(-1);
+    let edge = 0;
+    labels.forEach((label, index) => {
+      const box = bounds[index];
+      if (!box || !last || !box.width) return;
+      const end = box.x + box.width;
+      const fits = box.x >= edge && end <= chart.right + 16;
+      const crowdsLast = index !== 0 && box !== last && end + 8 > last.x;
+      label.style.visibility = fits && !crowdsLast ? "visible" : "hidden";
+      if (fits && !crowdsLast) edge = end + 8;
+    });
+  }
   const format = createMemo(() => createChartTableFormatters(locale(), { type: "number" }, props.y).value);
   const messages = createMemo(() => resolveChartMessages(theme.messages()));
   const tooltipRows = new Map<string, HTMLLIElement>();
@@ -334,7 +358,7 @@ export function renderBarChart(props: BarChartInput, variant: BarChartVariant): 
         <g class="sheen-chart-bars"><Index each={resolved().marks}>{mark => <rect data-hidden={!mark().visible || undefined} data-series={mark().label} data-category={mark().category} data-value={mark().value} data-color={mark().color} data-encoding={mark().encoding} data-series-index={mark().seriesIndex}
           x={mark().x} y={mark().y} width={mark().width} height={mark().height}><title>{`${mark().category}, ${mark().label}: ${format()(mark().value)}`}</title></rect>}</Index></g>
         <g class="sheen-chart-inspection" aria-hidden="true"><rect ref={inspectionBand} class="sheen-chart-inspection-band" data-active="false" /></g>
-        <g class="sheen-chart-axis" aria-hidden="true">
+        <g ref={axis} class="sheen-chart-axis" aria-hidden="true">
           <Index each={resolved().valueTicks}>{tick => resolved().layout === "horizontal"
             ? <text class="sheen-chart-axis-x" x={tick().position} y={resolved().bottom + 18}>{tick().label}</text>
             : <text class="sheen-chart-axis-y" x={resolved().left - 8} y={tick().position}>{tick().label}</text>}</Index>

@@ -167,7 +167,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Cutoff time",
-      "code": "<TimeField label=\"Cutoff time\" name=\"cutoff\" defaultValue={createTime(16, 30)} />"
+      "code": "import { TimeField, createTime } from \"@gemologic/sheen-date\";\n\nexport function Example() {\n  return (<TimeField label=\"Cutoff time\" name=\"cutoff\" defaultValue={createTime(16, 30)} />);\n}"
     }
   ],
   "variants": [

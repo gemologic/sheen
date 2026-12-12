@@ -1,6 +1,7 @@
 @layer components {
 .sheen-editable-text { display: grid; gap: var(--sheen-space-block-xs); min-inline-size: 0; }
 .sheen-editable-text > [role="button"], .sheen-editable-text > input { box-sizing: border-box; min-block-size: var(--sheen-control-h-md); inline-size: 100%; padding-block: var(--sheen-space-block-xs); padding-inline: var(--sheen-control-px-md); border: var(--sheen-control-border-width) solid transparent; border-radius: var(--sheen-control-radius); color: var(--sheen-color-fg); background: transparent; font: inherit; overflow-wrap: anywhere; }
+.sheen-editable-text > [role="button"]:not([aria-disabled="true"]) { cursor: text; text-decoration: underline dashed var(--sheen-color-border-control); text-underline-offset: .3em; }
 .sheen-editable-text > [role="button"]:hover { background: var(--sheen-color-bg-hover); }
 .sheen-editable-text > [role="button"]:focus-visible, .sheen-editable-text > input:focus-visible { outline: 2px solid var(--sheen-color-focus-ring); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheen-color-focus-ring-offset); }
 .sheen-editable-text > input { border-color: var(--sheen-color-border-control); background: var(--sheen-color-bg-inset); }
@@ -12,9 +13,9 @@
   outline-offset: -2px;
   box-shadow: inset 0 0 0 2px var(--sheen-color-focus-ring-offset);
 }
-.sheen-field { display: grid; gap: var(--sheen-space-block-xs); }
+.sheen-field { display: grid; min-inline-size: 0; gap: var(--sheen-space-block-xs); }
 .sheen-field > span { color: var(--sheen-color-fg-muted); }
-.sheen-field-label { color: var(--sheen-color-fg-muted); }
+.sheen-field-label { overflow-wrap: anywhere; color: var(--sheen-color-fg-muted); }
 .sheen-field > .sheen-field-error { color: var(--sheen-color-danger-fg); }
 .sheen-field-description, .sheen-field-error { margin: 0; overflow-wrap: anywhere; font-size: var(--sheen-text-ui-sm-size); line-height: var(--sheen-text-ui-sm-leading); }
 .sheen-field[hidden] { display: none; }
@@ -32,17 +33,17 @@
 .sheen-search-input-clear:not(:disabled) + .sheen-search-input-indicator { display: none; }
 .sheen-textarea { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; padding-block: var(--sheen-space-block-xs); resize: vertical; line-height: var(--sheen-text-ui-leading); }
 .sheen-textarea[data-autoresize="true"] { resize: none; overflow-y: auto; }
-.sheen-input { background: color-mix(in oklab, var(--sheen-color-bg-inset) 50%, var(--sheen-color-bg-raised)); border-color: var(--sheen-color-border-control); transition: border-color var(--sheen-duration-fast) var(--sheen-ease-standard), background-color var(--sheen-duration-fast) var(--sheen-ease-standard); }
+.sheen-input { min-inline-size: 0; background: color-mix(in oklab, var(--sheen-color-bg-inset) 50%, var(--sheen-color-bg-raised)); border-color: var(--sheen-color-border-control); transition: border-color var(--sheen-duration-fast) var(--sheen-ease-standard), background-color var(--sheen-duration-fast) var(--sheen-ease-standard); }
 /* Paint transitions ease interaction states only; theme, layout, and data-driven restyles land at once instead of cross-fading every control on the main thread. The focus ring is not transitioned: focus must show at once. */
 .sheen-input:not(:hover, :focus, :active) { transition-property: none; }
-.sheen-input:hover:not(:focus-visible, :disabled, [aria-disabled="true"]) { border-color: var(--sheen-color-fg-muted); }
+.sheen-input:hover:where(:not(:focus-visible, :disabled, [aria-disabled="true"])) { border-color: var(--sheen-color-fg-muted); }
 .sheen-input::placeholder { color: var(--sheen-color-fg-muted); opacity: 1; }
-/* One invalid treatment for every field control: danger boundary, danger focus ring, and an icon on the message. */
+/* Keep the error boundary visible outside the independent inset focus ring. */
 :is(.sheen-input, .sheen-select-trigger, textarea.sheen-input)[aria-invalid="true"],
 .sheen-field:is([data-invalid="true"], [data-invalid=""]) :is(.sheen-input, .sheen-select-trigger, .sheen-combobox-control),
 .sheen-checkbox[data-invalid] .sheen-checkbox-control, .sheen-switch[data-invalid] .sheen-switch-control, .sheen-radio-group[aria-invalid="true"] .sheen-radio-control { border-color: var(--sheen-color-danger-border); }
 :is(.sheen-input, .sheen-select-trigger)[aria-invalid="true"]:focus-visible,
-.sheen-field:is([data-invalid="true"], [data-invalid=""]) :is(.sheen-input, .sheen-select-trigger):focus-visible { outline-color: var(--sheen-color-danger-border); }
+.sheen-field:is([data-invalid="true"], [data-invalid=""]) :is(.sheen-input, .sheen-select-trigger):focus-visible { outline-offset: -4px; }
 :is(.sheen-field-error, .sheen-checkbox-error, .sheen-switch-error, .sheen-radio-group-error) { display: flex; align-items: start; gap: var(--sheen-space-inline-xs); }
 :is(.sheen-field-error, .sheen-checkbox-error, .sheen-switch-error, .sheen-radio-group-error)::before { content: ""; flex: none; inline-size: 1em; block-size: 1em; margin-block-start: 0.15em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.25' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M8 4.75v3.75' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11' r='0.9'/%3E%3C/svg%3E") center / contain no-repeat; }
 .sheen-number-field-control { display: flex; min-inline-size: 0; }
@@ -50,22 +51,22 @@
 .sheen-number-field-steps { display: grid; grid-template-columns: repeat(2, minmax(var(--sheen-control-h-md), auto)); }
 .sheen-number-field-step { display: grid; place-items: center; min-inline-size: var(--sheen-control-h-md); min-block-size: var(--sheen-control-h-md); padding: 0; border: var(--sheen-control-border-width) solid var(--sheen-color-border-control); border-inline-start: 0; background: var(--sheen-color-bg-inset); color: var(--sheen-color-fg); font: inherit; cursor: pointer; }
 .sheen-number-field-step:last-child { border-start-end-radius: var(--sheen-control-radius); border-end-end-radius: var(--sheen-control-radius); }
-.sheen-number-field-step:hover { background: var(--sheen-color-bg-hover); }
+.sheen-number-field-step:enabled:hover { background: var(--sheen-color-bg-hover); }
 .sheen-number-field-step:focus-visible { position: relative; outline: 2px solid var(--sheen-color-focus-ring); outline-offset: -2px; box-shadow: 0 0 0 2px var(--sheen-color-focus-ring-offset); }
 .sheen-number-field-step:disabled { color: var(--sheen-color-fg-subtle); cursor: default; }
 .sheen-slider { display: grid; gap: var(--sheen-space-block-xs); min-inline-size: 0; touch-action: none; }
 .sheen-slider-heading { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sheen-space-inline-md); }
 .sheen-slider-label, .sheen-slider-value { color: var(--sheen-color-fg-muted); }
-.sheen-slider-value { font-variant-numeric: tabular-nums; }
+.sheen-slider-value { font-weight: 600; color: var(--sheen-color-fg); font-variant-numeric: tabular-nums; }
 .sheen-slider-track { position: relative; display: flex; align-items: center; inline-size: 100%; block-size: var(--sheen-control-h-md); cursor: pointer; }
 .sheen-slider-track::before { content: ""; position: absolute; inset-inline: 0; block-size: 6px; border-radius: var(--sheen-control-radius); background: var(--sheen-color-bg-inset); border: var(--sheen-control-border-width) solid var(--sheen-color-border-control); }
 .sheen-slider-fill { position: absolute; block-size: 6px; border-radius: var(--sheen-control-radius); background: var(--sheen-color-accent); }
 .sheen-slider-input { position: absolute; inset-block: 0; inset-inline: calc(var(--sheen-icon-size-lg) / -2); inline-size: calc(100% + var(--sheen-icon-size-lg)); block-size: 100%; margin: 0; appearance: none; background: transparent; cursor: pointer; pointer-events: auto; }
 .sheen-slider[data-range] .sheen-slider-input { pointer-events: none; }
 .sheen-slider-input::-webkit-slider-runnable-track { block-size: 6px; background: transparent; }
-.sheen-slider-input::-webkit-slider-thumb { box-sizing: border-box; inline-size: var(--sheen-icon-size-lg); block-size: var(--sheen-icon-size-lg); margin-block-start: calc((6px - var(--sheen-icon-size-lg)) / 2); appearance: none; border: var(--sheen-control-border-width) solid var(--sheen-color-border-control); border-radius: 50%; background: var(--sheen-color-bg-raised); cursor: grab; pointer-events: auto; }
+.sheen-slider-input::-webkit-slider-thumb { box-sizing: border-box; inline-size: var(--sheen-icon-size-lg); block-size: var(--sheen-icon-size-lg); margin-block-start: calc((6px - var(--sheen-icon-size-lg)) / 2); appearance: none; border: var(--sheen-control-border-width) solid var(--sheen-color-border-control); border-radius: 50%; background: var(--sheen-color-fg); box-shadow: 0 0 0 2px var(--sheen-color-bg); cursor: grab; pointer-events: auto; }
 .sheen-slider-input::-moz-range-track { block-size: 6px; background: transparent; }
-.sheen-slider-input::-moz-range-thumb { box-sizing: border-box; inline-size: var(--sheen-icon-size-lg); block-size: var(--sheen-icon-size-lg); border: var(--sheen-control-border-width) solid var(--sheen-color-border-control); border-radius: 50%; background: var(--sheen-color-bg-raised); cursor: grab; pointer-events: auto; }
+.sheen-slider-input::-moz-range-thumb { box-sizing: border-box; inline-size: var(--sheen-icon-size-lg); block-size: var(--sheen-icon-size-lg); border: var(--sheen-control-border-width) solid var(--sheen-color-border-control); border-radius: 50%; background: var(--sheen-color-fg); box-shadow: 0 0 0 2px var(--sheen-color-bg); cursor: grab; pointer-events: auto; }
 .sheen-slider-input:focus-visible { outline: none; }
 .sheen-slider-input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--sheen-color-focus-ring); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheen-color-focus-ring-offset); }
 .sheen-slider-input:focus-visible::-moz-range-thumb { outline: 2px solid var(--sheen-color-focus-ring); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheen-color-focus-ring-offset); }
@@ -107,13 +108,18 @@
 .sheen-select-content[data-expanded] { animation: sheen-dialog-enter var(--sheen-duration-fast) var(--sheen-ease-standard); }
 .sheen-select-content[data-closed] { animation: sheen-dialog-exit var(--sheen-duration-fast) var(--sheen-ease-exit); pointer-events: none; }
 .sheen-combobox { position: relative; min-inline-size: 0; }
-.sheen-combobox-control { display: flex; align-items: center; min-inline-size: 0; }
+.sheen-combobox-toggle { position: absolute; inset-inline-end: 1px; display: grid; place-items: center; inline-size: var(--sheen-control-h-md); block-size: calc(100% - 2px); padding: 0; border: 0; background: transparent; color: var(--sheen-color-fg-muted); cursor: pointer; }
+.sheen-combobox-toggle:hover:enabled { color: var(--sheen-color-fg); }
+.sheen-combobox-toggle:disabled { cursor: default; }
+.sheen-combobox-control:has(.sheen-combobox-toggle) > .sheen-combobox-input { padding-inline-end: var(--sheen-control-h-md); }
+.sheen-combobox-control { position: relative; display: flex; align-items: center; min-inline-size: 0; }
 .sheen-combobox-control > .sheen-combobox-input { flex: 1 1 auto; min-inline-size: 0; inline-size: 100%; }
 .sheen-combobox-content { display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: clip; transform-origin: var(--kb-combobox-content-transform-origin); }
 .sheen-combobox-listbox { min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
 .sheen-combobox-status { margin: var(--sheen-space-block-xs); color: var(--sheen-color-fg-muted); }
 .sheen-combobox-results-error { display: flex; align-items: center; justify-content: space-between; gap: var(--sheen-space-inline-md); margin: var(--sheen-space-block-xs); color: var(--sheen-color-danger-fg); overflow-wrap: anywhere; }
 .sheen-multi-combobox-control { flex-wrap: wrap; gap: var(--sheen-space-inline-xs); padding-block: var(--sheen-space-block-xs); }
+.sheen-multi-combobox-control > .sheen-multi-combobox-input, .sheen-tag-input-editor { flex: 1 1 4rem; inline-size: 4rem; min-inline-size: min(4rem, 100%); }
 .sheen-multi-combobox-input { min-block-size: calc(var(--sheen-control-h-sm) - (2 * var(--sheen-space-block-xs))); border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
 .sheen-combobox[data-previous-results] .sheen-combobox-content { cursor: progress; }
 .sheen-checkbox { display: grid; gap: var(--sheen-space-block-xs); }
@@ -134,7 +140,7 @@
 .sheen-checkbox-control[data-indeterminate] .sheen-checkbox-mark { clip-path: none; block-size: 2px; }
 .sheen-checkbox-label { cursor: pointer; user-select: none; overflow-wrap: anywhere; }
 .sheen-checkbox[data-disabled] .sheen-checkbox-label { cursor: default; color: var(--sheen-color-fg-subtle); }
-.sheen-checkbox-description, .sheen-checkbox-error { margin: 0; font-size: var(--sheen-text-ui-sm-size); line-height: var(--sheen-text-ui-sm-leading); overflow-wrap: anywhere; }
+.sheen-checkbox-description, .sheen-checkbox-error { margin: 0; padding-inline-start: calc(var(--sheen-icon-size-md) + var(--sheen-space-inline-md)); font-size: var(--sheen-text-ui-sm-size); line-height: var(--sheen-text-ui-sm-leading); overflow-wrap: anywhere; }
 .sheen-checkbox-description { color: var(--sheen-color-fg-muted); }
 .sheen-checkbox-error { color: var(--sheen-color-danger-fg); }
 .sheen-switch { display: grid; gap: var(--sheen-space-block-xs); }
@@ -150,7 +156,7 @@
 .sheen-switch-input:focus-visible + .sheen-switch-control { outline: 2px solid var(--sheen-color-focus-ring); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheen-color-focus-ring-offset); }
 .sheen-switch-label { cursor: pointer; user-select: none; overflow-wrap: anywhere; }
 .sheen-switch[data-disabled] .sheen-switch-label { cursor: default; color: var(--sheen-color-fg-subtle); }
-.sheen-switch-description, .sheen-switch-error { margin: 0; font-size: var(--sheen-text-ui-sm-size); line-height: var(--sheen-text-ui-sm-leading); overflow-wrap: anywhere; }
+.sheen-switch-description, .sheen-switch-error { margin: 0; padding-inline-start: calc(2 * var(--sheen-icon-size-md) + var(--sheen-space-inline-md)); font-size: var(--sheen-text-ui-sm-size); line-height: var(--sheen-text-ui-sm-leading); overflow-wrap: anywhere; }
 .sheen-switch-description { color: var(--sheen-color-fg-muted); }
 .sheen-switch-error { color: var(--sheen-color-danger-fg); }
 .sheen-checkbox-group { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
@@ -215,8 +221,7 @@
 .sheen-tag-input-values { display: contents; margin: 0; padding: 0; list-style: none; }
 .sheen-tag-input-value { display: inline-flex; align-items: center; min-inline-size: 0; max-inline-size: 100%; min-block-size: var(--sheen-control-h-xs); gap: var(--sheen-space-inline-xs); padding-inline-start: var(--sheen-space-inline-xs); border-radius: var(--sheen-control-radius); background: var(--sheen-color-neutral-subtle); color: var(--sheen-color-neutral-fg); font-size: var(--sheen-text-caption-size); line-height: var(--sheen-text-caption-leading); }
 .sheen-tag-input-value-label { min-inline-size: 0; overflow-wrap: anywhere; }
-.sheen-tag-input-remove { flex: 0 0 auto; min-block-size: var(--sheen-control-h-xs); color: inherit; }
-.sheen-tag-input-editor { flex: 1 1 8rem; min-inline-size: min(8rem, 100%); min-block-size: var(--sheen-control-h-xs); padding: 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
+.sheen-tag-input-editor { min-block-size: var(--sheen-control-h-xs); padding: 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
 .sheen-tag-input-editor::placeholder { color: var(--sheen-color-fg-muted); opacity: 1; }
 .sheen-tag-input-instructions, .sheen-tag-input-announcer { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sheen-file-dropzone { inline-size: 100%; min-inline-size: 0; container-type: inline-size; }

@@ -142,7 +142,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Task sheet",
-      "code": "<Sheet title=\"Task details\" trigger=\"Open task\"><Text>Current task</Text></Sheet>"
+      "code": "import { Sheet, Text } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Sheet title=\"Task details\" trigger=\"Open task\"><Text>Current task</Text></Sheet>);\n}"
     }
   ],
   "variants": [

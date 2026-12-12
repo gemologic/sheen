@@ -44,7 +44,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Settings navigation",
-      "code": "<NavList label=\"Settings\"><NavItem href=\"/settings/profile\" label=\"Profile\" current /><NavItem href=\"/settings/security\" label=\"Security\" /></NavList>"
+      "code": "import { NavList, NavItem } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<NavList label=\"Settings\"><NavItem href=\"/settings/profile\" label=\"Profile\" current /><NavItem href=\"/settings/security\" label=\"Security\" /></NavList>);\n}"
     }
   ],
   "variants": []

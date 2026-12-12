@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/cut.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "cut"
     },
     "controlsSupported": true,
     "template": "<CutIcon decorative={false} label=\"cut\" />",
-    "codeInsertionOffset": 40
+    "codeInsertionOffset": 40,
+    "authored": {
+      "decorative": {
+        "start": 9,
+        "end": 27
+      },
+      "label": {
+        "start": 28,
+        "end": 39
+      }
+    }
   },
   "examples": [
     {
       "title": "cut action",
-      "code": "<CutIcon decorative={false} label=\"cut\" />"
+      "code": "import { CutIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<CutIcon decorative={false} label=\"cut\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "cut"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "cut"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "cut"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "cut"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "cut"
       }
     }
   ]

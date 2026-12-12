@@ -62,7 +62,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Separator composition",
-      "code": "<Stack><Text>First section</Text><Separator /><Text>Second section</Text></Stack>"
+      "code": "import { Stack, Text, Separator } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Stack><Text>First section</Text><Separator /><Text>Second section</Text></Stack>);\n}"
     }
   ],
   "variants": [

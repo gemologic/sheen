@@ -58,15 +58,23 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/Input.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Workspace name"
+    },
     "controlsSupported": true,
     "template": "<Input label=\"Workspace name\" placeholder=\"Enter a name\" />",
-    "codeInsertionOffset": 57
+    "codeInsertionOffset": 57,
+    "authored": {
+      "label": {
+        "start": 7,
+        "end": 29
+      }
+    }
   },
   "examples": [
     {
       "title": "Labeled input",
-      "code": "<Input label=\"Workspace name\" placeholder=\"Enter a name\" />"
+      "code": "import { Input } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Input label=\"Workspace name\" placeholder=\"Enter a name\" />);\n}"
     }
   ],
   "variants": []

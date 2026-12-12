@@ -45,16 +45,22 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/DescriptionList.tsx",
   "playground": {
     "defaults": {
-      "layout": "stacked"
+      "layout": "columns"
     },
     "controlsSupported": true,
     "template": "<DescriptionList layout=\"columns\"><DescriptionTerm>Symbol</DescriptionTerm><DescriptionDetails>BTC</DescriptionDetails><DescriptionTerm>Quantity</DescriptionTerm><DescriptionDetails numeric>1.25</DescriptionDetails></DescriptionList>",
-    "codeInsertionOffset": 33
+    "codeInsertionOffset": 33,
+    "authored": {
+      "layout": {
+        "start": 17,
+        "end": 33
+      }
+    }
   },
   "examples": [
     {
       "title": "Order details",
-      "code": "<DescriptionList layout=\"columns\"><DescriptionTerm>Symbol</DescriptionTerm><DescriptionDetails>BTC</DescriptionDetails><DescriptionTerm>Quantity</DescriptionTerm><DescriptionDetails numeric>1.25</DescriptionDetails></DescriptionList>"
+      "code": "import { DescriptionList, DescriptionTerm, DescriptionDetails } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<DescriptionList layout=\"columns\"><DescriptionTerm>Symbol</DescriptionTerm><DescriptionDetails>BTC</DescriptionDetails><DescriptionTerm>Quantity</DescriptionTerm><DescriptionDetails numeric>1.25</DescriptionDetails></DescriptionList>);\n}"
     }
   ],
   "variants": [

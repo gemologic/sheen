@@ -136,7 +136,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Deployment date",
-      "code": "<Calendar label=\"Deployment date\" name=\"deploymentDate\" defaultValue={createCalendarDate(2026, 9, 8)} defaultVisibleDate={createCalendarDate(2026, 9, 1)} />"
+      "code": "import { Calendar, createCalendarDate } from \"@gemologic/sheen-date\";\n\nexport function Example() {\n  return (<Calendar label=\"Deployment date\" name=\"deploymentDate\" defaultValue={createCalendarDate(2026, 9, 8)} defaultVisibleDate={createCalendarDate(2026, 9, 1)} />);\n}"
     }
   ],
   "variants": []

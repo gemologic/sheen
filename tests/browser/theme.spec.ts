@@ -69,6 +69,7 @@ test("persisted preferences survive hydration and refresh without losing edits",
   const input = page.getByLabel("Workspace name").first();
   await input.fill("Unsaved draft");
   await input.evaluate(element => element.setAttribute("data-identity", "original"));
+  await page.getByRole("button", { name: "Theme", exact: true }).click();
   await page.getByLabel("Accent", { exact: true }).selectOption("cyan");
   await expect(input).toHaveValue("Unsaved draft");
   await expect(input).toHaveAttribute("data-identity", "original");

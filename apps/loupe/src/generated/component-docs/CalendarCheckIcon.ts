@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/calendar-check.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "calendarCheck"
     },
     "controlsSupported": true,
     "template": "<CalendarCheckIcon decorative={false} label=\"calendarCheck\" />",
-    "codeInsertionOffset": 60
+    "codeInsertionOffset": 60,
+    "authored": {
+      "decorative": {
+        "start": 19,
+        "end": 37
+      },
+      "label": {
+        "start": 38,
+        "end": 59
+      }
+    }
   },
   "examples": [
     {
       "title": "calendarCheck action",
-      "code": "<CalendarCheckIcon decorative={false} label=\"calendarCheck\" />"
+      "code": "import { CalendarCheckIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<CalendarCheckIcon decorative={false} label=\"calendarCheck\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendarCheck"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendarCheck"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendarCheck"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "calendarCheck"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "calendarCheck"
       }
     }
   ]

@@ -87,9 +87,12 @@ test("icon buttons have matching tooltip names, square sizes, and native loading
   const svg = await page.getByRole("button", { name: "Extra small action", exact: true }).locator("svg").boundingBox();
   expect(svg?.width).toBeLessThanOrEqual(16);
   expect(svg?.height).toBeLessThanOrEqual(16);
+  const before = await action.boundingBox();
   await page.getByRole("button", { name: "Toggle icon loading", exact: true }).click();
   await expect(action).toBeDisabled();
   await expect(action).toHaveAttribute("aria-busy", "true");
+  await expect(action).toHaveCSS("opacity", "1");
+  expect(await action.boundingBox()).toEqual(before);
   await action.evaluate(element => { if (element instanceof HTMLButtonElement) element.click(); });
   await expect(count).toHaveText("1");
   await page.getByRole("button", { name: "Toggle icon loading", exact: true }).click();

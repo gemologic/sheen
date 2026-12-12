@@ -10,7 +10,7 @@ import type { ComponentExampleProps } from "./index.ts";
 
 function Playground(props: { readonly values: Readonly<Record<string, PlaygroundValue>> }) {
   return <Show keyed when={props.values}>{currentValues => {
-    const [columns] = createSignal<readonly BoardColumn[]>([{ id: "todo", label: "To do", cards: [{ id: "c1", label: "Audit log export" }] }, { id: "done", label: "Done", cards: [] }]);
+    const [columns, setColumns] = createSignal<readonly BoardColumn[]>([{ id: "todo", label: "To do", cards: [{ id: "c1", label: "Audit log export" }] }, { id: "done", label: "Done", cards: [] }]);
       const value0 = currentValues["label"];
       const controlled0 = typeof value0 === "string" ? value0 : undefined;
       const value1 = currentValues["handle"];
@@ -22,14 +22,30 @@ function Playground(props: { readonly values: Readonly<Record<string, Playground
         ...(controlled1 === undefined ? {} : { "handle": controlled1 }),
         ...(controlled2 === undefined ? {} : { "disabled": controlled2 })
     } satisfies Partial<ComponentProps<typeof Board>>;
-    return (<Board label="Sprint" columns={columns()} onMove={move => console.info(move)} {...controlledProps}>{card => <span>{card().label}</span>}</Board>);
+    return (<Board label="Sprint" columns={columns()} onMove={move => {
+  const card = columns().flatMap(column => column.cards).find(item => item.id === move.id);
+  if (!card) return;
+  setColumns(items => items.map(column => {
+    const cards = column.cards.filter(item => item.id !== move.id);
+    if (column.id === move.toColumn) cards.splice(move.index, 0, card);
+    return { ...column, cards };
+  }));
+}} {...controlledProps}>{card => <span>{card().label}</span>}</Board>);
   }}</Show>;
 }
 
 const examples = [
   function Example0() {
-    const [columns] = createSignal<readonly BoardColumn[]>([{ id: "todo", label: "To do", cards: [{ id: "c1", label: "Audit log export" }] }, { id: "done", label: "Done", cards: [] }]);
-    return (<Board label="Sprint" columns={columns()} onMove={move => console.info(move)}>{card => <span>{card().label}</span>}</Board>);
+    const [columns, setColumns] = createSignal<readonly BoardColumn[]>([{ id: "todo", label: "To do", cards: [{ id: "c1", label: "Audit log export" }] }, { id: "done", label: "Done", cards: [] }]);
+    return (<Board label="Sprint" columns={columns()} onMove={move => {
+  const card = columns().flatMap(column => column.cards).find(item => item.id === move.id);
+  if (!card) return;
+  setColumns(items => items.map(column => {
+    const cards = column.cards.filter(item => item.id !== move.id);
+    if (column.id === move.toColumn) cards.splice(move.index, 0, card);
+    return { ...column, cards };
+  }));
+}}>{card => <span>{card().label}</span>}</Board>);
   },
   function Example1() {
     

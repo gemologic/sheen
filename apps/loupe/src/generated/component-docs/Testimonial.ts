@@ -73,15 +73,28 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/patterns/src/Testimonial.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "author": "Ada Lovelace",
+      "authorRole": "Head of Platform, Analytical Engines"
+    },
     "controlsSupported": true,
     "template": "<Testimonial quote={<p>We replaced three internal component kits in a week.</p>} author=\"Ada Lovelace\" authorRole=\"Head of Platform, Analytical Engines\" />",
-    "codeInsertionOffset": 153
+    "codeInsertionOffset": 153,
+    "authored": {
+      "author": {
+        "start": 81,
+        "end": 102
+      },
+      "authorRole": {
+        "start": 103,
+        "end": 152
+      }
+    }
   },
   "examples": [
     {
       "title": "Customer quote",
-      "code": "<Testimonial quote={<p>We replaced three internal component kits in a week.</p>} author=\"Ada Lovelace\" authorRole=\"Head of Platform, Analytical Engines\" />"
+      "code": "import { Testimonial } from \"@gemologic/sheen-patterns/marketing\";\n\nexport function Example() {\n  return (<Testimonial quote={<p>We replaced three internal component kits in a week.</p>} author=\"Ada Lovelace\" authorRole=\"Head of Platform, Analytical Engines\" />);\n}"
     }
   ],
   "variants": []

@@ -1,3 +1,4 @@
+import { Title } from "@solidjs/meta";
 import { createEffect, createSignal, onCleanup, onMount } from "solid-js";
 import { Link, NumberField, ScrollArea, Select, Stack, Switch, Text, useTheme } from "@gemologic/sheen";
 import type { SelectOption, ThemeState } from "@gemologic/sheen";
@@ -71,9 +72,10 @@ export default function Laboratory() {
   });
 
   return <main class="loupe-lab-page">
+    <Title>Laboratory · Sheen</Title>
     <h1>Cross-system laboratory</h1>
     <Link href="/admin?configure=1">Configure the admin starter</Link>
-    <Text tone="muted">Every axis is URL-backed. Theme preferences persist at the root; iframe updates stay scoped and retain their component owners.</Text>
+    <Text tone="muted">Share the URL to reproduce this preview. Theme preferences also apply to the workbench. Inspect focus, spacing, and vision settings inside the preview.</Text>
     <section class="loupe-lab-controls" aria-label="Preview axes">
       <Select label="Theme" value={state().theme} options={theme.themes().map(item => ({ value: item.id, label: item.label }))} onValueChange={value => {
         if (value && theme.themes().some(item => item.id === value)) publish({ ...state(), theme: value }, { theme: value });

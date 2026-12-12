@@ -17,14 +17,14 @@ function Playground(props: { readonly values: Readonly<Record<string, Playground
         ...(controlled0 === undefined ? {} : { "label": controlled0 }),
         ...(controlled1 === undefined ? {} : { "orientation": controlled1 })
     } satisfies Partial<ComponentProps<typeof ButtonGroup>>;
-    return (<ButtonGroup label="Document actions" {...controlledProps}><Button>Save</Button><Button>Discard</Button></ButtonGroup>);
+    return (<ButtonGroup label="Document actions" {...controlledProps}><Button variant="solid" tone="accent">Save</Button><Button>Discard</Button></ButtonGroup>);
   }}</Show>;
 }
 
 const examples = [
   function Example0() {
     
-    return (<ButtonGroup label="Document actions"><Button>Save</Button><Button>Discard</Button></ButtonGroup>);
+    return (<ButtonGroup label="Document actions"><Button variant="solid" tone="accent">Save</Button><Button>Discard</Button></ButtonGroup>);
   }
 ];
 

@@ -5,7 +5,7 @@ export const componentDoc = Object.freeze({
   "name": "Histogram",
   "package": "@gemologic/sheen-charts",
   "category": "data",
-  "summary": "Bins raw numeric values deterministically and renders the counts as adjacent responsive SVG bars with the BarChart inspection and table contract.",
+  "summary": "Show how often values fall within each range. Use it to spot clusters, gaps and outliers.",
   "props": [
     {
       "name": "label",
@@ -130,7 +130,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Response time distribution",
-      "code": "<Histogram label=\"Response time distribution\" summary=\"Most responses finish between 100 and 250 ms with a long tail.\" valueLabel=\"Response time (ms)\" countLabel=\"Requests\" values={responseTimes} height={240} />"
+      "code": "import { Histogram } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  const responseTimes = new Float64Array([112, 140, 151, 163, 170, 188, 201, 214, 236, 262, 310, Number.NaN, 420]);\n  return (<Histogram label=\"Response time distribution\" summary=\"Most responses finish between 100 and 250 ms with a long tail.\" valueLabel=\"Response time (ms)\" countLabel=\"Requests\" values={responseTimes} height={240} />);\n}"
     }
   ],
   "variants": []

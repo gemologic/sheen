@@ -116,20 +116,27 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "handle": false,
-      "disabled": false
+      "disabled": false,
+      "label": "Sprint"
     },
     "controlsSupported": true,
-    "template": "<Board label=\"Sprint\" columns={columns()} onMove={move => console.info(move)}>{card => <span>{card().label}</span>}</Board>",
-    "codeInsertionOffset": 77
+    "template": "<Board label=\"Sprint\" columns={columns()} onMove={move => {\n  const card = columns().flatMap(column => column.cards).find(item => item.id === move.id);\n  if (!card) return;\n  setColumns(items => items.map(column => {\n    const cards = column.cards.filter(item => item.id !== move.id);\n    if (column.id === move.toColumn) cards.splice(move.index, 0, card);\n    return { ...column, cards };\n  }));\n}}>{card => <span>{card().label}</span>}</Board>",
+    "codeInsertionOffset": 399,
+    "authored": {
+      "label": {
+        "start": 7,
+        "end": 21
+      }
+    }
   },
   "examples": [
     {
       "title": "Sprint board",
-      "code": "<Board label=\"Sprint\" columns={columns()} onMove={move => console.info(move)}>{card => <span>{card().label}</span>}</Board>"
+      "code": "import { Board } from \"@gemologic/sheen/sortable\";\nimport { createSignal } from \"solid-js\";\nimport type { BoardColumn } from \"@gemologic/sheen/sortable\";\n\nexport function Example() {\n  const [columns, setColumns] = createSignal<readonly BoardColumn[]>([{ id: \"todo\", label: \"To do\", cards: [{ id: \"c1\", label: \"Audit log export\" }] }, { id: \"done\", label: \"Done\", cards: [] }]);\n  return (<Board label=\"Sprint\" columns={columns()} onMove={move => {\n    const card = columns().flatMap(column => column.cards).find(item => item.id === move.id);\n    if (!card) return;\n    setColumns(items => items.map(column => {\n      const cards = column.cards.filter(item => item.id !== move.id);\n      if (column.id === move.toColumn) cards.splice(move.index, 0, card);\n      return { ...column, cards };\n    }));\n  }}>{card => <span>{card().label}</span>}</Board>);\n}"
     },
     {
       "title": "Custom header and column reordering",
-      "code": "<Board label=\"Pipeline\" columns={[{ id: \"lead\", label: \"Leads\", cards: [{ id: \"acme\", label: \"Acme renewal\" }] }]} onMove={() => {}} onColumnReorder={() => {}} columnHeader={(column, count) => <strong>{`${column().label} (${count()})`}</strong>}>{card => card().label}</Board>"
+      "code": "import { Board } from \"@gemologic/sheen/sortable\";\n\nexport function Example() {\n  return (<Board label=\"Pipeline\" columns={[{ id: \"lead\", label: \"Leads\", cards: [{ id: \"acme\", label: \"Acme renewal\" }] }]} onMove={() => {}} onColumnReorder={() => {}} columnHeader={(column, count) => <strong>{`${column().label} (${count()})`}</strong>}>{card => card().label}</Board>);\n}"
     }
   ],
   "variants": []

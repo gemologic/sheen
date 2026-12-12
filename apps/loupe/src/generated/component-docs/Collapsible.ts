@@ -75,7 +75,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Advanced settings",
-      "code": "<Collapsible label=\"Advanced settings\"><Input label=\"Timeout\" /></Collapsible>"
+      "code": "import { Input, Collapsible } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Collapsible label=\"Advanced settings\"><Input label=\"Timeout\" /></Collapsible>);\n}"
     }
   ],
   "variants": []

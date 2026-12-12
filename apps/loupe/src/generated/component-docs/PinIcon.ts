@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/pin.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "pin"
     },
     "controlsSupported": true,
     "template": "<PinIcon decorative={false} label=\"pin\" />",
-    "codeInsertionOffset": 40
+    "codeInsertionOffset": 40,
+    "authored": {
+      "decorative": {
+        "start": 9,
+        "end": 27
+      },
+      "label": {
+        "start": 28,
+        "end": 39
+      }
+    }
   },
   "examples": [
     {
       "title": "pin action",
-      "code": "<PinIcon decorative={false} label=\"pin\" />"
+      "code": "import { PinIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<PinIcon decorative={false} label=\"pin\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "pin"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "pin"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "pin"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "pin"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "pin"
       }
     }
   ]

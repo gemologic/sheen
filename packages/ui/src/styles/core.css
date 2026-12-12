@@ -41,34 +41,48 @@
   user-select: none;
   background: transparent;
   white-space: nowrap;
-  transition: background-color var(--sheen-duration-fast) var(--sheen-ease-standard), color var(--sheen-duration-fast) var(--sheen-ease-standard), border-color var(--sheen-duration-fast) var(--sheen-ease-standard), box-shadow var(--sheen-duration-fast) var(--sheen-ease-standard), scale var(--sheen-duration-press) var(--sheen-ease-standard);
+  transition: background-color var(--sheen-duration-fast) var(--sheen-ease-standard), color var(--sheen-duration-fast) var(--sheen-ease-standard), border-color var(--sheen-duration-fast) var(--sheen-ease-standard), scale var(--sheen-duration-press) var(--sheen-ease-standard);
 }
-.sheen-button:hover { background: var(--sheen-color-bg-hover); }
+.sheen-button:hover:where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])) { background: var(--sheen-color-bg-hover); }
 /* Paint transitions ease interaction states only; theme, layout, and data-driven restyles land at once instead of cross-fading every control on the main thread. */
 .sheen-button:not(:hover, :focus-visible, :active) { transition-property: none; }
 .sheen-button.sheen-button-accent { --sheen-tone: var(--sheen-color-accent); --sheen-tone-fg: var(--sheen-color-accent-fg); --sheen-tone-subtle: var(--sheen-color-accent-subtle); --sheen-tone-on: var(--sheen-color-fg-on-accent); }
 .sheen-button.sheen-button-danger { --sheen-tone: var(--sheen-color-danger); --sheen-tone-fg: var(--sheen-color-danger-fg); --sheen-tone-subtle: var(--sheen-color-danger-subtle); --sheen-tone-on: var(--sheen-color-danger-on); }
 .sheen-button.sheen-button-success { --sheen-tone: var(--sheen-color-success); --sheen-tone-fg: var(--sheen-color-success-fg); --sheen-tone-subtle: var(--sheen-color-success-subtle); --sheen-tone-on: var(--sheen-color-success-on); }
 .sheen-button.sheen-button-solid { background: var(--sheen-tone); color: var(--sheen-tone-on); }
-.sheen-button.sheen-button-solid:hover:enabled { background: color-mix(in oklab, var(--sheen-tone) 86%, var(--sheen-tone-on)); }
-.sheen-button.sheen-button-solid:active:enabled { background: color-mix(in oklab, var(--sheen-tone) 76%, var(--sheen-tone-on)); }
-.sheen-button.sheen-button-solid.sheen-button-accent:hover:enabled { background: var(--sheen-color-accent-hover); }
-.sheen-button.sheen-button-solid.sheen-button-accent:active:enabled { background: var(--sheen-color-accent-active); }
+.sheen-button.sheen-button-solid:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) { background: color-mix(in oklab, var(--sheen-tone) 86%, var(--sheen-tone-on)); }
+.sheen-button.sheen-button-solid:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) { background: color-mix(in oklab, var(--sheen-tone) 76%, var(--sheen-tone-on)); }
+.sheen-button.sheen-button-solid.sheen-button-accent:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) { background: var(--sheen-color-accent-hover); }
+.sheen-button.sheen-button-solid.sheen-button-accent:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) { background: var(--sheen-color-accent-active); }
 .sheen-button.sheen-button-soft { background: var(--sheen-tone-subtle); color: var(--sheen-tone-fg); }
 .sheen-button.sheen-button-soft.sheen-button-neutral { background: var(--sheen-color-bg-hover); color: var(--sheen-color-fg); }
-.sheen-button.sheen-button-soft:hover:enabled { background: color-mix(in oklab, var(--sheen-tone-subtle) 82%, var(--sheen-tone)); }
-.sheen-button.sheen-button-soft.sheen-button-neutral:hover:enabled { background: var(--sheen-color-bg-active); }
+.sheen-button.sheen-button-soft:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) { background: color-mix(in oklab, var(--sheen-tone-subtle) 82%, var(--sheen-tone)); }
+.sheen-button.sheen-button-soft.sheen-button-neutral:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) { background: var(--sheen-color-bg-active); }
 /* The default button: a quiet raised fill with a 3:1 control boundary, so an unstyled <Button> still reads as a button. */
 .sheen-button.sheen-button-outline { background: var(--sheen-color-bg-raised); border-color: var(--sheen-color-border-control); box-shadow: var(--sheen-elevation-raised); }
-.sheen-button.sheen-button-outline:hover:enabled { background: var(--sheen-color-bg-hover); }
-.sheen-button.sheen-button-outline:active:enabled { background: var(--sheen-color-bg-active); box-shadow: none; }
+.sheen-button.sheen-button-outline:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) { background: var(--sheen-color-bg-hover); }
+.sheen-button.sheen-button-outline:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) { background: var(--sheen-color-bg-active); box-shadow: none; }
 .sheen-button:is(.sheen-button-outline, .sheen-button-ghost):not(.sheen-button-neutral) { color: var(--sheen-tone-fg); }
 .sheen-button.sheen-button-outline:not(.sheen-button-neutral) { border-color: color-mix(in oklab, var(--sheen-tone-fg) 70%, var(--sheen-color-border-control)); }
-.sheen-button.sheen-button-ghost:not(.sheen-button-neutral):hover:enabled { background: var(--sheen-tone-subtle); }
+.sheen-button.sheen-button-ghost:not(.sheen-button-neutral):hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) { background: var(--sheen-tone-subtle); }
 .sheen-button.sheen-button-link { color: var(--sheen-color-accent-fg); text-decoration: underline; }
 .sheen-button:disabled { cursor: default; opacity: 0.5; }
-.sheen-button[aria-busy="true"] { cursor: progress; opacity: 0.5; }
-.sheen-button:active:enabled:not([aria-busy="true"], .sheen-button-link) { scale: 0.97; }
+.sheen-button[aria-busy="true"] { position: relative; cursor: progress; opacity: 1; }
+.sheen-button[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 33%;
+  inset-block-end: 1px;
+  block-size: 2px;
+  border-radius: var(--sheen-control-radius);
+  background: currentColor;
+  animation: sheen-button-progress var(--sheen-duration-spin) var(--sheen-ease-standard) infinite alternate;
+}
+@keyframes sheen-button-progress {
+  from { transform: translateX(-70%); }
+  to { transform: translateX(70%); }
+}
+.sheen-button:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"], .sheen-button-link) { scale: 0.97; }
 .sheen-button.sheen-button-xs { min-block-size: var(--sheen-control-h-xs); padding-inline: var(--sheen-control-px-xs); font-size: var(--sheen-text-ui-sm-size); line-height: var(--sheen-text-ui-sm-leading); }
 .sheen-button.sheen-button-sm { min-block-size: var(--sheen-control-h-sm); padding-inline: var(--sheen-control-px-sm); font-size: var(--sheen-text-ui-sm-size); line-height: var(--sheen-text-ui-sm-leading); }
 .sheen-button.sheen-button-lg { min-block-size: var(--sheen-control-h-lg); padding-inline: var(--sheen-control-px-lg); }
@@ -201,10 +215,11 @@
 .sheen-badge[data-variant="outline"] { background: transparent; color: var(--sheen-tone-fg); border-color: var(--sheen-tone-border); }
 .sheen-badge[data-size="md"] { min-block-size: var(--sheen-control-h-sm); font-size: var(--sheen-text-ui-sm-size); line-height: var(--sheen-text-ui-sm-leading); font-weight: var(--sheen-text-ui-sm-weight); }
 .sheen-tag > span { overflow-wrap: anywhere; min-inline-size: 0; }
-.sheen-tag-remove { min-block-size: auto; flex-shrink: 0; color: inherit; font-size: var(--sheen-text-caption-size); line-height: var(--sheen-text-caption-leading); }
+.sheen-button.sheen-tag-remove, .sheen-button.sheen-tag-input-remove { flex: 0 0 auto; padding: 0; inline-size: max(1.5rem, var(--sheen-control-h-xs)); min-block-size: max(1.5rem, var(--sheen-control-h-xs)); color: inherit; }
+.sheen-tag:has(.sheen-tag-remove) { padding-inline-end: 0; }
 .sheen-tag[data-variant="soft"] { --sheen-color-focus-ring: var(--sheen-tone-fg); --sheen-color-focus-ring-offset: var(--sheen-tone-subtle); }
 .sheen-tag[data-variant="solid"] { --sheen-color-focus-ring: var(--sheen-tone-on); --sheen-color-focus-ring-offset: var(--sheen-tone); }
-.sheen-tag-remove:hover { background: transparent; text-decoration: underline; }
+.sheen-button.sheen-tag-remove:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 .sheen-text[hidden], .sheen-heading[hidden], .sheen-code[hidden], .sheen-kbd[hidden], .sheen-badge[hidden] { display: none; }
 .sheen-surface { --sheen-surface-fill: var(--sheen-color-bg); --sheen-color-focus-ring-offset: var(--sheen-surface-fill); background: var(--sheen-surface-fill); color: var(--sheen-color-fg); border-radius: var(--sheen-surface-radius); padding-inline: var(--sheen-layout-inline-gap); padding-block: var(--sheen-layout-block-gap); }
 .sheen-surface[data-surface="subtle"] { --sheen-surface-fill: var(--sheen-color-bg-subtle); }

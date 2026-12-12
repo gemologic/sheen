@@ -179,7 +179,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Maintenance start",
-      "code": "<NativeDateTimeField label=\"Maintenance start\" name=\"startsAt\" timeZone={createTimeZone(\"America/New_York\")} defaultValue={createDateTime(1788897600000, createTimeZone(\"UTC\"))} />"
+      "code": "import { NativeDateTimeField, createTimeZone, createDateTime } from \"@gemologic/sheen-date\";\n\nexport function Example() {\n  return (<NativeDateTimeField label=\"Maintenance start\" name=\"startsAt\" timeZone={createTimeZone(\"America/New_York\")} defaultValue={createDateTime(1788897600000, createTimeZone(\"UTC\"))} />);\n}"
     }
   ],
   "variants": [

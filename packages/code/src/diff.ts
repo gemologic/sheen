@@ -16,6 +16,31 @@ function row(id: number, kind: "context" | "removed" | "added", text: string, ol
   return Object.freeze({ id: `diff-${id}`, kind, text, prefix, ...(oldLine === undefined ? {} : { oldLine }), ...(newLine === undefined ? {} : { newLine }), label: `${description}${oldLine === undefined ? "" : ` old line ${oldLine}`}${newLine === undefined ? "" : ` new line ${newLine}`}: ${text}` });
 }
 
+/** Align runs between unchanged lines without shifting the next context line. */
+export function pairDiffRows(rows: readonly ViewerTextRow[]): readonly ViewerTextRow[] {
+  const paired: ViewerTextRow[] = [];
+  const removed: ViewerTextRow[] = [];
+  const added: ViewerTextRow[] = [];
+  const flush = (): void => {
+    for (let i = 0; i < Math.max(removed.length, added.length); i += 1) {
+      const before = removed[i];
+      const after = added[i];
+      paired.push({ id: `pair-${paired.length}`, text: "", pair: { before, after } });
+    }
+    removed.length = added.length = 0;
+  };
+  for (const line of rows) {
+    if (line.kind === "removed") removed.push(line);
+    else if (line.kind === "added") added.push(line);
+    else {
+      flush();
+      paired.push({ id: line.id, text: "", pair: { before: line, after: line } });
+    }
+  }
+  flush();
+  return paired;
+}
+
 /** Exact LCS for ordinary files, with linear bounded fallback for pathological inputs. */
 export function createDiffRows(oldText: string, newText: string, oldLabel: string, newLabel: string): DiffRows {
   if (oldText.length + newText.length > viewerMaximumCharacters) throw new Error(`DiffViewer input exceeds ${viewerMaximumCharacters} characters`);

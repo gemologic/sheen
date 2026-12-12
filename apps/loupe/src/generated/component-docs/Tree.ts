@@ -107,35 +107,45 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Tree.tsx",
   "playground": {
     "defaults": {
-      "selectionMode": "single"
+      "selectionMode": "single",
+      "label": "Workspace"
     },
     "controlsSupported": true,
     "template": "<Tree label=\"Workspace\" defaultExpandedValues={[\"src\"]}><TreeItem value=\"src\" label=\"Source\"><TreeItem value=\"app\" label=\"App\" /></TreeItem><TreeItem value=\"readme\" label=\"README\" /></Tree>",
-    "codeInsertionOffset": 55
+    "codeInsertionOffset": 55,
+    "authored": {
+      "label": {
+        "start": 6,
+        "end": 23
+      }
+    }
   },
   "examples": [
     {
       "title": "Workspace tree",
-      "code": "<Tree label=\"Workspace\" defaultExpandedValues={[\"src\"]}><TreeItem value=\"src\" label=\"Source\"><TreeItem value=\"app\" label=\"App\" /></TreeItem><TreeItem value=\"readme\" label=\"README\" /></Tree>"
+      "code": "import { Tree, TreeItem } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Tree label=\"Workspace\" defaultExpandedValues={[\"src\"]}><TreeItem value=\"src\" label=\"Source\"><TreeItem value=\"app\" label=\"App\" /></TreeItem><TreeItem value=\"readme\" label=\"README\" /></Tree>);\n}"
     }
   ],
   "variants": [
     {
       "label": "selectionMode: none",
       "values": {
-        "selectionMode": "none"
+        "selectionMode": "none",
+        "label": "Workspace"
       }
     },
     {
       "label": "selectionMode: single",
       "values": {
-        "selectionMode": "single"
+        "selectionMode": "single",
+        "label": "Workspace"
       }
     },
     {
       "label": "selectionMode: multiple",
       "values": {
-        "selectionMode": "multiple"
+        "selectionMode": "multiple",
+        "label": "Workspace"
       }
     }
   ]

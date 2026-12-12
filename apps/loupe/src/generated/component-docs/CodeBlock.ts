@@ -135,7 +135,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Copyable TypeScript file",
-      "code": "<CodeBlock code={source} language=\"ts\" filename=\"ready.ts\" label=\"Readiness example\" lineNumbers showLanguage copyable wrapToggle highlightedLines={[1]} />"
+      "code": "import { CodeBlock } from \"@gemologic/sheen-code\";\n\nexport function Example() {\n  const source = 'const ready: boolean = true;'\n  return (<CodeBlock code={source} language=\"ts\" filename=\"ready.ts\" label=\"Readiness example\" lineNumbers showLanguage copyable wrapToggle highlightedLines={[1]} />);\n}"
     }
   ],
   "variants": []

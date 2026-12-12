@@ -15,6 +15,6 @@ export default defineMeta<LogViewerProps>({
   },
   tokens: ["--sheen-color-bg-raised", "--sheen-color-warning-fg", "--sheen-color-danger-fg", "--sheen-font-mono"],
   a11y: { role: "named region containing a focusable virtual list and listitems", keyboard: ["Tab", "Shift+Tab", "Enter", "Space", "PageUp", "PageDown", "Home", "End"] },
-  examples: [{ title: "Deployment logs", setup: 'const entries = [{ id: "one", timestamp: "2026-09-09T12:00:00Z", level: "info", message: "Deployment started" }] satisfies readonly LogEntry[];', imports: 'import type { LogEntry } from "@gemologic/sheen-code/log-viewer";', code: '<LogViewer entries={entries} label="Deployment logs" />' }],
+  examples: [{ title: "Deployment logs", setup: 'const entries = [{ id: "one", timestamp: "2026-09-09T12:00:00Z", level: "info", message: "Deployment started" }, { id: "two", timestamp: "2026-09-09T12:00:03Z", level: "warn", message: "Waiting for worker" }, { id: "three", timestamp: "2026-09-09T12:00:08Z", level: "info", message: "Worker ready" }] satisfies readonly LogEntry[];', imports: 'import type { LogEntry } from "@gemologic/sheen-code/log-viewer";', code: '<LogViewer initialHeight={160} entries={entries} label="Deployment logs" />' }],
   guidance: { do: ["Use stable IDs and app-formatted timestamps.", "Replace or append immutable accepted snapshots without remounting the viewer."], dont: ["Do not put secrets or raw command lines into browser-visible logs.", "Do not use color as the only severity signal."] },
 });

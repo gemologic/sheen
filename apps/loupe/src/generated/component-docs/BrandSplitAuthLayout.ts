@@ -126,16 +126,23 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "asidePosition": "start",
-      "contentWidth": "md"
+      "contentWidth": "md",
+      "title": "Sign in"
     },
     "controlsSupported": true,
     "template": "<BrandSplitAuthLayout brand={<strong>Northstar</strong>} title=\"Sign in\" description=\"Use your work account.\" asideLabel=\"Why teams use Northstar\" aside={<blockquote>One calm workspace for every operation.</blockquote>}><Button variant=\"solid\" tone=\"accent\">Continue with SSO</Button></BrandSplitAuthLayout>",
-    "codeInsertionOffset": 219
+    "codeInsertionOffset": 219,
+    "authored": {
+      "title": {
+        "start": 57,
+        "end": 72
+      }
+    }
   },
   "examples": [
     {
       "title": "Product context and SSO",
-      "code": "<BrandSplitAuthLayout brand={<strong>Northstar</strong>} title=\"Sign in\" description=\"Use your work account.\" asideLabel=\"Why teams use Northstar\" aside={<blockquote>One calm workspace for every operation.</blockquote>}><Button variant=\"solid\" tone=\"accent\">Continue with SSO</Button></BrandSplitAuthLayout>"
+      "code": "import { BrandSplitAuthLayout } from \"@gemologic/sheen-patterns/auth\";\nimport { Button } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<BrandSplitAuthLayout brand={<strong>Northstar</strong>} title=\"Sign in\" description=\"Use your work account.\" asideLabel=\"Why teams use Northstar\" aside={<blockquote>One calm workspace for every operation.</blockquote>}><Button variant=\"solid\" tone=\"accent\">Continue with SSO</Button></BrandSplitAuthLayout>);\n}"
     }
   ],
   "variants": [
@@ -143,28 +150,32 @@ export const componentDoc = Object.freeze({
       "label": "asidePosition: start",
       "values": {
         "asidePosition": "start",
-        "contentWidth": "md"
+        "contentWidth": "md",
+        "title": "Sign in"
       }
     },
     {
       "label": "asidePosition: end",
       "values": {
         "asidePosition": "end",
-        "contentWidth": "md"
+        "contentWidth": "md",
+        "title": "Sign in"
       }
     },
     {
       "label": "contentWidth: sm",
       "values": {
         "asidePosition": "start",
-        "contentWidth": "sm"
+        "contentWidth": "sm",
+        "title": "Sign in"
       }
     },
     {
       "label": "contentWidth: md",
       "values": {
         "asidePosition": "start",
-        "contentWidth": "md"
+        "contentWidth": "md",
+        "title": "Sign in"
       }
     }
   ]

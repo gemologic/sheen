@@ -8,15 +8,15 @@ import type { PlaygroundValue } from "../component-docs/index.ts";
 import type { ComponentExampleProps } from "./index.ts";
 
 function Playground() {
-  const before = "port = 80\nenabled = false";
-const after = "port = 443\nenabled = true";
+  const before = "[server]\nport = 80\nhost = localhost";
+const after = "[server]\nport = 443\ntls = true\nhost = localhost";
   return (<DiffViewer oldText={before} newText={after} label="Configuration changes" oldLabel="before.toml" newLabel="after.toml" />);
 }
 
 const examples = [
   function Example0() {
-    const before = "port = 80\nenabled = false";
-const after = "port = 443\nenabled = true";
+    const before = "[server]\nport = 80\nhost = localhost";
+const after = "[server]\nport = 443\ntls = true\nhost = localhost";
     return (<DiffViewer oldText={before} newText={after} label="Configuration changes" oldLabel="before.toml" newLabel="after.toml" />);
   }
 ];

@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/remove-circle.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "removeCircle"
     },
     "controlsSupported": true,
     "template": "<RemoveCircleIcon decorative={false} label=\"removeCircle\" />",
-    "codeInsertionOffset": 58
+    "codeInsertionOffset": 58,
+    "authored": {
+      "decorative": {
+        "start": 18,
+        "end": 36
+      },
+      "label": {
+        "start": 37,
+        "end": 57
+      }
+    }
   },
   "examples": [
     {
       "title": "removeCircle action",
-      "code": "<RemoveCircleIcon decorative={false} label=\"removeCircle\" />"
+      "code": "import { RemoveCircleIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<RemoveCircleIcon decorative={false} label=\"removeCircle\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "removeCircle"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "removeCircle"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "removeCircle"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "removeCircle"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "removeCircle"
       }
     }
   ]

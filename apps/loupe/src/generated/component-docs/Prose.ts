@@ -40,7 +40,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Rendered article",
-      "code": "<Prose>\n  <h2>Rotate an API key</h2>\n  <p>Create the new key before revoking the old one.</p>\n  <ol><li>Open <strong>Settings → API keys</strong>.</li><li>Choose <em>Rotate</em>.</li></ol>\n</Prose>"
+      "code": "import { Prose } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Prose>\n    <h2>Rotate an API key</h2>\n    <p>Create the new key before revoking the old one.</p>\n    <ol><li>Open <strong>Settings → API keys</strong>.</li><li>Choose <em>Rotate</em>.</li></ol>\n  </Prose>);\n}"
     }
   ],
   "variants": []

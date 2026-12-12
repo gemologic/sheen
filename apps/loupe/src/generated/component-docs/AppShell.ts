@@ -126,11 +126,11 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Application frame",
-      "code": "<MetaProvider><AppShell label=\"Workspace\" documentTitle=\"Workspace · Sheen\" header={<h1>Workspace</h1>} statusBar={<span>Ready</span>}><p>Application content</p></AppShell></MetaProvider>"
+      "code": "import { AppShell } from \"@gemologic/sheen-patterns\";\nimport { MetaProvider } from \"@solidjs/meta\";\n\nexport function Example() {\n  return (<MetaProvider><AppShell label=\"Workspace\" documentTitle=\"Workspace · Sheen\" header={<h1>Workspace</h1>} statusBar={<span>Ready</span>}><p>Application content</p></AppShell></MetaProvider>);\n}"
     },
     {
       "title": "Shared shortcut help",
-      "code": "<ThemeProvider><ShortcutProvider development={true}><AppShell label=\"Workspace\" shortcutHelp><p>Application content</p></AppShell></ShortcutProvider></ThemeProvider>"
+      "code": "import { AppShell } from \"@gemologic/sheen-patterns\";\nimport { ThemeProvider, ShortcutProvider } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ThemeProvider><ShortcutProvider development={true}><AppShell label=\"Workspace\" shortcutHelp><p>Application content</p></AppShell></ShortcutProvider></ThemeProvider>);\n}"
     }
   ],
   "variants": []

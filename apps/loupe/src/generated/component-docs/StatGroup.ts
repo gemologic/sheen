@@ -54,7 +54,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Service health",
-      "code": "<StatGroup label=\"Service health\" stats={health} />"
+      "code": "import { StatGroup } from \"@gemologic/sheen-charts\";\nimport type { StatGroupProps } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  const health = [{ label: \"Requests\", value: \"18.2k\", trend: \"up\", trendLabel: \"8 percent higher\" }, { label: \"p99\", value: \"43 ms\", trend: \"flat\", trendLabel: \"unchanged\" }] satisfies StatGroupProps[\"stats\"];\n  return (<StatGroup label=\"Service health\" stats={health} />);\n}"
     }
   ],
   "variants": []

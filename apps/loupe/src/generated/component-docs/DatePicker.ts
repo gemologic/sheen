@@ -162,7 +162,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Settlement date",
-      "code": "<DatePicker label=\"Settlement date\" name=\"settlesAt\" defaultValue={createCalendarDate(2026, 9, 10)} defaultVisibleDate={createCalendarDate(2026, 9, 1)} />"
+      "code": "import { DatePicker, createCalendarDate } from \"@gemologic/sheen-date\";\n\nexport function Example() {\n  return (<DatePicker label=\"Settlement date\" name=\"settlesAt\" defaultValue={createCalendarDate(2026, 9, 10)} defaultVisibleDate={createCalendarDate(2026, 9, 1)} />);\n}"
     }
   ],
   "variants": []

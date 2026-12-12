@@ -61,8 +61,7 @@ export default function Analysis() {
         <div>
           <h2 id="analysis-heading">Order flow analysis</h2>
           <Text id="analysis-description" tone="muted" size="caption">
-            {FLOW_SLOTS} simulated desk orders, keyed by a stable ID and streamed into Perspective on every book tick ({desk.storm() ? stormRates.book : normalRates.book} Hz).
-            The grid pivots filled quantity and marked notional by instrument and side; the chart sums notional by venue and side.
+            {FLOW_SLOTS} simulated desk orders · {desk.storm() ? stormRates.book : normalRates.book} updates per second. Compare fills by symbol and exposure by venue.
           </Text>
         </div>
       </header>

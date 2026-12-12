@@ -15,6 +15,9 @@ test("CommandPalette is scoped, fuzzy, recent, and executes runtime shortcut reg
 
   await page.getByRole("button", { name: "Open palette" }).click();
   await expect(dialog.getByText("Recent", { exact: true })).toBeVisible();
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(dialog).toBeHidden();
+  await page.getByRole("button", { name: "Open palette" }).click();
   await search.fill("jump inbox");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("status", { name: "Selected command" })).toHaveText("inbox");

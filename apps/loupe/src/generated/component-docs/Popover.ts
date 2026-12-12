@@ -118,11 +118,11 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "View options",
-      "code": "<Popover title=\"View options\" trigger=\"View options\"><Checkbox label=\"Show archived\" /></Popover>"
+      "code": "import { Popover, Checkbox } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Popover title=\"View options\" trigger=\"View options\"><Checkbox label=\"Show archived\" /></Popover>);\n}"
     },
     {
       "title": "Unavailable options",
-      "code": "<Popover title=\"Export options\" trigger=\"Export options\" disabled>Choose a format.</Popover>"
+      "code": "import { Popover } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Popover title=\"Export options\" trigger=\"Export options\" disabled>Choose a format.</Popover>);\n}"
     }
   ],
   "variants": [

@@ -1,4 +1,4 @@
-import { Button, CheckboxGroup, Input, NumberField, Select, Switch, cn, useTheme } from "@gemologic/sheen";
+import { Button, CheckboxGroup, Glyph, Input, NumberField, Select, Switch, cn, useTheme } from "@gemologic/sheen";
 import { Index, Match, Show, Switch as MatchSwitch, createMemo, createSignal, splitProps } from "solid-js";
 import type { JSX } from "solid-js";
 import type { FilterColumn, FilterNode } from "./filter.ts";
@@ -34,7 +34,7 @@ interface NodeEditorProps {
   readonly index: number;
   readonly siblingCount: number;
   readonly messages: TableMessages;
-  readonly publish: (filter: FilterNode, announcement: string) => void;
+  readonly publish: (filter: FilterNode, announcement: string, focus?: QueryBuilderPath) => void;
   readonly root: () => FilterNode;
 }
 
@@ -171,14 +171,19 @@ function changeOperator(node: FilterNode, column: QueryBuilderColumn, next: stri
 
 function StructuralActions(props: NodeEditorProps): JSX.Element {
   if (!props.structural) return null;
-  const update = (next: FilterNode, announcement: string): void => props.publish(next, announcement);
+  const sibling = (index: number): QueryBuilderPath => [...props.path.slice(0, -1), index];
+  const move = (delta: -1 | 1): void => props.publish(moveQueryNode(props.root(), props.path, delta, props.schema), props.messages.queryChanged, sibling(props.index + delta));
+  const remove = (): void => {
+    const target = props.siblingCount === 1 ? props.path.slice(0, -1) : sibling(Math.min(props.index, props.siblingCount - 2));
+    props.publish(removeQueryNode(props.root(), props.path, props.schema), props.messages.queryChanged, target);
+  };
   return <div class="sheen-query-node-actions">
     <Button variant="ghost" size="xs" aria-label={props.messages.queryMoveBefore} disabled={props.disabled || props.index === 0}
-      onClick={() => update(moveQueryNode(props.root(), props.path, -1, props.schema), props.messages.queryChanged)}>{props.messages.queryMoveBefore}</Button>
+      title={props.messages.queryMoveBefore} onClick={() => move(-1)}><Glyph name="chevron-up" /></Button>
     <Button variant="ghost" size="xs" aria-label={props.messages.queryMoveAfter} disabled={props.disabled || props.index >= props.siblingCount - 1}
-      onClick={() => update(moveQueryNode(props.root(), props.path, 1, props.schema), props.messages.queryChanged)}>{props.messages.queryMoveAfter}</Button>
-    <Button variant="ghost" size="xs" disabled={props.disabled} onClick={() => update(toggleQueryNegation(props.root(), props.path, props.schema), props.messages.queryChanged)}>{props.messages.queryNegate}</Button>
-    <Button variant="ghost" size="xs" tone="danger" disabled={props.disabled} onClick={() => update(removeQueryNode(props.root(), props.path, props.schema), props.messages.queryChanged)}>{props.messages.queryRemove}</Button>
+      title={props.messages.queryMoveAfter} onClick={() => move(1)}><Glyph name="chevron-down" /></Button>
+    <Show when={props.node.kind !== "not"}><Button variant="ghost" size="xs" disabled={props.disabled} onClick={() => props.publish(toggleQueryNegation(props.root(), props.path, props.schema), props.messages.queryChanged, props.path)}>{props.messages.queryNegate}</Button></Show>
+    <Button variant="ghost" size="xs" tone="danger" disabled={props.disabled} onClick={remove}>{props.messages.queryRemove}</Button>
   </div>;
 }
 
@@ -187,9 +192,9 @@ function GroupEditor(props: NodeEditorProps & { readonly node: GroupNode }): JSX
   const addRule = (): void => {
     const first = props.columns[0];
     if (!first) return;
-    props.publish(appendQueryChild(props.root(), props.path, defaultQueryRule(first), props.schema), props.messages.queryChanged);
+    props.publish(appendQueryChild(props.root(), props.path, defaultQueryRule(first), props.schema), props.messages.queryChanged, [...props.path, props.node.children.length]);
   };
-  const addGroup = (): void => props.publish(appendQueryChild(props.root(), props.path, Object.freeze({ kind: "and", children: Object.freeze([]) }), props.schema), props.messages.queryChanged);
+  const addGroup = (): void => props.publish(appendQueryChild(props.root(), props.path, Object.freeze({ kind: "and", children: Object.freeze([]) }), props.schema), props.messages.queryChanged, [...props.path, props.node.children.length]);
   return <fieldset class="sheen-query-group" data-query-path={pathKey(props.path)}>
     <legend>{props.messages.queryGroup}</legend>
     <div class="sheen-query-group-toolbar">
@@ -198,11 +203,11 @@ function GroupEditor(props: NodeEditorProps & { readonly node: GroupNode }): JSX
       ]} onValueChange={value => {
         if (value === "and" || value === "or") replace(Object.freeze({ kind: value, children: props.node.children }));
       }} />
-      <Button size="sm" disabled={props.disabled || props.columns.length === 0} onClick={addRule}>{props.messages.queryAddRule}</Button>
-      <Button size="sm" disabled={props.disabled} onClick={addGroup}>{props.messages.queryAddGroup}</Button>
+      <Button size="sm" disabled={props.disabled || props.columns.length === 0} onClick={addRule}><Glyph name="plus" />{props.messages.queryAddRule}</Button>
+      <Button size="sm" variant="ghost" disabled={props.disabled} onClick={addGroup}><Glyph name="plus" />{props.messages.queryAddGroup}</Button>
       <StructuralActions {...props} />
     </div>
-    <Show when={props.node.children.length > 0} fallback={<p class="sheen-query-empty">{props.messages.noResults}</p>}>
+    <Show when={props.node.children.length > 0} fallback={<p class="sheen-query-empty">{props.messages.queryEmpty}</p>}>
       <ol class="sheen-query-children"><Index each={props.node.children}>{(child, index) => <li>
         <QueryNodeEditor {...props} node={child()} path={[...props.path, index]} structural index={index} siblingCount={props.node.children.length} />
       </li>}</Index></ol>
@@ -244,7 +249,7 @@ function QueryNodeEditor(props: NodeEditorProps): JSX.Element {
   return <MatchSwitch>
     <Match when={props.node.kind === "not"}><section class="sheen-query-not" aria-label={props.messages.queryNegate} data-query-path={pathKey(props.path)}>
       <div class="sheen-query-not-toolbar"><strong>{props.messages.queryNegate}</strong>
-        <Button variant="ghost" size="xs" disabled={props.disabled} onClick={() => props.publish(toggleQueryNegation(props.root(), props.path, props.schema), props.messages.queryChanged)}>{props.messages.queryRemoveNegation}</Button>
+        <Button variant="ghost" size="xs" disabled={props.disabled} onClick={() => props.publish(toggleQueryNegation(props.root(), props.path, props.schema), props.messages.queryChanged, props.path)}>{props.messages.queryRemoveNegation}</Button>
         <StructuralActions {...props} />
       </div>
       <QueryNodeEditor {...props} node={notNode(props.node).child} path={[...props.path, 0]} structural={false} index={0} siblingCount={1} />
@@ -261,12 +266,18 @@ export function QueryBuilder(props: QueryBuilderProps): JSX.Element {
   const messages = createMemo(() => resolveTableMessages(theme.messages()));
   const schema = createMemo(() => queryBuilderFilterColumns(local.columns));
   const value = createMemo(() => parseFilter(local.value, schema()));
-  const publish = (filter: FilterNode, message: string): void => {
+  let builder: HTMLElement | undefined;
+  const publish = (filter: FilterNode, message: string, focus?: QueryBuilderPath): void => {
     local.onChange(parseFilter(filter, schema()));
     setAnnouncement("");
-    queueMicrotask(() => setAnnouncement(message));
+    queueMicrotask(() => {
+      setAnnouncement(message);
+      if (focus && builder?.isConnected) {
+        builder.querySelector<HTMLElement>(`[data-query-path="${pathKey(focus)}"] :is([data-sheen-select-trigger],button):enabled`)?.focus();
+      }
+    });
   };
-  return <section {...rest} ref={local.ref} class={cn("sheen-query-builder", local.class)} aria-label={local.label ?? messages().queryBuilder} data-disabled={local.disabled || undefined}>
+  return <section {...rest} ref={element => { builder = element; if (typeof local.ref === "function") local.ref(element); }} class={cn("sheen-query-builder", local.class)} aria-label={local.label ?? messages().queryBuilder} data-disabled={local.disabled || undefined}>
     <QueryNodeEditor node={value()} path={[]} columns={local.columns} schema={schema()} disabled={local.disabled ?? false} structural={false} index={0} siblingCount={1}
       messages={messages()} publish={publish} root={value} />
     <div class="sheen-query-announcement" role="status" aria-live="polite">{announcement()}</div>

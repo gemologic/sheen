@@ -101,7 +101,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Dirty settings",
-      "code": "<AppShell label=\"Settings\"><SettingsLayout label=\"Workspace settings\" sections={sections} dirty={false} onSave={() => {}} /></AppShell>"
+      "code": "import { AppShell, SettingsLayout } from \"@gemologic/sheen-patterns\";\nimport { Input } from \"@gemologic/sheen\";\n\nexport function Example() {\n  const sections = [{ id: \"profile\", label: \"Profile\", content: <Input label=\"Display name\" /> }];\n  return (<AppShell label=\"Settings\"><SettingsLayout label=\"Workspace settings\" sections={sections} dirty={false} onSave={() => {}} /></AppShell>);\n}"
     }
   ],
   "variants": []

@@ -1,6 +1,16 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+test("a narrow QueryBuilder on desktop keeps actions clear of the value editor", async ({ page }) => {
+  await page.setViewportSize({ width: 920, height: 780 });
+  await page.goto("/components/QueryBuilder");
+  const rule = page.locator("[data-playground-preview] .sheen-query-rule").first();
+  const input = await rule.getByRole("textbox", { name: "Value" }).boundingBox();
+  const remove = await rule.getByRole("button", { name: "Remove" }).boundingBox();
+  if (!input || !remove) throw new Error("Missing query editor or action");
+  expect(remove.x >= input.x + input.width || remove.y >= input.y + input.height).toBe(true);
+});
+
 test("nested query editing filters retained table rows and round-trips through the URL", async ({ page }) => {
   await page.goto("/query-builder");
   await expect(page.locator('[data-sheen-portal="root"]')).toHaveAttribute("data-sheen-ready", "true");
@@ -16,6 +26,7 @@ test("nested query editing filters retained table rows and round-trips through t
   const rules = builder.getByRole("group", { name: /Query rule:/ });
   await expect(rules).toHaveCount(2);
   const accountRule = rules.nth(1);
+  await expect(accountRule.locator("[data-sheen-select-trigger]").first()).toBeFocused();
   const value = accountRule.getByRole("textbox", { name: "Value", exact: true });
   await value.fill("Aperture");
   await expect(table.locator("tbody tr[data-row-id]")).toHaveCount(1);
@@ -34,6 +45,7 @@ test("nested query editing filters retained table rows and round-trips through t
   await builder.getByRole("button", { name: "Add group", exact: true }).first().press("Enter");
   const nested = builder.locator('fieldset[data-query-path="2"]');
   await expect(nested).toBeVisible();
+  await expect(nested.locator("[data-sheen-select-trigger]").first()).toBeFocused();
   await nested.getByRole("button", { name: "Add rule", exact: true }).press("Enter");
   await expect(nested.getByRole("group", { name: "Query rule: Account", exact: true })).toBeVisible();
   await nested.getByRole("button", { name: "Remove", exact: true }).last().press("Enter");

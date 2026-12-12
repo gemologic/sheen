@@ -148,7 +148,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Errors by weekday and hour",
-      "code": "<Heatmap label=\"Errors by weekday and hour\" summary=\"Errors peak around midday; one Wednesday bucket was not collected.\" xLabel=\"Hour (UTC)\" yLabel=\"Day\" valueLabel=\"Errors\" data={errorGrid} height={220} />"
+      "code": "import { Heatmap } from \"@gemologic/sheen-charts\";\n\nexport function Example() {\n  const errorGrid = { x: ['00', '06', '12', '18'], y: ['Mon', 'Tue', 'Wed'], values: new Float64Array([2, 4, 9, 5, 1, 3, 12, 6, 2, Number.NaN, 8, 4]) };\n  return (<Heatmap label=\"Errors by weekday and hour\" summary=\"Errors peak around midday; one Wednesday bucket was not collected.\" xLabel=\"Hour (UTC)\" yLabel=\"Day\" valueLabel=\"Errors\" data={errorGrid} height={220} />);\n}"
     }
   ],
   "variants": []

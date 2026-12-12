@@ -8,13 +8,13 @@ import type { PlaygroundValue } from "../component-docs/index.ts";
 import type { ComponentExampleProps } from "./index.ts";
 
 function Playground() {
-  return (<TimeZoneSelect label="Market timezone" name="timeZone" options={[{ id: "UTC", label: "UTC" }, { id: "America/New_York", label: "New York" }]} defaultValue={createTimeZone("UTC")} />);
+  return (<TimeZoneSelect label="Market timezone" name="timeZone" defaultValue={createTimeZone("UTC")} />);
 }
 
 const examples = [
   function Example0() {
     
-    return (<TimeZoneSelect label="Market timezone" name="timeZone" options={[{ id: "UTC", label: "UTC" }, { id: "America/New_York", label: "New York" }]} defaultValue={createTimeZone("UTC")} />);
+    return (<TimeZoneSelect label="Market timezone" name="timeZone" defaultValue={createTimeZone("UTC")} />);
   }
 ];
 

@@ -2,6 +2,7 @@ import { createMemo, createSignal, splitProps } from "solid-js";
 import type { JSX } from "solid-js";
 import { Combobox } from "@gemologic/sheen";
 import { createTimeZone } from "./time-zone.ts";
+import { timeZoneOptions } from "./time-zone-options.ts";
 import type { TimeZone } from "./types.ts";
 
 export interface TimeZoneOption {
@@ -13,7 +14,7 @@ export interface TimeZoneOption {
 
 export interface TimeZoneSelectProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   label: string;
-  options: readonly TimeZoneOption[];
+  options?: readonly TimeZoneOption[];
   value?: TimeZone | null;
   defaultValue?: TimeZone | null;
   onValueChange?: (value: TimeZone | null) => void;
@@ -30,20 +31,25 @@ export interface TimeZoneSelectProps extends Omit<JSX.HTMLAttributes<HTMLDivElem
   readOnly?: boolean;
 }
 
-/** An app-bounded IANA-zone combobox that never derives a hydration-sensitive host list. */
+/** A searchable IANA-zone combobox with a stable default list. */
 export function TimeZoneSelect(props: TimeZoneSelectProps): JSX.Element {
   const [local, others] = splitProps(props, ["label", "options", "value", "defaultValue", "onValueChange", "name", "form", "placeholder", "description", "error", "pending", "resultsError", "onRetry", "required", "disabled", "readOnly"]);
   const [uncontrolled, setUncontrolled] = createSignal<TimeZone | null>(local.defaultValue ?? null);
   const current = () => local.value === undefined ? uncontrolled() : local.value;
-  const options = createMemo(() => local.options.map(option => {
-    const zone = createTimeZone(option.id);
-    return {
-      value: zone.id,
-      label: option.label,
-      ...(option.description === undefined ? {} : { description: option.description }),
-      ...(option.disabled === undefined ? {} : { disabled: option.disabled }),
-    };
-  }));
+  const options = createMemo(() => {
+    if (local.options !== undefined) return local.options.map(option => {
+      const zone = createTimeZone(option.id);
+      return {
+        value: zone.id,
+        label: option.label,
+        ...(option.description === undefined ? {} : { description: option.description }),
+        ...(option.disabled === undefined ? {} : { disabled: option.disabled }),
+      };
+    });
+    const id = current()?.id;
+    if (id && !timeZoneOptions.some(option => option.value === id)) return [{ value: id, label: id }, ...timeZoneOptions];
+    return timeZoneOptions;
+  });
   const change = (value: string | null): void => {
     const next = value === null ? null : createTimeZone(value);
     if (local.value === undefined) setUncontrolled(next);

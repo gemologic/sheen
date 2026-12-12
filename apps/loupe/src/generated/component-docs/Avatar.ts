@@ -72,7 +72,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Identity fallback",
-      "code": "<Avatar label=\"Ada Lovelace\" />"
+      "code": "import { Avatar } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Avatar label=\"Ada Lovelace\" />);\n}"
     }
   ],
   "variants": [

@@ -123,7 +123,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Imperative confirmation",
-      "code": "<><Button onClick={() => { void decision.confirm({ title: \"Remove workspace?\", description: \"Saved views will be removed.\", tone: \"danger\" }); }}>Review removal</Button><decision.Dialog /></>"
+      "code": "import { Button, Dialog, createConfirm } from \"@gemologic/sheen\";\n\nexport function Example() {\n  const decision = createConfirm();\n  return (<><Button onClick={() => { void decision.confirm({ title: \"Remove workspace?\", description: \"Saved views will be removed.\", tone: \"danger\" }); }}>Review removal</Button><decision.Dialog /></>);\n}"
     }
   ],
   "variants": []

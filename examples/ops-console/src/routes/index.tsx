@@ -1,4 +1,4 @@
-import { Text } from "@gemologic/sheen";
+import { Link, Text } from "@gemologic/sheen";
 import { defineSeries } from "@gemologic/sheen-charts/core";
 import type { ChartData } from "@gemologic/sheen-charts/core";
 import { useStreamingSeries } from "@gemologic/sheen-charts/streaming";
@@ -9,7 +9,8 @@ import { PageHeader } from "@gemologic/sheen-patterns";
 import { createMemo, createSignal, onCleanup, onMount } from "solid-js";
 import { bootstrap, initialData } from "../bootstrap.ts";
 import { useConsole } from "../console.tsx";
-import { incidents } from "../lib/incidents.ts";
+import { IncidentQueue } from "../IncidentQueue.tsx";
+import { openIncidents } from "../lib/incidents.ts";
 import { METRIC_HISTORY, METRIC_INTERVAL_MS, parseMetricWindow } from "../lib/metrics.ts";
 import type { MetricWindow } from "../lib/metrics.ts";
 
@@ -113,7 +114,6 @@ export default function Overview() {
     const recentRate = meanFinite(rates, length - 60, length);
     const currentP99 = lastFinite(p99);
     const recentP99 = meanFinite(p99, length - 60, length);
-    const open = incidents.filter(incident => incident.status !== "Resolved").length;
     const change = (current: number | undefined, mean: number | undefined) => current !== undefined && mean ? (current - mean) / mean : 0;
     const rateChange = change(currentRate, recentRate);
     const p99Change = change(currentP99, recentP99);
@@ -125,7 +125,7 @@ export default function Overview() {
       currentP99 === undefined ? { label: "p99 latency", value: "No data" }
         : { label: "p99 latency", value: currentP99, format: { style: "unit", unit: "millisecond", maximumFractionDigits: 0 }, trend: direction(p99Change), trendLabel: describe(p99Change), valence: p99Change > 0.02 ? "negative" : p99Change < -0.02 ? "positive" : "neutral" },
       Number.isFinite(errorRate()) ? { label: "Error rate", value: errorRate(), format: { style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2 } } : { label: "Error rate", value: "No data" },
-      { label: "Open incidents", value: open, format: { maximumFractionDigits: 0 } },
+      { label: "Open incidents", value: openIncidents.length, format: { maximumFractionDigits: 0 } },
     ];
   });
 
@@ -137,18 +137,19 @@ export default function Overview() {
   });
 
   return <div class="ops-page">
-    <PageHeader title="Overview" />
-    <div class="ops-meta"><Text tone="muted">Live window: {range()}</Text><Text tone="muted">Gaps mark collector outages; they are never interpolated.</Text></div>
+    <PageHeader title="Overview" actions={<Link href="/incidents" variant="button" size="sm">View incidents</Link>} />
+    <div class="ops-meta"><Text tone="muted">Simulation · {range()}</Text><Text tone="muted">Gaps indicate collector outages.</Text></div>
     <StatGroup label="Service health" stats={stats()} />
     <section class="ops-charts" aria-label="Live traffic">
       <div class="ops-chart-card">
-        <TimeSeries label="Request rate" summary="Requests per second over the last five minutes, one sample per second. Breaks in the line are collector outages." xLabel="Time (UTC)"
+        <TimeSeries label="Request rate" summary="Requests per second over the last five minutes." xLabel="Time (UTC)"
           series={rateSeries} data={rate.data()} x={{ type: "time", tz: "UTC" }} y={{ format: { maximumFractionDigits: 0 } }} height={240} area live table={{ pageSize: 10, viewLabel: "View request samples" }} />
       </div>
       <div class="ops-chart-card">
-        <TimeSeries label="Latency" summary="Median and p99 response latency in milliseconds over the last five minutes. Breaks in the lines are collector outages." xLabel="Time (UTC)"
+        <TimeSeries label="Latency" summary="Median and p99 response time in milliseconds." xLabel="Time (UTC)"
           series={latencySeries} data={latency.data()} x={{ type: "time", tz: "UTC" }} y={{ format: "duration" }} height={240} live table={{ pageSize: 10, viewLabel: "View latency samples" }} />
       </div>
     </section>
+    <IncidentQueue />
   </div>;
 }

@@ -120,7 +120,7 @@ function validateValues(values: readonly string[], owner: string): void {
 }
 
 function normalized(value: string, locale: string): string {
-  return value.normalize("NFKD").replaceAll(/\p{M}/gu, "").toLocaleLowerCase(locale);
+  return value.replaceAll("_", " ").normalize("NFKD").replaceAll(/\p{M}/gu, "").toLocaleLowerCase(locale);
 }
 
 function optionFilter(model: OptionModel, mode: Accessor<ComboboxFilter>, locale: Accessor<string>): (option: ComboboxOption, input: string) => boolean {
@@ -296,6 +296,7 @@ export function Combobox(props: ComboboxProps): JSX.Element {
           setInputDirty(true);
           local.onInputChange?.(value);
         }} />
+      <Show when={!local.readOnly}><Primitive.Trigger class="sheen-combobox-toggle"><Glyph name="chevron-down" /></Primitive.Trigger></Show>
     </Primitive.Control>
     <select ref={native} id={`${id}-native`} class="sheen-select-native" aria-hidden="true" tabIndex={-1} name={local.name} form={local.form}
       required={local.required} disabled={Boolean(local.disabled || (currentValue() === null && !local.required))} aria-label={local.label}

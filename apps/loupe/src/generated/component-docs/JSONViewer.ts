@@ -113,7 +113,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "API response",
-      "code": "<JSONViewer value={response} label=\"API response\" />"
+      "code": "import { JSONViewer } from \"@gemologic/sheen-code\";\n\nexport function Example() {\n  const response = { status: \"ready\", records: [{ id: \"one\", amount: 42 }] };\n  return (<JSONViewer value={response} label=\"API response\" />);\n}"
     }
   ],
   "variants": []

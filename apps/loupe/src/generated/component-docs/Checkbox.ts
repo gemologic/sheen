@@ -165,19 +165,27 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/Checkbox.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "label": "Receive alerts"
+    },
     "controlsSupported": true,
     "template": "<Checkbox label=\"Receive alerts\" name=\"alerts\" description=\"Send alerts for this workspace.\" />",
-    "codeInsertionOffset": 93
+    "codeInsertionOffset": 93,
+    "authored": {
+      "label": {
+        "start": 10,
+        "end": 32
+      }
+    }
   },
   "examples": [
     {
       "title": "Opt in",
-      "code": "<Checkbox label=\"Receive alerts\" name=\"alerts\" description=\"Send alerts for this workspace.\" />"
+      "code": "import { Checkbox } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Checkbox label=\"Receive alerts\" name=\"alerts\" description=\"Send alerts for this workspace.\" />);\n}"
     },
     {
       "title": "Table row selector",
-      "code": "<Checkbox aria-label=\"Select invoice 1042\" name=\"selected\" value=\"1042\" />"
+      "code": "import { Checkbox } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Checkbox aria-label=\"Select invoice 1042\" name=\"selected\" value=\"1042\" />);\n}"
     }
   ],
   "variants": []

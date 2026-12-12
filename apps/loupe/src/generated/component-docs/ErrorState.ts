@@ -73,7 +73,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Permission boundary",
-      "code": "<ErrorState kind=\"permission-denied\" description=\"Ask your workspace administrator for access.\" />"
+      "code": "import { ErrorState } from \"@gemologic/sheen-patterns\";\n\nexport function Example() {\n  return (<ErrorState kind=\"permission-denied\" description=\"Ask your workspace administrator for access.\" />);\n}"
     }
   ],
   "variants": []

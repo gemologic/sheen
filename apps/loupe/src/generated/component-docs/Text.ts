@@ -70,75 +70,85 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Typography.tsx",
   "playground": {
     "defaults": {
-      "size": "ui",
-      "tone": "default",
-      "numeric": false
+      "numeric": false,
+      "tone": "muted",
+      "size": "caption"
     },
     "controlsSupported": true,
     "template": "<Text tone=\"muted\" size=\"caption\">Updated recently</Text>",
-    "codeInsertionOffset": 33
+    "codeInsertionOffset": 33,
+    "authored": {
+      "tone": {
+        "start": 6,
+        "end": 18
+      },
+      "size": {
+        "start": 19,
+        "end": 33
+      }
+    }
   },
   "examples": [
     {
       "title": "Text example",
-      "code": "<Text tone=\"muted\" size=\"caption\">Updated recently</Text>"
+      "code": "import { Text } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Text tone=\"muted\" size=\"caption\">Updated recently</Text>);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: caption",
       "values": {
-        "size": "caption",
-        "tone": "default",
-        "numeric": false
+        "numeric": false,
+        "tone": "muted",
+        "size": "caption"
       }
     },
     {
       "label": "size: ui-sm",
       "values": {
-        "size": "ui-sm",
-        "tone": "default",
-        "numeric": false
+        "numeric": false,
+        "tone": "muted",
+        "size": "ui-sm"
       }
     },
     {
       "label": "size: ui",
       "values": {
-        "size": "ui",
-        "tone": "default",
-        "numeric": false
+        "numeric": false,
+        "tone": "muted",
+        "size": "ui"
       }
     },
     {
       "label": "size: body",
       "values": {
-        "size": "body",
-        "tone": "default",
-        "numeric": false
+        "numeric": false,
+        "tone": "muted",
+        "size": "body"
       }
     },
     {
       "label": "size: lead",
       "values": {
-        "size": "lead",
-        "tone": "default",
-        "numeric": false
+        "numeric": false,
+        "tone": "muted",
+        "size": "lead"
       }
     },
     {
       "label": "tone: default",
       "values": {
-        "size": "ui",
+        "numeric": false,
         "tone": "default",
-        "numeric": false
+        "size": "caption"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "size": "ui",
+        "numeric": false,
         "tone": "muted",
-        "numeric": false
+        "size": "caption"
       }
     }
   ]

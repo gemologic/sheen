@@ -87,13 +87,13 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {},
     "controlsSupported": false,
-    "template": "<LogViewer entries={entries} label=\"Deployment logs\" />",
-    "codeInsertionOffset": 53
+    "template": "<LogViewer initialHeight={160} entries={entries} label=\"Deployment logs\" />",
+    "codeInsertionOffset": 73
   },
   "examples": [
     {
       "title": "Deployment logs",
-      "code": "<LogViewer entries={entries} label=\"Deployment logs\" />"
+      "code": "import { LogViewer } from \"@gemologic/sheen-code\";\nimport type { LogEntry } from \"@gemologic/sheen-code/log-viewer\";\n\nexport function Example() {\n  const entries = [{ id: \"one\", timestamp: \"2026-09-09T12:00:00Z\", level: \"info\", message: \"Deployment started\" }, { id: \"two\", timestamp: \"2026-09-09T12:00:03Z\", level: \"warn\", message: \"Waiting for worker\" }, { id: \"three\", timestamp: \"2026-09-09T12:00:08Z\", level: \"info\", message: \"Worker ready\" }] satisfies readonly LogEntry[];\n  return (<LogViewer initialHeight={160} entries={entries} label=\"Deployment logs\" />);\n}"
     }
   ],
   "variants": []

@@ -133,16 +133,28 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {
       "periodLabel": "Billing period",
-      "headingLevel": 2
+      "headingLevel": 2,
+      "title": "Pricing",
+      "currency": "USD"
     },
     "controlsSupported": true,
     "template": "<PricingTable title=\"Pricing\" currency=\"USD\" periods={[{ value: \"month\", label: \"Monthly\", suffix: \"/ month\" }, { value: \"year\", label: \"Yearly\", suffix: \"/ year\" }]} plans={[{ id: \"team\", name: \"Team\", prices: { month: 29, year: 290 }, features: [\"Unlimited projects\", \"Email support\"], action: <Link href=\"/signup?plan=team\" variant=\"button\">Start with Team</Link> }, { id: \"scale\", name: \"Scale\", priceLabel: \"Custom\", highlighted: true, badge: \"Popular\", features: [\"SSO\", \"Audit log\"], action: <Link href=\"/contact\" variant=\"button\">Contact sales</Link> }]} />",
-    "codeInsertionOffset": 563
+    "codeInsertionOffset": 563,
+    "authored": {
+      "title": {
+        "start": 14,
+        "end": 29
+      },
+      "currency": {
+        "start": 30,
+        "end": 44
+      }
+    }
   },
   "examples": [
     {
       "title": "Monthly and yearly plans",
-      "code": "<PricingTable title=\"Pricing\" currency=\"USD\" periods={[{ value: \"month\", label: \"Monthly\", suffix: \"/ month\" }, { value: \"year\", label: \"Yearly\", suffix: \"/ year\" }]} plans={[{ id: \"team\", name: \"Team\", prices: { month: 29, year: 290 }, features: [\"Unlimited projects\", \"Email support\"], action: <Link href=\"/signup?plan=team\" variant=\"button\">Start with Team</Link> }, { id: \"scale\", name: \"Scale\", priceLabel: \"Custom\", highlighted: true, badge: \"Popular\", features: [\"SSO\", \"Audit log\"], action: <Link href=\"/contact\" variant=\"button\">Contact sales</Link> }]} />"
+      "code": "import { PricingTable } from \"@gemologic/sheen-patterns/marketing\";\nimport { Link } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<PricingTable title=\"Pricing\" currency=\"USD\" periods={[{ value: \"month\", label: \"Monthly\", suffix: \"/ month\" }, { value: \"year\", label: \"Yearly\", suffix: \"/ year\" }]} plans={[{ id: \"team\", name: \"Team\", prices: { month: 29, year: 290 }, features: [\"Unlimited projects\", \"Email support\"], action: <Link href=\"/signup?plan=team\" variant=\"button\">Start with Team</Link> }, { id: \"scale\", name: \"Scale\", priceLabel: \"Custom\", highlighted: true, badge: \"Popular\", features: [\"SSO\", \"Audit log\"], action: <Link href=\"/contact\" variant=\"button\">Contact sales</Link> }]} />);\n}"
     }
   ],
   "variants": [
@@ -150,28 +162,36 @@ export const componentDoc = Object.freeze({
       "label": "headingLevel: 2",
       "values": {
         "periodLabel": "Billing period",
-        "headingLevel": 2
+        "headingLevel": 2,
+        "title": "Pricing",
+        "currency": "USD"
       }
     },
     {
       "label": "headingLevel: 3",
       "values": {
         "periodLabel": "Billing period",
-        "headingLevel": 3
+        "headingLevel": 3,
+        "title": "Pricing",
+        "currency": "USD"
       }
     },
     {
       "label": "headingLevel: 4",
       "values": {
         "periodLabel": "Billing period",
-        "headingLevel": 4
+        "headingLevel": 4,
+        "title": "Pricing",
+        "currency": "USD"
       }
     },
     {
       "label": "headingLevel: 5",
       "values": {
         "periodLabel": "Billing period",
-        "headingLevel": 5
+        "headingLevel": 5,
+        "title": "Pricing",
+        "currency": "USD"
       }
     }
   ]

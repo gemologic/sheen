@@ -98,29 +98,38 @@ export const componentDoc = Object.freeze({
   "source": "packages/patterns/src/AuthLayout.tsx",
   "playground": {
     "defaults": {
-      "contentWidth": "sm"
+      "contentWidth": "sm",
+      "title": "Welcome back"
     },
     "controlsSupported": true,
     "template": "<FocusedAuthLayout brand={<strong>Northstar</strong>} title=\"Welcome back\" description=\"Use your organization account.\"><Button variant=\"solid\" tone=\"accent\">Continue with SSO</Button></FocusedAuthLayout>",
-    "codeInsertionOffset": 119
+    "codeInsertionOffset": 119,
+    "authored": {
+      "title": {
+        "start": 54,
+        "end": 74
+      }
+    }
   },
   "examples": [
     {
       "title": "OIDC-only sign in",
-      "code": "<FocusedAuthLayout brand={<strong>Northstar</strong>} title=\"Welcome back\" description=\"Use your organization account.\"><Button variant=\"solid\" tone=\"accent\">Continue with SSO</Button></FocusedAuthLayout>"
+      "code": "import { FocusedAuthLayout } from \"@gemologic/sheen-patterns/auth\";\nimport { Button } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<FocusedAuthLayout brand={<strong>Northstar</strong>} title=\"Welcome back\" description=\"Use your organization account.\"><Button variant=\"solid\" tone=\"accent\">Continue with SSO</Button></FocusedAuthLayout>);\n}"
     }
   ],
   "variants": [
     {
       "label": "contentWidth: sm",
       "values": {
-        "contentWidth": "sm"
+        "contentWidth": "sm",
+        "title": "Welcome back"
       }
     },
     {
       "label": "contentWidth: md",
       "values": {
-        "contentWidth": "md"
+        "contentWidth": "md",
+        "title": "Welcome back"
       }
     }
   ]

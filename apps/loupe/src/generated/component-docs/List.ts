@@ -83,43 +83,53 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/List.tsx",
   "playground": {
     "defaults": {
-      "dividers": false,
       "density": "default",
-      "inset": false
+      "inset": true,
+      "dividers": true
     },
     "controlsSupported": true,
     "template": "<List inset dividers>\n  <ListItem href=\"/incidents/42\" title=\"INC-42 · API latency\" description=\"Investigating · Public API\" trailing={<Badge tone=\"warning\">SEV2</Badge>} />\n</List>",
-    "codeInsertionOffset": 20
+    "codeInsertionOffset": 20,
+    "authored": {
+      "inset": {
+        "start": 6,
+        "end": 11
+      },
+      "dividers": {
+        "start": 12,
+        "end": 20
+      }
+    }
   },
   "examples": [
     {
       "title": "Navigable rows",
-      "code": "<List inset dividers>\n  <ListItem href=\"/incidents/42\" title=\"INC-42 · API latency\" description=\"Investigating · Public API\" trailing={<Badge tone=\"warning\">SEV2</Badge>} />\n</List>"
+      "code": "import { List, ListItem, Badge } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<List inset dividers>\n    <ListItem href=\"/incidents/42\" title=\"INC-42 · API latency\" description=\"Investigating · Public API\" trailing={<Badge tone=\"warning\">SEV2</Badge>} />\n  </List>);\n}"
     }
   ],
   "variants": [
     {
       "label": "density: compact",
       "values": {
-        "dividers": false,
         "density": "compact",
-        "inset": false
+        "inset": true,
+        "dividers": true
       }
     },
     {
       "label": "density: default",
       "values": {
-        "dividers": false,
         "density": "default",
-        "inset": false
+        "inset": true,
+        "dividers": true
       }
     },
     {
       "label": "density: comfortable",
       "values": {
-        "dividers": false,
         "density": "comfortable",
-        "inset": false
+        "inset": true,
+        "dividers": true
       }
     }
   ]

@@ -184,203 +184,213 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/theme/ThemeProvider.tsx",
   "playground": {
     "defaults": {
-      "defaultMode": "dark",
       "defaultDensity": "comfortable",
       "defaultRadius": "soft",
       "defaultMotion": "full",
       "direction": "ltr",
-      "locale": "en-US",
-      "hydration": "client"
+      "hydration": "client",
+      "defaultMode": "dark",
+      "locale": "en-US"
     },
     "controlsSupported": true,
     "template": "<ThemeProvider defaultMode=\"dark\" locale=\"en-US\"><Button>Save</Button></ThemeProvider>",
-    "codeInsertionOffset": 48
+    "codeInsertionOffset": 48,
+    "authored": {
+      "defaultMode": {
+        "start": 15,
+        "end": 33
+      },
+      "locale": {
+        "start": 34,
+        "end": 48
+      }
+    }
   },
   "examples": [
     {
       "title": "Dark application root",
-      "code": "<ThemeProvider defaultMode=\"dark\" locale=\"en-US\"><Button>Save</Button></ThemeProvider>"
+      "code": "import { ThemeProvider, Button } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<ThemeProvider defaultMode=\"dark\" locale=\"en-US\"><Button>Save</Button></ThemeProvider>);\n}"
     }
   ],
   "variants": [
     {
       "label": "defaultMode: dark",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "comfortable",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "defaultMode: light",
       "values": {
-        "defaultMode": "light",
         "defaultDensity": "comfortable",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "light",
+        "locale": "en-US"
       }
     },
     {
       "label": "defaultMode: system",
       "values": {
-        "defaultMode": "system",
         "defaultDensity": "comfortable",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "system",
+        "locale": "en-US"
       }
     },
     {
       "label": "defaultDensity: compact",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "compact",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "defaultDensity: comfortable",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "comfortable",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "defaultDensity: spacious",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "spacious",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "defaultRadius: sharp",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "comfortable",
         "defaultRadius": "sharp",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "defaultRadius: soft",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "comfortable",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "defaultRadius: round",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "comfortable",
         "defaultRadius": "round",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "defaultMotion: full",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "comfortable",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "defaultMotion: reduced",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "comfortable",
         "defaultRadius": "soft",
         "defaultMotion": "reduced",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "direction: ltr",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "comfortable",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "direction: rtl",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "comfortable",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "rtl",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "hydration: client",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "comfortable",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "client"
+        "hydration": "client",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     },
     {
       "label": "hydration: cookie",
       "values": {
-        "defaultMode": "dark",
         "defaultDensity": "comfortable",
         "defaultRadius": "soft",
         "defaultMotion": "full",
         "direction": "ltr",
-        "locale": "en-US",
-        "hydration": "cookie"
+        "hydration": "cookie",
+        "defaultMode": "dark",
+        "locale": "en-US"
       }
     }
   ]

@@ -1,4 +1,4 @@
-import { Badge, Link, NumberText, Text } from "@gemologic/sheen";
+import { Badge, Combobox, Link, NumberText, Text } from "@gemologic/sheen";
 import type { ToastController, ToastId, ToastOptions } from "@gemologic/sheen";
 import { defineSeries } from "@gemologic/sheen-charts/core";
 import type { ChartData } from "@gemologic/sheen-charts/core";
@@ -19,6 +19,7 @@ import { parseOrderResponse } from "../lib/orders.ts";
 import type { OrderRequest, PlannedFill, Side } from "../lib/orders.ts";
 import { OrderTicket } from "../order-ticket.tsx";
 
+const symbolOptions = instruments.map(item => ({ value: item.symbol, label: `${item.symbol} · ${item.name}` }));
 const priceSeries = defineSeries([
   { key: "last", label: "Last", color: "foreground" },
   { key: "bid", label: "Bid", color: "chart-2", encoding: "dashed", hidden: true },
@@ -160,7 +161,7 @@ export default function Desk() {
   });
   const watchColumns = defineColumns<WatchRow>([
     { id: "symbol", header: "Symbol", accessor: row => row.id, width: 96, pin: "start", search: true, cellDependencies: [],
-      cell: value => <Link href={`/?symbol=${String(value)}`} variant="quiet">{String(value)}</Link> },
+      cell: value => <Link href={`/?symbol=${String(value)}`} variant="quiet" aria-current={value === symbol() ? "page" : undefined}>{String(value)}</Link> },
     { id: "name", header: "Name", accessor: row => row.name, search: true, width: "fill", minWidth: 120 },
     { id: "last", header: "Last", accessor: row => finite(row.last), numeric: true, sort: "number", width: 96, cellDependencies: ["halted"], flash: true,
       cell: (value, row) => row.halted ? <Badge tone="warning" size="sm">Halted</Badge> : <NumberText value={Number(value)} format={priceFormat} /> },
@@ -267,17 +268,20 @@ export default function Desk() {
 
   return <div class="md-desk">
     <section class="md-panel md-watchlist" aria-labelledby="watchlist-heading">
-      <header><h2 id="watchlist-heading">Watchlist</h2><Text tone="muted" size="caption">{instruments.length} instruments</Text></header>
+      <header><h2 id="watchlist-heading">Watchlist</h2><Text tone="muted" size="caption">Simulated · {instruments.length} instruments · {desk.storm() ? stormRates.watch : normalRates.watch} Hz</Text></header>
       <DataTable data={watchRows()} columns={watchColumns} getRowId={row => row.id} caption="Watchlist" density="compact" pagination={false}
         search={{ placeholder: "Filter symbols" }} filterBar={false} columnControls={false} export={false} initialViewportHeight={640}
         onRowActivate={row => router.navigate(`/?symbol=${row.id}`, { scroll: false })} />
     </section>
     <section class="md-panel md-detail" aria-labelledby="instrument-heading">
       <header>
-        <div><h2 id="instrument-heading">{instrument().symbol} · {instrument().name}</h2><Text tone="muted" size="caption">{instrument().venue} · times in {timeZoneLabel()}</Text></div>
+        <Combobox class="md-symbol-picker" label="Instrument" options={symbolOptions} value={symbol()} onValueChange={value => {
+          if (value && value !== symbol()) router.navigate(`/?symbol=${value}`, { scroll: false });
+        }} />
+        <div class="md-instrument"><h2 id="instrument-heading">{instrument().symbol} · {instrument().name}</h2><Text tone="muted" size="caption">{instrument().venue} · times in {timeZoneLabel()}</Text></div>
         <div class="md-quote" data-testid="quote">
           {Number.isFinite(currentQuote().last) ? <>
-            <span class="md-last"><NumberText value={currentQuote().last} format={priceFormat} flash tween /></span>
+            <span class="md-last"><NumberText value={currentQuote().last} format={priceFormat} flash /></span>
             <span>Bid <NumberText value={currentQuote().bid} format={priceFormat} /></span>
             <span>Ask <NumberText value={currentQuote().ask} format={priceFormat} /></span>
             <Change value={(currentQuote().last - instrument().open) / instrument().open} format={{ style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2 }} />
@@ -286,7 +290,7 @@ export default function Desk() {
         </div>
       </header>
       <div class="md-detail-body">
-      <TimeSeries label={`${instrument().symbol} price`} summary="Last, bid, and ask prices. Gaps are trading halts; prices are never carried across them." xLabel={`Time (${timeZoneLabel()})`}
+      <TimeSeries label={`${instrument().symbol} price`} summary="Last, bid and ask. Gaps indicate trading halts." xLabel={`Time (${timeZoneLabel()})`}
         series={priceSeries} data={stream.data()} x={{ type: "time", tz: desk.timeZone() }} y={{ format: priceFormat, zero: false }} height={280} loading={!chartReady()} tooltip area live
         table={{ pageSize: 20, viewLabel: "View price samples" }} />
       <div class="md-book">
@@ -297,12 +301,12 @@ export default function Desk() {
       </div>
     </section>
     <section class="md-panel md-blotter" aria-labelledby="blotter-heading">
-      <header><h2 id="blotter-heading">Blotter</h2><Text tone="muted" size="caption">P&amp;L marks to the live last price</Text></header>
+      <header><h2 id="blotter-heading">Blotter</h2><Text tone="muted" size="caption">{blotter().length ? "P&L uses the live last price" : "Choose New order to simulate a trade"}</Text></header>
       <DataTable data={blotter()} columns={blotterColumns} getRowId={row => row.id} caption="Order blotter" density="compact" pagination={false}
         search={{ placeholder: "Filter orders" }} filterBar={false} export={false} initialViewportHeight={220} actions={blotterActions} selection={{ mode: "multiple", onChange: () => undefined }} />
     </section>
     <StatusBar class="md-status" connection="connected" counts={[{ label: "Chart samples", value: stream.size() }, { label: "Publications / s", value: clock.publications() }, { label: "Dropped", value: stream.dropped() }, { label: "Rejected", value: stream.rejected() }]}>
-      <span data-testid="feed-mode">{desk.storm() ? "Tick storm: 60 Hz chart, 20 Hz tables" : "Normal: 30 Hz chart, 10 Hz tables"}</span>
+      <span data-testid="feed-mode">{desk.storm() ? "Tick storm: 60 Hz chart, 20 Hz book" : "Normal: 30 Hz chart, 10 Hz book"}</span>
     </StatusBar>
   </div>;
 }

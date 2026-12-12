@@ -18,7 +18,7 @@ export interface DateTimePickerProps extends Omit<JSX.FieldsetHTMLAttributes<HTM
   defaultValue?: DateTime | null;
   onValueChange?: (value: DateTime | null) => void;
   onResolution?: (resolution: DateTimeResolution) => void;
-  timeZoneOptions: readonly TimeZoneOption[];
+  timeZoneOptions?: readonly TimeZoneOption[];
   timeZonePending?: boolean;
   timeZoneError?: string;
   onTimeZoneRetry?: () => void;
@@ -159,7 +159,7 @@ export function DateTimePicker(props: DateTimePickerProps): JSX.Element {
         {...(local.locale === undefined ? {} : { locale: local.locale })} {...(local.hourCycle === undefined ? {} : { hourCycle: local.hourCycle })}
         {...(local.granularity === undefined ? {} : { granularity: local.granularity })}
         required={local.required ?? false} disabled={local.disabled ?? false} readOnly={local.readOnly ?? false} />
-      <TimeZoneSelect label={local.timeZoneLabel ?? "Time zone"} options={local.timeZoneOptions} value={draftZone()} onValueChange={changeZone}
+      <TimeZoneSelect label={local.timeZoneLabel ?? "Time zone"} {...(local.timeZoneOptions === undefined ? {} : { options: local.timeZoneOptions })} value={draftZone()} onValueChange={changeZone}
         pending={local.timeZonePending ?? false} {...(local.timeZoneError === undefined ? {} : { resultsError: local.timeZoneError })}
         {...(local.onTimeZoneRetry === undefined ? {} : { onRetry: local.onTimeZoneRetry })}
         required={local.required ?? false} disabled={local.disabled ?? false} readOnly={local.readOnly ?? false} />

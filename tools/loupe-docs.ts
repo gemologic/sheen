@@ -30,20 +30,34 @@ function controlExpression(name: string, prop: ManifestProp, variable: string): 
   return `typeof ${variable} === "string" ? ${variable} : undefined`;
 }
 
-function insertionOffset(name: string, code: string): number | null {
+function playgroundTarget(name: string, code: string, props: LoupeDocSource["props"]) {
   const prefix = "const preview = () => (";
   const project = new Project({ useInMemoryFileSystem: true });
   const source = project.createSourceFile("preview.tsx", `${prefix}${code});`, { scriptKind: ScriptKind.TSX });
   const target = source.getDescendants().find(node =>
     (Node.isJsxOpeningElement(node) || Node.isJsxSelfClosingElement(node)) && node.getTagNameNode().getText() === name
   );
-  if (!target) return null;
+  const authored: Record<string, { start: number; end: number }> = {};
+  const initial: Record<string, string | boolean | number> = {};
+  if (!target || !(Node.isJsxSelfClosingElement(target) || Node.isJsxOpeningElement(target))) return { offset: null, authored, initial };
+  for (const attribute of target.getAttributes()) {
+    if (!Node.isJsxAttribute(attribute)) continue;
+    const key = attribute.getNameNode().getText();
+    if (!props[key]?.control || props[key]?.inherited) continue;
+    authored[key] = { start: attribute.getStart() - prefix.length, end: attribute.getEnd() - prefix.length };
+    const initializer = attribute.getInitializer();
+    const value = Node.isJsxExpression(initializer) ? initializer.getExpression() : initializer;
+    if (!initializer || Node.isTrueLiteral(value)) initial[key] = true;
+    else if (Node.isFalseLiteral(value)) initial[key] = false;
+    else if (Node.isStringLiteral(value) || Node.isNumericLiteral(value)) initial[key] = value.getLiteralValue();
+  }
   const closingLength = Node.isJsxSelfClosingElement(target) ? 2 : 1;
-  return target.getEnd() - closingLength - prefix.length;
+  return { offset: target.getEnd() - closingLength - prefix.length, authored, initial };
 }
 
 interface PlaygroundShape {
   readonly offset: number | null;
+  readonly authored: Readonly<Record<string, { start: number; end: number }>>;
   readonly controls: readonly (readonly [string, ManifestProp])[];
   readonly supportsControls: boolean;
   readonly defaults: Readonly<Record<string, unknown>>;
@@ -52,11 +66,11 @@ interface PlaygroundShape {
 function playgroundShape(source: LoupeDocSource): PlaygroundShape {
   const first = source.metadata.examples[0];
   if (!first) throw new Error(`${source.metadata.name} requires an example`);
-  const offset = insertionOffset(source.metadata.name, first.code);
+  const { offset, authored, initial } = playgroundTarget(source.metadata.name, first.code, source.props);
   const controls = Object.entries(source.props).filter(([, prop]) => !prop.inherited && prop.control);
   const supportsControls = offset !== null && controls.length > 0;
-  const defaults = Object.fromEntries(controls.flatMap(([name, prop]) => "default" in prop ? [[name, prop.default]] : []));
-  return { offset, controls, supportsControls, defaults };
+  const defaults = Object.fromEntries(controls.flatMap(([name, prop]) => !(name in authored) && "default" in prop ? [[name, prop.default]] : []));
+  return { offset, authored, controls, supportsControls, defaults: { ...defaults, ...initial } };
 }
 
 function generatedModule(source: LoupeDocSource): string {
@@ -144,10 +158,23 @@ export const componentIndex = Object.freeze(${JSON.stringify(sources.map(compone
 `;
 }
 
+function exampleSource(source: LoupeDocSource, example: ComponentMetadata["examples"][number]): string {
+  const body = [example.setup, `return (${example.code});`].filter(Boolean).join("\n").replaceAll("\n", "\n  ");
+  const module = `export function Example() {\n  ${body}\n}`;
+  const project = new Project({ useInMemoryFileSystem: true });
+  const file = project.createSourceFile("example.tsx", module, { scriptKind: ScriptKind.TSX });
+  const names = new Set(file.getDescendants().filter(Node.isIdentifier).map(node => node.getText()));
+  const used = source.runtimeExports.filter(name => names.has(name));
+  return [
+    used.length ? `import { ${used.join(", ")} } from "${source.packageName}";` : "",
+    example.imports,
+  ].filter(Boolean).join("\n") + "\n\n" + module;
+}
+
 function generatedDoc(source: LoupeDocSource): string {
   const first = source.metadata.examples[0];
   if (!first) throw new Error(`${source.metadata.name} requires an example`);
-  const { offset, controls, supportsControls, defaults } = playgroundShape(source);
+  const { offset, authored, controls, supportsControls, defaults } = playgroundShape(source);
   const variants = supportsControls ? controls.flatMap(([name, prop]) => prop.control?.kind === "select" ? prop.control.values.map(value => ({
     label: `${name}: ${String(value)}`,
     values: { ...defaults, [name]: value },
@@ -166,8 +193,8 @@ function generatedDoc(source: LoupeDocSource): string {
     a11y: source.metadata.a11y,
     guidance: source.metadata.guidance,
     source: source.source,
-    playground: { defaults, controlsSupported: supportsControls, template: first.code, codeInsertionOffset: offset },
-    examples: source.metadata.examples.map(example => ({ title: example.title, code: example.code })),
+    playground: { defaults, controlsSupported: supportsControls, template: first.code, codeInsertionOffset: offset, ...(Object.keys(authored).length ? { authored } : {}) },
+    examples: source.metadata.examples.map(example => ({ title: example.title, code: exampleSource(source, example) })),
     variants,
   };
   return `// Generated by tools/build-manifest.ts. Do not edit.
@@ -206,6 +233,7 @@ export interface ComponentPlayground {
   readonly controlsSupported: boolean;
   readonly template: string;
   readonly codeInsertionOffset: number | null;
+  readonly authored?: Readonly<Record<string, { readonly start: number; readonly end: number }>>;
 }
 export interface ComponentDoc {
   readonly name: string;

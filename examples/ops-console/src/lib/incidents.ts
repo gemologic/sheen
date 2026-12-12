@@ -36,14 +36,25 @@ const symptoms = ["elevated 5xx responses", "p99 latency regression", "queue bac
 const people = ["Ada Lovelace", "Grace Hopper", "Margaret Hamilton", "Katherine Johnson", "Radia Perlman", "Barbara Liskov"] as const;
 const messages = [
   "Paged the owning team and opened a bridge.",
-  "Rolled back the most recent deploy in the affected region.",
-  "Error budget burn is slowing; continuing to watch.",
-  "Shifted 30% of traffic to the secondary region.",
-  "Identified a saturated connection pool on the primary.",
-  "Customer support notified; status page updated.",
-  "Applied a rate limit to the noisy tenant.",
-  "Metrics back within SLO for ten minutes.",
+  "Assigned a commander and confirmed the affected service.",
+  "Shared the initial impact assessment with support.",
+  "Compared affected requests with the previous release.",
+  "Updated the incident brief with the latest samples.",
+  "Reviewed mitigation options with the owning team.",
 ] as const;
+
+function updateMessage(incident: Incident, serial: number, base: number): string {
+  if (serial === base && incident.status === "Resolved") return "Verified recovery and closed the incident.";
+  if (serial === base && incident.status === "Mitigated") return "Applied mitigation and started monitoring recovery.";
+  if (serial <= base) return messages[serial - 1] ?? "Reviewed service health.";
+  const sample = hash32(SEED + 7, serial);
+  switch (serial % 4) {
+    case 0: return `Checked ${incident.service} across ${3 + sample % 5} regions.`;
+    case 1: return `Reviewed ${10 + sample % 90} recent request traces.`;
+    case 2: return `Measured p99 latency of ${100 + sample % 250} ms.`;
+    default: return `Counted ${1 + sample % 20} failed requests in the last 15 seconds.`;
+  }
+}
 
 export const incidents: readonly Incident[] = Object.freeze(Array.from({ length: 48 }, (_, index): Incident => {
   const severityRoll = unit(SEED, index);
@@ -59,6 +70,10 @@ export const incidents: readonly Incident[] = Object.freeze(Array.from({ length:
   });
 }));
 
+/** Investigations first, then mitigations. Preserve newest first within a severity. */
+export const openIncidents = incidents.filter(incident => incident.status !== "Resolved")
+  .sort((a, b) => a.status.localeCompare(b.status) || a.severity.localeCompare(b.severity));
+
 export function findIncident(id: string): Incident | undefined {
   return incidents.find(incident => incident.id === id);
 }
@@ -73,7 +88,7 @@ export function incidentDetail(incident: Incident, nowMs: number): IncidentDetai
   const updates = Array.from({ length: visible }, (_, offset): IncidentUpdate => {
     const serial = revision - offset;
     const at = serial <= base ? incident.startedAt + serial * 420_000 : ORIGIN + (serial - base) * UPDATE_INTERVAL_MS;
-    return { id: `${incident.id}-u${serial}`, at, author: pick(people, SEED + 6, index * 97 + serial), message: pick(messages, SEED + 7, index * 89 + serial) };
+    return { id: `${incident.id}-u${serial}`, at, author: pick(people, SEED + 6, index * 97 + serial), message: updateMessage(incident, serial, base) };
   });
   return { id: incident.id, revision, updates };
 }

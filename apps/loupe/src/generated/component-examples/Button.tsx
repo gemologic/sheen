@@ -3,7 +3,7 @@ import { Show } from "solid-js";
 import type { ComponentProps } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { ThemeProvider, ThemeScope, useTheme, defaultThemeState, resolveThemeState, readThemeState, createThemeScript, createKeyboardHydrationScript, Button, buttonVariants, Input, Dialog, Drawer, Sheet, AlertDialog, ConfirmDialog, createConfirm, Tooltip, createShortcutRegistry, ShortcutProvider, useShortcut, useShortcutLabel, usePendingShortcut, useShortcutBindings, useShortcutCommands, formatShortcut, ShortcutSheet, ShortcutPending, ShortcutScope, LinkTooltip, TooltipTrigger, Popover, DropdownMenu, ContextMenu, CommandPalette, commandPaletteFilter, cn, flashChange, useOnlineStatus, useIsWindowFocused, optimistic, createToaster, Toast, Toaster, englishMessages, useNumberFormatter, useDateFormatter, Stack, Row, Cluster, Grid, Container, Center, Spacer, Text, Heading, Code, Kbd, Prose, Glyph, glyphNames, createMediaQuery, useBreakpoint, breakpointNames, breakpointQuery, breakpoints, List, ListItem, NumberText, Badge, Tag, Surface, Card, Separator, Alert, Banner, Callout, DescriptionList, DescriptionTerm, DescriptionDetails, Skeleton, EmptyState, Spinner, Field, InputGroup, Form, FormSection, FormActions, SearchInput, Textarea, EditableTextField, Checkbox, Switch, CheckboxGroup, RadioGroup, SegmentedControl, TagInput, FileDropzone, ActivityTimeline, Stepper, Select, Combobox, MultiCombobox, Table, TableCaption, TableHead, TableBody, TableFoot, TableRow, TableHeaderCell, TableCell, Breadcrumb, Collapsible, Accordion, AccordionItem, Tabs, NavList, NavItem, ScrollArea, ButtonGroup, IconButton, Link, Pagination, Avatar, AvatarGroup, Progress, Meter, NumberField, Slider, RangeSlider, Tree, TreeItem, Resizable, ResizablePanel, ResizableHandle, PromptInput, Message, Conversation, StreamingText } from "@gemologic/sheen";
-
+import { createSignal } from "solid-js";
 import type { PlaygroundValue } from "../component-docs/index.ts";
 import type { ComponentExampleProps } from "./index.ts";
 
@@ -23,22 +23,28 @@ function Playground(props: { readonly values: Readonly<Record<string, Playground
         ...(controlled2 === undefined ? {} : { "size": controlled2 }),
         ...(controlled3 === undefined ? {} : { "loading": controlled3 })
     } satisfies Partial<ComponentProps<typeof Button>>;
-    return (<Button {...controlledProps}>Cancel</Button>);
+    return (<ButtonGroup label="Form actions">
+  <Button variant="solid" tone="accent" {...controlledProps}>Save changes</Button>
+  <Button>Cancel</Button>
+</ButtonGroup>);
   }}</Show>;
 }
 
 const examples = [
   function Example0() {
     
-    return (<Button>Cancel</Button>);
+    return (<ButtonGroup label="Form actions">
+  <Button variant="solid" tone="accent">Save changes</Button>
+  <Button>Cancel</Button>
+</ButtonGroup>);
   },
   function Example1() {
     
-    return (<Button variant="solid" tone="accent">Save changes</Button>);
+    return (<Button>Cancel</Button>);
   },
   function Example2() {
-    
-    return (<Button shortcut={{ keys: "mod+s", scope: "global", label: "Save changes", group: "Editing" }}>Save changes</Button>);
+    const [saved, setSaved] = createSignal(false);
+    return (<ShortcutProvider development><ShortcutScope scope="form"><Button shortcut={{ keys: "mod+s", scope: "form", label: "Save changes", group: "Editing" }} onClick={() => setSaved(true)}>{saved() ? "Saved" : "Save changes"}</Button></ShortcutScope></ShortcutProvider>);
   }
 ];
 

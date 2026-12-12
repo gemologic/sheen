@@ -65,13 +65,13 @@ export const componentDoc = Object.freeze({
   "playground": {
     "defaults": {},
     "controlsSupported": false,
-    "template": "<ShortcutProvider development={true}><p>Workspace</p></ShortcutProvider>",
-    "codeInsertionOffset": 36
+    "template": "<ShortcutProvider platform=\"other\" development><ShortcutScope scope=\"workspace\"><Stack gap=\"sm\"><Button shortcut={{ keys: \"alt+w\", scope: \"workspace\", label: \"Switch workspace\", group: \"Navigation\" }} onClick={() => setCount(value => value + 1)}>Switch workspace <Kbd>ALT+W</Kbd></Button><Text>Focus the button and press ALT+W.</Text><output>Activations: {count()}</output></Stack></ShortcutScope></ShortcutProvider>",
+    "codeInsertionOffset": 46
   },
   "examples": [
     {
       "title": "Keyboard owner",
-      "code": "<ShortcutProvider development={true}><p>Workspace</p></ShortcutProvider>"
+      "code": "import { Button, ShortcutProvider, ShortcutScope, Stack, Text, Kbd } from \"@gemologic/sheen\";\nimport { createSignal } from \"solid-js\";\n\nexport function Example() {\n  const [count, setCount] = createSignal(0);\n  return (<ShortcutProvider platform=\"other\" development><ShortcutScope scope=\"workspace\"><Stack gap=\"sm\"><Button shortcut={{ keys: \"alt+w\", scope: \"workspace\", label: \"Switch workspace\", group: \"Navigation\" }} onClick={() => setCount(value => value + 1)}>Switch workspace <Kbd>ALT+W</Kbd></Button><Text>Focus the button and press ALT+W.</Text><output>Activations: {count()}</output></Stack></ShortcutScope></ShortcutProvider>);\n}"
     }
   ],
   "variants": []

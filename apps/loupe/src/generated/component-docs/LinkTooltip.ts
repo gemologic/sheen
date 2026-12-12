@@ -76,7 +76,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Destination help",
-      "code": "<LinkTooltip href=\"/orders\" content=\"Browse orders\">Orders</LinkTooltip>"
+      "code": "import { LinkTooltip } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<LinkTooltip href=\"/orders\" content=\"Browse orders\">Orders</LinkTooltip>);\n}"
     }
   ],
   "variants": []

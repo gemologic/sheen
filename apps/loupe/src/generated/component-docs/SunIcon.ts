@@ -77,59 +77,75 @@ export const componentDoc = Object.freeze({
   "source": "packages/icons/src/icons/sun.tsx",
   "playground": {
     "defaults": {
-      "decorative": true,
       "size": "md",
-      "tone": "muted"
+      "tone": "muted",
+      "decorative": false,
+      "label": "sun"
     },
     "controlsSupported": true,
     "template": "<SunIcon decorative={false} label=\"sun\" />",
-    "codeInsertionOffset": 40
+    "codeInsertionOffset": 40,
+    "authored": {
+      "decorative": {
+        "start": 9,
+        "end": 27
+      },
+      "label": {
+        "start": 28,
+        "end": 39
+      }
+    }
   },
   "examples": [
     {
       "title": "sun action",
-      "code": "<SunIcon decorative={false} label=\"sun\" />"
+      "code": "import { SunIcon } from \"@gemologic/sheen-icons\";\n\nexport function Example() {\n  return (<SunIcon decorative={false} label=\"sun\" />);\n}"
     }
   ],
   "variants": [
     {
       "label": "size: sm",
       "values": {
-        "decorative": true,
         "size": "sm",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sun"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sun"
       }
     },
     {
       "label": "size: lg",
       "values": {
-        "decorative": true,
         "size": "lg",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sun"
       }
     },
     {
       "label": "tone: muted",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "muted"
+        "tone": "muted",
+        "decorative": false,
+        "label": "sun"
       }
     },
     {
       "label": "tone: inherit",
       "values": {
-        "decorative": true,
         "size": "md",
-        "tone": "inherit"
+        "tone": "inherit",
+        "decorative": false,
+        "label": "sun"
       }
     }
   ]

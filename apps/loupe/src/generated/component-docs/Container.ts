@@ -54,7 +54,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Container composition",
-      "code": "<Container><Stack><Input label=\"Name\" /><Button>Save</Button></Stack></Container>"
+      "code": "import { Button, Input, Stack, Container } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Container><Stack><Input label=\"Name\" /><Button>Save</Button></Stack></Container>);\n}"
     }
   ],
   "variants": [

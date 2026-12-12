@@ -119,7 +119,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Product site banner",
-      "code": "<SiteHeader brand={<Link href=\"/\" variant=\"quiet\">Northstar</Link>} links={[{ href: \"/features\", label: \"Features\" }, { href: \"/pricing\", label: \"Pricing\", current: true }, { href: \"/docs\", label: \"Docs\" }]} actions={<Link href=\"/sign-in\" variant=\"button\">Sign in</Link>} />"
+      "code": "import { SiteHeader } from \"@gemologic/sheen-patterns/marketing\";\nimport { Link } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<SiteHeader brand={<Link href=\"/\" variant=\"quiet\">Northstar</Link>} links={[{ href: \"/features\", label: \"Features\" }, { href: \"/pricing\", label: \"Pricing\", current: true }, { href: \"/docs\", label: \"Docs\" }]} actions={<Link href=\"/sign-in\" variant=\"button\">Sign in</Link>} />);\n}"
     }
   ],
   "variants": []

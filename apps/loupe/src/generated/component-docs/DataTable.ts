@@ -277,19 +277,19 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Bounded continuous data",
-      "code": "<DataTable data={rows} columns={columns} getRowId={row => row.id} caption=\"Accounts\" pagination={false} mobileLayout={{ pageSize: 20, titleColumn: \"name\" }} initialViewportHeight={160} />"
+      "code": "import { DataTable, defineColumns } from \"@gemologic/sheen-table\";\n\nexport function Example() {\n  const columns = defineColumns<{ readonly id: string; readonly name: string; readonly amount: number }>([\n    { id: \"name\", header: \"Name\", accessor: row => row.name, search: true },\n    { id: \"amount\", header: \"Amount\", accessor: row => row.amount, numeric: true },\n  ]);\n  const rows = [{ id: \"one\", name: \"Alpha\", amount: 12 }, { id: \"two\", name: \"Beta\", amount: 34 }];\n  return (<DataTable data={rows} columns={columns} getRowId={row => row.id} caption=\"Accounts\" pagination={false} mobileLayout={{ pageSize: 20, titleColumn: \"name\" }} initialViewportHeight={160} />);\n}"
     },
     {
       "title": "Summarize an accepted constant field",
-      "code": "<DataTable data={rows} columns={columns} getRowId={row => row.id} caption=\"Active accounts\" summarizeColumns={[\"status\"]} filter={{ kind: \"enum\", column: \"status\", operator: \"in\", values: [\"Active\"] }} initialViewportHeight={160} />"
+      "code": "import { DataTable, defineColumns } from \"@gemologic/sheen-table\";\n\nexport function Example() {\n  const columns = defineColumns<{ readonly id: string; readonly name: string; readonly status: string }>([\n    { id: \"name\", header: \"Name\", accessor: row => row.name },\n    { id: \"status\", header: \"Status\", accessor: row => row.status, filter: { type: \"enum\", options: [\"Active\", \"Paused\"] } },\n  ]);\n  const rows = [{ id: \"one\", name: \"Alpha\", status: \"Active\" }, { id: \"two\", name: \"Beta\", status: \"Paused\" }];\n  return (<DataTable data={rows} columns={columns} getRowId={row => row.id} caption=\"Active accounts\" summarizeColumns={[\"status\"]} filter={{ kind: \"enum\", column: \"status\", operator: \"in\", values: [\"Active\"] }} initialViewportHeight={160} />);\n}"
     },
     {
       "title": "Cursor server pages",
-      "code": "<DataTable mode=\"server\" columns={columns} getRowId={row => row.id} caption=\"Accounts\" pagination={{ kind: \"cursor\", pageSize: 25, cursor: null }} onStateChange={async state => ({ rows: page, nextCursor: state.pagination.cursor ? null : \"a2\", previousCursor: state.pagination.cursor ? \"a1\" : null, total: { kind: \"estimate\", value: 2 } })} initialViewportHeight={160} />"
+      "code": "import { DataTable, defineColumns } from \"@gemologic/sheen-table\";\n\nexport function Example() {\n  const columns = defineColumns<{ readonly id: string; readonly name: string }>([\n    { id: \"name\", header: \"Name\", accessor: row => row.name, sort: \"text\" },\n  ]);\n  const page = [{ id: \"a1\", name: \"Alpha\" }, { id: \"a2\", name: \"Beta\" }];\n  return (<DataTable mode=\"server\" columns={columns} getRowId={row => row.id} caption=\"Accounts\" pagination={{ kind: \"cursor\", pageSize: 25, cursor: null }} onStateChange={async state => ({ rows: page, nextCursor: state.pagination.cursor ? null : \"a2\", previousCursor: state.pagination.cursor ? \"a1\" : null, total: { kind: \"estimate\", value: 2 } })} initialViewportHeight={160} />);\n}"
     },
     {
       "title": "Light composition with only the filter bar",
-      "code": "<FilteredTable data={rows} columns={columns} getRowId={row => row.id} caption=\"Accounts\" pagination={false} initialViewportHeight={160} />"
+      "code": "import { createDataTable, filterBarFeature, defineColumns } from \"@gemologic/sheen-table\";\n\nexport function Example() {\n  const FilteredTable = createDataTable([filterBarFeature]);\n  const columns = defineColumns<{ readonly id: string; readonly name: string; readonly status: string }>([\n    { id: \"name\", header: \"Name\", accessor: row => row.name, search: true },\n    { id: \"status\", header: \"Status\", accessor: row => row.status, filter: { type: \"enum\", options: [\"Active\", \"Paused\"] } },\n  ]);\n  const rows = [{ id: \"one\", name: \"Alpha\", status: \"Active\" }, { id: \"two\", name: \"Beta\", status: \"Paused\" }];\n  return (<FilteredTable data={rows} columns={columns} getRowId={row => row.id} caption=\"Accounts\" pagination={false} initialViewportHeight={160} />);\n}"
     }
   ],
   "variants": []

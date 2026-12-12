@@ -126,15 +126,33 @@ export const componentDoc = Object.freeze({
   },
   "source": "packages/ui/src/primitives/Dialog.tsx",
   "playground": {
-    "defaults": {},
+    "defaults": {
+      "title": "Rename workspace",
+      "description": "This name appears in the sidebar for everyone on your team.",
+      "trigger": "Open settings"
+    },
     "controlsSupported": true,
-    "template": "<Dialog title=\"Workspace settings\" trigger=\"Open settings\"><Input label=\"Name\" /></Dialog>",
-    "codeInsertionOffset": 58
+    "template": "<Stack><strong>{name()}</strong><Dialog title=\"Rename workspace\" description=\"This name appears in the sidebar for everyone on your team.\" trigger=\"Open settings\" open={open()} onOpenChange={next => { if (next) setDraft(name()); setOpen(next); }} closeLabel=\"Cancel\" footer={<Button variant=\"solid\" tone=\"accent\" disabled={!draft().trim() || draft().trim() === name()} onClick={() => { setName(draft().trim()); setOpen(false); }}>Save changes</Button>}><Input label=\"Workspace name\" value={draft()} onInput={event => setDraft(event.currentTarget.value)} /></Dialog></Stack>",
+    "codeInsertionOffset": 452,
+    "authored": {
+      "title": {
+        "start": 40,
+        "end": 64
+      },
+      "description": {
+        "start": 65,
+        "end": 138
+      },
+      "trigger": {
+        "start": 139,
+        "end": 162
+      }
+    }
   },
   "examples": [
     {
-      "title": "Scoped modal",
-      "code": "<Dialog title=\"Workspace settings\" trigger=\"Open settings\"><Input label=\"Name\" /></Dialog>"
+      "title": "Rename a workspace",
+      "code": "import { Button, Input, Dialog, Stack } from \"@gemologic/sheen\";\nimport { createSignal } from \"solid-js\";\n\nexport function Example() {\n  const [open, setOpen] = createSignal(false);\n  const [name, setName] = createSignal(\"Northstar\");\n  const [draft, setDraft] = createSignal(name());\n  return (<Stack><strong>{name()}</strong><Dialog title=\"Rename workspace\" description=\"This name appears in the sidebar for everyone on your team.\" trigger=\"Open settings\" open={open()} onOpenChange={next => { if (next) setDraft(name()); setOpen(next); }} closeLabel=\"Cancel\" footer={<Button variant=\"solid\" tone=\"accent\" disabled={!draft().trim() || draft().trim() === name()} onClick={() => { setName(draft().trim()); setOpen(false); }}>Save changes</Button>}><Input label=\"Workspace name\" value={draft()} onInput={event => setDraft(event.currentTarget.value)} /></Dialog></Stack>);\n}"
     }
   ],
   "variants": []

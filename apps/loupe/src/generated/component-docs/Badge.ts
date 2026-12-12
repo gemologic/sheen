@@ -78,131 +78,137 @@ export const componentDoc = Object.freeze({
   "source": "packages/ui/src/primitives/Status.tsx",
   "playground": {
     "defaults": {
-      "tone": "neutral",
       "variant": "soft",
-      "size": "sm"
+      "size": "sm",
+      "tone": "success"
     },
     "controlsSupported": true,
     "template": "<Badge tone=\"success\">Healthy</Badge>",
-    "codeInsertionOffset": 21
+    "codeInsertionOffset": 21,
+    "authored": {
+      "tone": {
+        "start": 7,
+        "end": 21
+      }
+    }
   },
   "examples": [
     {
       "title": "Badge example",
-      "code": "<Badge tone=\"success\">Healthy</Badge>"
+      "code": "import { Badge } from \"@gemologic/sheen\";\n\nexport function Example() {\n  return (<Badge tone=\"success\">Healthy</Badge>);\n}"
     }
   ],
   "variants": [
     {
       "label": "tone: neutral",
       "values": {
-        "tone": "neutral",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "tone": "neutral"
       }
     },
     {
       "label": "tone: accent",
       "values": {
-        "tone": "accent",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "tone": "accent"
       }
     },
     {
       "label": "tone: info",
       "values": {
-        "tone": "info",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "tone": "info"
       }
     },
     {
       "label": "tone: success",
       "values": {
-        "tone": "success",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "tone": "success"
       }
     },
     {
       "label": "tone: warning",
       "values": {
-        "tone": "warning",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "tone": "warning"
       }
     },
     {
       "label": "tone: danger",
       "values": {
-        "tone": "danger",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "tone": "danger"
       }
     },
     {
       "label": "tone: market-up",
       "values": {
-        "tone": "market-up",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "tone": "market-up"
       }
     },
     {
       "label": "tone: market-down",
       "values": {
-        "tone": "market-down",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "tone": "market-down"
       }
     },
     {
       "label": "tone: market-flat",
       "values": {
-        "tone": "market-flat",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "tone": "market-flat"
       }
     },
     {
       "label": "variant: soft",
       "values": {
-        "tone": "neutral",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "tone": "success"
       }
     },
     {
       "label": "variant: solid",
       "values": {
-        "tone": "neutral",
         "variant": "solid",
-        "size": "sm"
+        "size": "sm",
+        "tone": "success"
       }
     },
     {
       "label": "variant: outline",
       "values": {
-        "tone": "neutral",
         "variant": "outline",
-        "size": "sm"
+        "size": "sm",
+        "tone": "success"
       }
     },
     {
       "label": "size: sm",
       "values": {
-        "tone": "neutral",
         "variant": "soft",
-        "size": "sm"
+        "size": "sm",
+        "tone": "success"
       }
     },
     {
       "label": "size: md",
       "values": {
-        "tone": "neutral",
         "variant": "soft",
-        "size": "md"
+        "size": "md",
+        "tone": "success"
       }
     }
   ]

@@ -62,7 +62,7 @@ export const componentDoc = Object.freeze({
   "examples": [
     {
       "title": "Primary top navigation",
-      "code": "<TopNav pathname=\"/orders\" navigation={{ id: \"primary\", label: \"Primary\", items: [{ kind: \"link\", id: \"orders\", label: \"Orders\", href: \"/orders\" }] }} />"
+      "code": "import { TopNav } from \"@gemologic/sheen-patterns/admin\";\n\nexport function Example() {\n  return (<TopNav pathname=\"/orders\" navigation={{ id: \"primary\", label: \"Primary\", items: [{ kind: \"link\", id: \"orders\", label: \"Orders\", href: \"/orders\" }] }} />);\n}"
     }
   ],
   "variants": []
