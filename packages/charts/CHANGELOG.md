@@ -1,5 +1,13 @@
 # @gemologic/sheen-charts
 
+## 0.5.0
+
+### Patch Changes
+
+- 9cfe53d: Show isolated readings between gaps in line and time series charts. Reduce overlapping axis labels at narrow widths. `Histogram` uses tighter spacing between adjacent bins and whole-number count ticks.
+- Updated dependencies [9cfe53d]
+  - @gemologic/sheen@0.5.0
+
 ## 0.4.3
 
 ### Patch Changes
